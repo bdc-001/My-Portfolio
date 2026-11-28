@@ -9,6 +9,7 @@ import { formatCount, usePostStats } from "../lib/blogStats";
 import { EASE, ScrollTrigger, prefersReducedMotion, scrollToTarget } from "../lib/motion";
 import portraitAvatar from "../assets/portrait-avatar.webp";
 import BlogCard from "../components/BlogCard";
+import ReadingDock from "../components/ReadingDock";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
 import GlowCard from "../components/motion/GlowCard";
@@ -497,6 +498,7 @@ const Article = ({ post }) => {
   const { stats, vote, status, error, castVote } = usePostStats(post.slug);
   const share = useShare(post);
   const related = useMemo(() => getRelatedPosts(post, 3), [post]);
+  const bodyRef = useRef(null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
@@ -528,6 +530,7 @@ const Article = ({ post }) => {
         className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-accent shadow-[0_0_12px_rgb(var(--accent)/0.7)]"
         aria-hidden
       />
+      {blocks && <ReadingDock post={post} blocks={blocks} bodyRef={bodyRef} next={related[0]} />}
 
       <article className="relative">
         <Hero post={post} stats={stats} share={share} />
@@ -570,11 +573,13 @@ const Article = ({ post }) => {
           <div className="mx-auto w-full max-w-[680px]">
             {post.summary.length > 0 && <Summary items={post.summary} />}
             {headings.length > 2 && <MobileContents headings={headings} onJump={scrollToHeading} />}
-            {blocks ? (
-              blocks.map((block, i) => <Block key={i} block={block} isLead={i === 0 && block.type === "p"} />)
-            ) : (
-              <BodySkeleton />
-            )}
+            <div ref={bodyRef}>
+              {blocks ? (
+                blocks.map((block, i) => <Block key={i} block={block} isLead={i === 0 && block.type === "p"} />)
+              ) : (
+                <BodySkeleton />
+              )}
+            </div>
           </div>
 
           <aside className="hidden xl:block">

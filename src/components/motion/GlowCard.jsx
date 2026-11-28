@@ -1,13 +1,26 @@
+const TILT = 7;
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const trackPointer = (event) => {
   const el = event.currentTarget;
   const rect = el.getBoundingClientRect();
-  el.style.setProperty("--x", `${event.clientX - rect.left}px`);
-  el.style.setProperty("--y", `${event.clientY - rect.top}px`);
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+  el.style.setProperty("--x", `${x}px`);
+  el.style.setProperty("--y", `${y}px`);
+  if (event.pointerType !== "mouse" || reducedMotion()) return;
+  el.style.setProperty("--ry", `${(x / rect.width - 0.5) * TILT}deg`);
+  el.style.setProperty("--rx", `${(0.5 - y / rect.height) * TILT}deg`);
 };
 
-/** Card whose border and surface glow in the page accent around the pointer. */
+const settle = (event) => {
+  event.currentTarget.style.setProperty("--rx", "0deg");
+  event.currentTarget.style.setProperty("--ry", "0deg");
+};
+
+/** Glass card that tilts toward the pointer and catches a moving glare. */
 const GlowCard = ({ as: Tag = "div", className = "", children, ...rest }) => (
-  <Tag onPointerMove={trackPointer} className={`glow-card ${className}`} {...rest}>
+  <Tag onPointerMove={trackPointer} onPointerLeave={settle} className={`glow-card ${className}`} {...rest}>
     {children}
   </Tag>
 );

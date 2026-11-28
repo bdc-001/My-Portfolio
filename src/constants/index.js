@@ -13,10 +13,16 @@ export const PROFILE = {
   role: "Product Manager",
   company: "Convin.ai",
   location: "Bangalore, India",
-  headline: "I turn messy, zero-to-one problems into AI products people actually use.",
+  headline: "from the first messy customer call to the number that moved.",
   tagline:
-    "Engineer turned product manager. I build AI products at Convin, write about what the work teaches me, and sing when nobody's shipping anything.",
+    "Engineer turned PM at Convin.ai. I prototype in code, ship with engineers, and write up what every build taught me.",
 };
+
+export const HERO_PROOF = [
+  { value: "−65%", label: "LLM infra cost" },
+  { value: "$1.7M", label: "Renewals influenced" },
+  { value: "07", label: "Projects shipped" },
+];
 
 export const ABOUT_FACTS = [
   { label: "Based in", value: "Bangalore, India" },
@@ -40,14 +46,15 @@ export const NOW = [
   },
 ];
 
-/** The hero board. `stage`: 0 discover, 1 building, 2 shipped. Keep it to what you're actually working on. */
-export const HERO_ROADMAP = [
+/** The hero ship log. `stage`: 0 discover, 1 building, 2 shipped. Keep it to what you're actually working on. */
+export const HERO_BUILDS = [
   {
     id: "self-hosted-llms",
     stage: 2,
     title: "Self-hosted LLMs",
     source: "Convin",
-    why: "Third-party LLM bills grew with every call, so we moved to fine-tuned models on our own H200s.",
+    problem: "Third-party LLM bills grew with every single call.",
+    build: "Fine-tuned open models, served on our own H200s.",
     outcome: { value: "−65%", label: "LLM infra cost" },
     href: "/work/convin",
   },
@@ -56,7 +63,8 @@ export const HERO_ROADMAP = [
     stage: 2,
     title: "Stayora trip agent",
     source: "Side build",
-    why: "AI trip planners stop at a paragraph and leave the booking to you.",
+    problem: "AI trip planners stop at a paragraph and leave the booking to you.",
+    build: "An agent that plans the trip, asks for approval, then books it.",
     outcome: { value: "Live", label: "Plan, approve, pay in ₹" },
     href: "/work/stayora",
   },
@@ -65,7 +73,8 @@ export const HERO_ROADMAP = [
     stage: 1,
     title: "No-code QA rule engine",
     source: "Convin",
-    why: "Every new QA rule for a CX team needed an engineer to write it.",
+    problem: "Every new QA rule for a CX team needed an engineer to write it.",
+    build: "A rule builder CX teams configure themselves, no tickets.",
     outcome: { value: "No-code", label: "QA rules set by CX teams" },
     href: "/work/convin",
   },
@@ -74,7 +83,8 @@ export const HERO_ROADMAP = [
     stage: 1,
     title: "Product OS copilot",
     source: "Side build",
-    why: "Every PRD started with an hour of digging through Jira, chat and code.",
+    problem: "Every PRD started with an hour of digging through Jira, chat and code.",
+    build: "One copilot over Jira, team chat, the codebase and customer calls.",
     outcome: { value: "4", label: "Sources, one copilot" },
     href: "/work/product-os",
   },
@@ -83,7 +93,8 @@ export const HERO_ROADMAP = [
     stage: 0,
     title: "Rejected-call study",
     source: "Convin",
-    why: "30-second “rejected” calls were skipped, or misread as hot leads.",
+    problem: "30-second “rejected” calls were skipped, or misread as hot leads.",
+    build: "Listening to 100 of them end to end before writing a spec.",
     outcome: { value: "100", label: "Calls heard end to end" },
     href: "/blog/the-gold-in-rejected-calls",
   },
@@ -92,7 +103,8 @@ export const HERO_ROADMAP = [
     stage: 0,
     title: "QuanTum stock agent",
     source: "Side build",
-    why: "Can a research agent learn from the picks it got wrong? Every call is checked against the Nifty.",
+    problem: "Can a research agent learn from the picks it got wrong?",
+    build: "Every pick scored on 9 factors, then checked against the Nifty.",
     outcome: { value: "9", label: "Scoring factors, 3 horizons" },
     href: "/work/quantum",
   },

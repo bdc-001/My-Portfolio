@@ -1,66 +1,33 @@
-import { motion, useSpring } from "framer-motion";
 import { ABOUT_FACTS, ABOUT_PARAGRAPHS, ABOUT_STATS } from "../constants";
 import portrait from "../assets/portrait-640.webp";
-import { prefersReducedMotion } from "../lib/motion";
 import ScrollLitText from "./motion/ScrollLitText";
 import GlowCard from "./motion/GlowCard";
 import CountUp from "./motion/CountUp";
 import Reveal from "./Reveal";
-import { SectionRule } from "./SectionHeader";
 
-const TILT = { stiffness: 160, damping: 18, mass: 0.6 };
-
-const TiltPortrait = () => {
-  const rotateX = useSpring(0, TILT);
-  const rotateY = useSpring(0, TILT);
-
-  const onMove = (event) => {
-    if (prefersReducedMotion()) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    rotateY.set(((event.clientX - rect.left) / rect.width - 0.5) * 10);
-    rotateX.set(-((event.clientY - rect.top) / rect.height - 0.5) * 10);
-  };
-
-  const onLeave = () => {
-    rotateX.set(0);
-    rotateY.set(0);
-  };
-
-  return (
-    <motion.figure
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
-      style={{ rotateX, rotateY, transformPerspective: 1000 }}
-      className="group relative overflow-hidden rounded-card bg-ink-800 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] ring-1 ring-white/10"
-    >
-      <img
-        src={portrait}
-        alt="Arsalaan Mohammed in the studio"
-        className="img-mono aspect-[4/5] w-full object-cover object-[50%_20%] group-hover:scale-[1.03]"
-        loading="lazy"
-        decoding="async"
-        width="640"
-        height="800"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
-      <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between p-5 text-[13px]">
-        <span className="text-bone">Arsalaan Mohammed</span>
-        <span className="text-neutral-400">Bangalore, IN</span>
-      </figcaption>
-    </motion.figure>
-  );
-};
+const Portrait = () => (
+  <figure className="group relative overflow-hidden rounded-card bg-ink-800 ring-1 ring-white/10">
+    <img
+      src={portrait}
+      alt="Arsalaan Mohammed in the studio"
+      className="aspect-[4/5] w-full object-cover object-[50%_20%] transition-transform duration-700 ease-expo group-hover:scale-[1.02]"
+      loading="lazy"
+      decoding="async"
+      width="640"
+      height="800"
+    />
+  </figure>
+);
 
 const AboutStory = () => {
   const [lead, ...rest] = ABOUT_PARAGRAPHS;
 
   return (
-    <section className="container-site relative pb-12 pt-24 md:pb-16 md:pt-32" aria-labelledby="about-heading">
-      <SectionRule index="01" label="About" meta="Convin · Bangalore" />
+    <section className="container-site relative border-t border-white/10 pb-12 pt-16 md:pb-16 md:pt-20" aria-labelledby="about-heading">
       <h2 id="about-heading" className="sr-only">
         About Arsalaan
       </h2>
-      <ScrollLitText className="display mt-12 max-w-5xl md:mt-16 text-pretty text-[clamp(1.7rem,3.5vw,2.85rem)] leading-[1.24] tracking-[-0.025em]">
+      <ScrollLitText className="display max-w-5xl text-pretty text-[clamp(1.7rem,3.5vw,2.85rem)] leading-[1.28] tracking-[-0.02em]">
         {lead}
       </ScrollLitText>
 
@@ -68,7 +35,7 @@ const AboutStory = () => {
         <div className="lg:col-span-5">
           <div className="mx-auto max-w-sm lg:sticky lg:top-28 lg:mx-0 lg:max-w-[340px]">
             <Reveal>
-              <TiltPortrait />
+              <Portrait />
             </Reveal>
             <Reveal as="dl" delay={0.1} className="mt-6 divide-y divide-white/[0.07] border-y border-white/[0.07]">
               {ABOUT_FACTS.map((fact) => (

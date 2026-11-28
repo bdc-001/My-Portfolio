@@ -16,7 +16,7 @@ const stripHtml = (html) => html.replace(/<span class="term-icon">i<\/span>/g, "
 
 const PROSE = [
   "case-prose prose prose-invert prose-lg max-w-none",
-  "prose-headings:font-display prose-headings:font-light prose-headings:tracking-display prose-headings:text-bone",
+  "prose-headings:font-display prose-headings:font-normal prose-headings:tracking-display prose-headings:text-bone",
   "prose-h3:mt-14 prose-h3:text-[1.9rem] prose-h3:leading-tight prose-h4:mt-10 prose-h4:font-sans prose-h4:text-xl prose-h4:font-medium prose-h4:tracking-normal",
   "prose-p:text-[1.125rem] prose-p:leading-[1.75] prose-p:text-neutral-300 prose-li:text-[1.125rem] prose-li:leading-[1.75] prose-li:text-neutral-300",
   "prose-strong:text-bone prose-em:text-neutral-200 prose-a:text-accent prose-li:marker:text-accent/70",
@@ -78,6 +78,32 @@ const CaseStudyDetail = () => {
               {study.question}
             </p>
           </Reveal>
+
+          {study.cover && (
+            <Reveal delay={0.22}>
+              <figure className="mt-10">
+                <div className="overflow-hidden rounded-2xl bg-ink-800 ring-1 ring-inset ring-white/[0.06]">
+                  <img
+                    src={study.cover}
+                    alt={study.coverAlt ?? ""}
+                    className="aspect-[3/2] w-full object-cover"
+                    decoding="async"
+                  />
+                </div>
+                {study.coverCredit && (
+                  <figcaption className="mt-3 text-right font-mono text-[10.5px] uppercase tracking-wider text-neutral-600">
+                    {study.coverCreditUrl ? (
+                      <a href={study.coverCreditUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-300">
+                        Photo: {study.coverCredit}
+                      </a>
+                    ) : (
+                      `Photo: ${study.coverCredit}`
+                    )}
+                  </figcaption>
+                )}
+              </figure>
+            </Reveal>
+          )}
 
           <Reveal delay={0.25} className="mt-8 flex flex-wrap gap-2">
             {study.tags.map((tag) => (

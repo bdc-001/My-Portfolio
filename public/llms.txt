@@ -35,14 +35,13 @@ Arsalaan works on AI products for enterprise contact centres: self-hosted LLM in
 
 ## Case studies
 
-- [All case studies](https://keephustling.in/case-studies): Product design, root cause analysis, guesstimates, and business analysis.
+- [All case studies](https://keephustling.in/case-studies): Product design, business analysis, and plain-language business stories.
+- [Business stories](https://keephustling.in/case-studies/business-stories): Startups that grew 10x, an unusual business that skipped venture capital, and a famous failure.
+- [How Zerodha grew 10x by charging ₹20 a trade](https://keephustling.in/case-studies/business-stories/zerodha-20-rupee-broker): Flat fee, no stock tips, no venture capital. Users went from 1 million in 2019 to 10.2 million by September 2022.
+- [How Physics Wallah grew from a free YouTube class](https://keephustling.in/case-studies/business-stories/physics-wallah-youtube-to-unicorn): Free teaching, then a course around ₹999. Revenue grew ninefold in a year. Unicorn in 2022 at $1.1 billion.
+- [Why Byju's failed after a $22 billion valuation](https://keephustling.in/case-studies/business-stories/why-byjus-failed): The promised teacher and the loan-backed sale were not the same product.
+- [How Zoho reached $1 billion with no investors](https://keephustling.in/case-studies/business-stories/zoho-no-investors): Private, profitable, no debt, run from a village in Tenkasi.
 - [AI Health Coach for Chronic Illness](https://keephustling.in/case-studies/product-design/pd-005): End-to-end product design case.
-- [DAU dropped 23% in Q3](https://keephustling.in/case-studies/root-cause-analysis/rca-001): Root cause analysis.
-- [3x spike in support tickets after launch](https://keephustling.in/case-studies/root-cause-analysis/rca-002): Root cause analysis.
-- [Revenue attribution discrepancy](https://keephustling.in/case-studies/root-cause-analysis/rca-003): Root cause analysis.
-- [NPS fell from 52 to 31 in one quarter](https://keephustling.in/case-studies/root-cause-analysis/rca-004): Root cause analysis.
-- [Instagram daily active users in India](https://keephustling.in/case-studies/guesstimate/ge-001): Guesstimate.
-- [Daily Swiggy and Zomato orders in India](https://keephustling.in/case-studies/guesstimate/ge-002): Guesstimate.
 - [How did boAt beat JBL and Sony?](https://keephustling.in/case-studies/business-analysis/ba-001): Business analysis.
 - [How did OYO spread?](https://keephustling.in/case-studies/business-analysis/ba-002): Business analysis.
 - [How did Snitch grow so rapidly?](https://keephustling.in/case-studies/business-analysis/ba-003): Business analysis.

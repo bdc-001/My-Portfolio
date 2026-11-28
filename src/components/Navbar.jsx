@@ -55,21 +55,20 @@ const Navbar = () => {
   };
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
       <motion.nav
         aria-label="Main"
-        animate={{ y: hidden && !open ? -110 : 0 }}
+        animate={{ y: hidden && !open ? -88 : 0 }}
         transition={{ duration: 0.5, ease: EASE }}
-        className={`pointer-events-auto relative mx-auto flex items-center justify-between rounded-full border transition-[max-width,background-color,border-color,padding,box-shadow] duration-500 ease-expo ${
-          compact || open
-            ? "max-w-[880px] border-white/10 bg-ink-800/45 py-1.5 pl-5 pr-1.5 shadow-[inset_1px_1px_0_rgba(255,255,255,0.1),0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-2xl backdrop-saturate-150"
-            : "max-w-6xl border-transparent py-2.5 pl-3 pr-2 sm:pl-5"
+        className={`pointer-events-auto border-b transition-[background-color,border-color] duration-500 ${
+          compact || open ? "border-white/10 bg-ink/60 backdrop-blur-xl backdrop-saturate-150" : "border-transparent"
         }`}
       >
+        <div className="container-site relative flex h-16 items-center justify-between">
         <Link
           to="/"
           onClick={() => onLinkClick("/")}
-          className="font-display text-[17px] font-medium tracking-[-0.02em] text-bone"
+          className="font-display text-[19px] tracking-[-0.02em] text-bone"
           aria-label={`${PROFILE.name}, home`}
         >
           {PROFILE.name}
@@ -84,14 +83,14 @@ const Navbar = () => {
                 to={to}
                 onClick={() => onLinkClick(to)}
                 aria-current={active ? "page" : undefined}
-                className={`relative isolate rounded-full px-4 py-2 text-sm font-medium tracking-normal transition-colors duration-300 ${
+                className={`relative px-3 py-2 text-sm font-medium tracking-normal transition-colors duration-300 ${
                   active ? "text-bone" : "text-neutral-400 hover:text-bone"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 -z-10 rounded-full bg-white/[0.08] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]"
+                    className="absolute inset-x-3 -bottom-3.5 h-px bg-accent"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
                   />
                 )}
@@ -115,13 +114,14 @@ const Navbar = () => {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] md:hidden"
+          className="relative flex h-10 w-10 items-center justify-center md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
           <span className={`absolute h-px w-4 bg-bone transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[3px]"}`} />
           <span className={`absolute h-px w-4 bg-bone transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[3px]"}`} />
         </button>
+        </div>
       </motion.nav>
 
       <AnimatePresence>
@@ -131,9 +131,8 @@ const Navbar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="pointer-events-auto fixed inset-0 -z-10 overflow-hidden bg-ink/75 backdrop-blur-2xl backdrop-saturate-150 md:hidden"
+            className="pointer-events-auto fixed inset-0 -z-10 overflow-hidden bg-ink md:hidden"
           >
-            <div className="absolute -right-24 top-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl" aria-hidden />
             <div className="container-site relative flex h-full flex-col pb-10 pt-28">
               <div className="flex flex-col">
                 {LINKS.map(({ to, label }, i) => (
@@ -149,7 +148,7 @@ const Navbar = () => {
                         onLinkClick(to);
                         setOpen(false);
                       }}
-                      className={`flex items-center justify-between border-b border-white/[0.07] py-5 font-display text-[2.6rem] font-light leading-none tracking-[-0.035em] ${
+                      className={`flex items-center justify-between border-b border-white/[0.07] py-5 font-display text-[2.4rem] leading-none tracking-[-0.02em] ${
                         isActive(to) ? "text-bone" : "text-neutral-500"
                       }`}
                     >

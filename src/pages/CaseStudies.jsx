@@ -78,7 +78,7 @@ const CaseStudies = () => (
   <>
     <SEO
       title="Product Case Studies by Arsalaan Mohammed"
-      description="A curated library of PM case studies covering product design walkthroughs, root cause analyses, and guesstimate breakdowns by Arsalaan Mohammed."
+      description="Business stories in plain language: how Zerodha grew 10x, how Physics Wallah grew from YouTube, why Byju's failed, and how Zoho reached $1 billion with no investors. Plus product design and business analysis cases."
     />
 
     <section className="relative isolate overflow-hidden">
@@ -94,8 +94,8 @@ const CaseStudies = () => (
           Thinking out loud, <span className="text-neutral-500">structured.</span>
         </SplitReveal>
         <Reveal as="p" delay={0.35} className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-neutral-400 md:text-xl">
-          Annotated walkthroughs of the mental models I reach for every day. Pick a category, grab the framework, and
-          steal whatever helps.
+          Annotated walkthroughs of the mental models I reach for every day, plus plain-language stories of startups that
+          grew fast, unusual businesses that won, and companies that failed in public.
         </Reveal>
 
         <Reveal delay={0.45} className="mt-14 grid grid-cols-3 border-y border-white/[0.07]">

@@ -4,9 +4,9 @@ excerpt: Moving from an expensive model to a cheaper one is not a migration. It 
 date: 2026-10-26
 tags: [AI/LLM, Product Strategy, Engineering, Cost Optimization]
 cover: ./cover.webp
-coverAlt: A close-up of code on a laptop screen showing API configurations
-coverCredit: Kevin Ku · CC0
-coverCreditUrl: https://www.pexels.com/photo/coding-on-laptop-577585/
+coverAlt: A server-room aisle lined with racks of blue and green lights
+coverCredit: The National Archives (UK) · CC BY 3.0
+coverCreditUrl: https://commons.wikimedia.org/wiki/File:A_view_of_the_server_room_at_The_National_Archives.jpg
 summary:
   - "It seems fine" is not proof. It is hope wearing a lab coat.
   - A golden test set is the only anchor when everything else is opinions.
@@ -30,8 +30,6 @@ Let me start with the thing that almost killed us.
 We swapped in the cheaper model. Ran it on a few test prompts. The responses looked reasonable. Same structure. Same tone. Close enough answers. We nodded at each other in Slack and called it validated.
 
 Two weeks later, a customer support ticket came in. The feature was giving confident answers to questions it should have declined. Not hallucinating. Worse. Saying "yes, we can do that" when the actual answer was "no, this is not supported."
-
-![A person looking stressed while working on a laptop at night](./stress.webp "When the cheaper model starts saying yes to everything, and you realize validation was three test cases in a Slack thread. | Photo: Elisa Ventur · CC0")
 
 The expensive model had been cautious. It knew its limits. The cheaper one was eager to please. In our quick check, that looked like good performance. In production, it looked like broken promises.
 
@@ -75,8 +73,6 @@ If the deck says "handles regional accents," your test set needs examples of reg
 
 These are not the cases that break the code. They are the cases that break the contract with the customer.
 
-![A checklist on a clipboard with checkmarks](./checklist.webp "A golden test set is not 400 edge cases nobody runs. It is 80 cases someone checks before every deployment. | Photo: Glenn Carstens-Peters · CC0")
-
 By the end, you have maybe 80 examples. Enough to catch the things that matter. Small enough that you will actually run it.
 
 Save it in a shared doc. Version it. This is your ground truth. Everything else is a guess.
@@ -117,8 +113,6 @@ Example:
 
 This is boring work. Do it anyway. It is the only way you will know if the cheaper model is actually cheaper, or just cheaper until you count the support tickets.
 
-![A notebook with handwritten notes and a pen](./notes.webp "The rubric that keeps the team honest when someone says the new model is 'basically the same.' | Photo: Unsplash · CC0")
-
 ### Run both models through the same test set
 
 Take your 80 golden examples. Run them through the expensive model. Score each response using your rubric.
@@ -152,8 +146,6 @@ If you are not logging all of this, you are shadow testing in name only.
 We ran shadow tests for two weeks. 10,000 requests. That is when we found the "eager to please" problem I mentioned earlier. The cheaper model scored higher on "helpfulness" but lower on "accuracy." It was giving more confident answers, but some of them were wrong.
 
 In shadow mode, that was a log entry. If we had shipped it directly, it would have been a customer escalation.
-
-![A dashboard showing graphs and metrics](./dashboard.webp "Shadow testing is not optional. It is the difference between 'we think it works' and 'we know what breaks.' | Photo: Luke Chesser · CC0")
 
 ### Set thresholds before you start
 
@@ -193,8 +185,6 @@ Set up alerts for:
 We caught a subtle issue at 25% rollout. Usage did not drop. But session length increased. People were reading the summaries, then going back to listen to the full call anyway. They did not trust the summary anymore.
 
 That would not have shown up in logs. It showed up in behavior.
-
-![A control panel with switches and buttons](./control-panel.webp "A feature flag is how you sleep at night after shipping. One switch, five seconds, full rollback. | Photo: Michael Dziedzic · CC0")
 
 ### Have a rollback plan that everyone knows
 
@@ -269,8 +259,6 @@ The second time, we over-indexed on shadow testing and spent three weeks analyzi
 The balance I have landed on: shadow test for one week or until you hit 5,000 requests, whichever comes first. That is enough to catch the loud problems. For the quiet ones, you need real rollout with real users.
 
 I would also start the golden test set earlier. We built ours after we had already decided to migrate. That meant it was biased toward cases that made the cheaper model look good. Build it when you are still deciding, not after you have already committed.
-
-![A path through a misty forest](./path-forward.webp "Migrating models is not a one-time decision. It is a process you will repeat every time the market shifts. | Photo: Karina Vorozheeva · CC0")
 
 One more thing. The first model migration is terrifying. The second one is easier. By the third, it is part of the release process. That is the goal. Not to do this once. To build the system so you can do it again when the next cheaper model shows up.
 

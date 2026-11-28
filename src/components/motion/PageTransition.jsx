@@ -27,9 +27,10 @@ const PageTransition = ({ label, children }) => (
     >
       <Edge className="bottom-0" />
       <motion.p
-        className="display container-site pb-14 text-[clamp(3rem,10vw,8.5rem)] leading-none"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } }}
+        className="display container-site pb-14 text-[clamp(3rem,8vw,6rem)]"
+        style={{ transformOrigin: "0% 100%" }}
+        initial={{ opacity: 0, y: 40, rotateX: -70, transformPerspective: 800 }}
+        animate={{ opacity: 1, y: 0, rotateX: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }}
       >
         {label}
       </motion.p>

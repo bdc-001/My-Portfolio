@@ -15,6 +15,9 @@ dist-ssr
 .data
 .vercel
 
+# Local design-skill clones (Anatomy, Impeccable, taste-skill). Not part of the site.
+design-refs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

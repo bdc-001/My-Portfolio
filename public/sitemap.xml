@@ -25,17 +25,15 @@
 
   <url><loc>https://keephustling.in/case-studies</loc><lastmod>2026-10-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://keephustling.in/case-studies/product-design</loc><lastmod>2026-10-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://keephustling.in/case-studies/root-cause-analysis</loc><lastmod>2026-10-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://keephustling.in/case-studies/guesstimate</loc><lastmod>2026-10-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://keephustling.in/case-studies/business-analysis</loc><lastmod>2026-10-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://keephustling.in/case-studies/product-design/pd-005</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://keephustling.in/case-studies/root-cause-analysis/rca-001</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://keephustling.in/case-studies/root-cause-analysis/rca-002</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://keephustling.in/case-studies/root-cause-analysis/rca-003</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://keephustling.in/case-studies/root-cause-analysis/rca-004</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://keephustling.in/case-studies/guesstimate/ge-001</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://keephustling.in/case-studies/guesstimate/ge-002</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://keephustling.in/case-studies/business-analysis/ba-001</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://keephustling.in/case-studies/business-analysis/ba-002</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://keephustling.in/case-studies/business-analysis/ba-003</loc><lastmod>2026-10-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+
+  <url><loc>https://keephustling.in/case-studies/business-stories</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://keephustling.in/case-studies/business-stories/zerodha-20-rupee-broker</loc><lastmod>2026-11-28</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://keephustling.in/case-studies/business-stories/physics-wallah-youtube-to-unicorn</loc><lastmod>2026-11-28</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://keephustling.in/case-studies/business-stories/why-byjus-failed</loc><lastmod>2026-11-28</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://keephustling.in/case-studies/business-stories/zoho-no-investors</loc><lastmod>2026-11-28</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
 </urlset>

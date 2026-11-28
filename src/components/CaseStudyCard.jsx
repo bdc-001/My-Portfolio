@@ -15,18 +15,28 @@ const QuestionCard = ({ study, activeTag, onTagClick, categorySlug }) => {
   const [expanded, setExpanded] = useState(false);
   const hasSolution = Boolean(study.file || study.detailedSolution);
 
+  const cover = study.cover || study.image;
+
   return (
-    <GlowCard as="article" className="group flex h-full flex-col p-2.5">
-      {study.image && (
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-ink-700">
+    <GlowCard as="article" className={`group flex h-full flex-col ${study.cover ? "p-2" : "p-2.5"}`}>
+      {cover && (
+        <div
+          className={`relative overflow-hidden bg-ink-700 ${
+            study.cover ? "aspect-[3/2] rounded-[4px]" : "aspect-[16/10] rounded-[16px]"
+          }`}
+        >
           <img
-            src={study.image}
-            alt=""
-            className="img-mono h-full w-full object-cover group-hover:scale-[1.05]"
+            src={cover}
+            alt={study.coverAlt ?? ""}
+            className={`h-full w-full object-cover ${
+              study.cover
+                ? "transition-transform duration-[1.4s] ease-expo group-hover:scale-[1.03]"
+                : "img-mono group-hover:scale-[1.05]"
+            }`}
             loading="lazy"
             decoding="async"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
+          {!study.cover && <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />}
         </div>
       )}
 

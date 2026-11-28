@@ -13,9 +13,6 @@ const NotFound = ({
   <>
     <SEO title="Not found" noindex />
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden" aria-labelledby="not-found-title">
-      <div className="aurora pointer-events-none absolute inset-0 -z-10" aria-hidden />
-      <div className="grid-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-[800px]" aria-hidden />
-
       <div className="container-site flex flex-col items-center pb-20 pt-32 text-center">
         <p className="label">404 · Page not found</p>
 
@@ -24,7 +21,7 @@ const NotFound = ({
           id="not-found-title"
           trigger="load"
           delay={0.1}
-          className="display mt-8 max-w-4xl text-balance text-[clamp(3rem,9vw,7.5rem)] leading-[0.98]"
+          className="display mt-8 max-w-4xl text-balance text-[clamp(3rem,8vw,6rem)]"
         >
           {title}
         </SplitReveal>

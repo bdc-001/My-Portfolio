@@ -1,26 +1,53 @@
 import { Link } from "react-router-dom";
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowRight, FiCheck } from "react-icons/fi";
 import { useAllPostStats } from "../lib/blogStats";
 import { formatDate } from "../lib/posts";
+import { useReading } from "../lib/reading";
 import GlowCard from "./motion/GlowCard";
 import PostStats from "./PostStats";
 
-const Cover = ({ post, className = "", eager = false }) => (
-  <img
-    src={post.coverImage}
-    alt={post.coverAlt ?? ""}
-    className={`h-full w-full object-cover transition-transform duration-[1.4s] ease-expo group-hover:scale-[1.04] ${className}`}
-    loading={eager ? "eager" : "lazy"}
-    fetchPriority={eager ? "high" : undefined}
-    decoding="async"
-  />
-);
+const Cover = ({ post, className = "", eager = false }) => {
+  if (!post.coverImage) return null;
+  return (
+    <img
+      src={post.coverImage}
+      alt={post.coverAlt ?? ""}
+      className={`h-full w-full object-cover transition-transform duration-[1.4s] ease-expo group-hover:scale-[1.03] ${className}`}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
+      decoding="async"
+    />
+  );
+};
 
 const Meta = ({ post, className = "" }) => (
-  <span className={`whitespace-nowrap text-[13px] ${className}`}>
+  <span className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 whitespace-nowrap text-[13px] ${className}`}>
     {formatDate(post.date)} · {post.readTime}
+    <ReadState slug={post.slug} />
   </span>
 );
+
+/** Half-read posts show how far the reader got; finished ones are ticked off. */
+const ReadState = ({ slug }) => {
+  const entry = useReading(slug);
+  if (entry?.done) {
+    return (
+      <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-label text-accent">
+        <FiCheck className="h-3 w-3" aria-hidden /> Read
+      </span>
+    );
+  }
+  if (!(entry?.p > 0.05)) return null;
+  const pct = Math.round(entry.p * 100);
+  return (
+    <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-label text-accent">
+      <span className="h-1 w-10 overflow-hidden rounded-full bg-white/10" aria-hidden>
+        <span className="block h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
+      </span>
+      {pct}% · resume
+    </span>
+  );
+};
 
 /** Magazine-style lead story: full-bleed photo with the headline set over it. */
 const FeatureCard = ({ post, stats, status, eyebrow }) => (
@@ -36,7 +63,7 @@ const FeatureCard = ({ post, stats, status, eyebrow }) => (
     <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-ink/75 via-ink/10 to-transparent lg:block" aria-hidden />
 
     <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 lg:max-w-[44rem] lg:p-12">
-      <p className="font-mono text-[11px] uppercase tracking-label text-neutral-300">
+      <p className="text-[13px] text-neutral-300">
         {eyebrow}
         {post.tags[0] && <span className="text-neutral-500"> · {post.tags[0]}</span>}
       </p>
@@ -57,7 +84,7 @@ const FeatureCard = ({ post, stats, status, eyebrow }) => (
 /** Wide horizontal card, used when a list has too few posts to fill a grid. */
 const RowCard = ({ post, stats, status }) => (
   <GlowCard as={Link} to={`/blog/${post.slug}`} data-cursor="Read" className="group grid gap-0 p-2 md:grid-cols-12">
-    <div className="relative aspect-[3/2] overflow-hidden rounded-[16px] bg-ink-700 md:col-span-5 md:aspect-auto md:min-h-[300px]">
+    <div className="relative aspect-[3/2] overflow-hidden rounded-[4px] bg-ink-700 md:col-span-5 md:aspect-auto md:min-h-[300px]">
       <Cover post={post} />
     </div>
     <div className="flex flex-col p-5 md:col-span-7 md:p-9">
@@ -74,16 +101,11 @@ const RowCard = ({ post, stats, status }) => (
 
 const TileCard = ({ post, stats, status }) => (
   <GlowCard as={Link} to={`/blog/${post.slug}`} data-cursor="Read" className="group flex h-full flex-col p-2">
-    <div className="relative aspect-[3/2] overflow-hidden rounded-[16px] bg-ink-700">
+    <div className="relative aspect-[3/2] overflow-hidden rounded-[4px] bg-ink-700">
       <Cover post={post} />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" aria-hidden />
-      {post.tags[0] && (
-        <span className="absolute bottom-3 left-4 font-mono text-[11px] uppercase tracking-label text-white/90">
-          {post.tags[0]}
-        </span>
-      )}
     </div>
     <div className="flex flex-1 flex-col px-3 pb-3 pt-5 md:px-4">
+      {post.tags[0] && <p className="mb-3 text-[13px] text-neutral-500">{post.tags[0]}</p>}
       <h3 className="display text-balance text-[1.5rem] leading-[1.12] md:text-[1.65rem]">{post.title}</h3>
       <p className="mt-3 line-clamp-2 text-pretty text-[15px] leading-relaxed text-neutral-400">{post.excerpt}</p>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6 text-neutral-500">

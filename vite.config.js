@@ -41,6 +41,11 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    server: {
+      watch: {
+        ignored: ["**/design-refs/**"],
+      },
+    },
     plugins: [blogContent(), react(), localApi()],
     build: {
       rollupOptions: {

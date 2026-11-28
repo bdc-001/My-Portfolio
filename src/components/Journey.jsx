@@ -5,7 +5,7 @@ import { JOURNEY } from "../constants";
 import { MOTION_OK, ScrollTrigger, gsap, useGSAP } from "../lib/motion";
 import SplitReveal from "./motion/SplitReveal";
 import Reveal from "./Reveal";
-import { SECTION_TITLE, SectionRule } from "./SectionHeader";
+import { SECTION_TITLE } from "./SectionHeader";
 
 const Journey = () => {
   const root = useRef(null);
@@ -44,9 +44,8 @@ const Journey = () => {
   );
 
   return (
-    <section id="journey" ref={root} className="container-site py-20 md:py-28">
-      <SectionRule index="03" label="Journey" meta="The long way here" />
-      <div className="mt-10 grid gap-14 md:mt-12 lg:grid-cols-12">
+    <section id="journey" ref={root} className="container-site border-t border-white/10 py-16 md:py-24">
+      <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start lg:pr-8">
           <SplitReveal className={SECTION_TITLE}>
             Not a straight line. <span className="text-neutral-500">Mine, though.</span>
@@ -70,7 +69,7 @@ const Journey = () => {
           <span className="absolute bottom-2 left-[9px] top-2 w-px bg-white/[0.08]" aria-hidden />
           <span
             data-progress
-            className="absolute bottom-2 left-[9px] top-2 w-px origin-top bg-gradient-to-b from-periwinkle via-violet to-coral"
+            className="absolute bottom-2 left-[9px] top-2 w-px origin-top bg-accent"
             aria-hidden
           />
           {JOURNEY.map((step, i) => {
@@ -79,16 +78,13 @@ const Journey = () => {
               <li key={step.title} data-step className="group relative pb-14 pl-12 last:pb-0">
                 <span
                   className={`absolute left-0 top-0.5 flex h-[19px] w-[19px] items-center justify-center rounded-full border bg-ink transition-colors duration-500 ${
-                    isCurrent ? "border-accent/60" : "border-white/20 group-[.is-lit]:border-white/60"
+                    isCurrent ? "border-accent" : "border-white/20 group-[.is-lit]:border-bone"
                   }`}
                   aria-hidden
                 >
-                  {isCurrent && <span className="absolute inset-0 animate-ping rounded-full bg-accent/30" />}
                   <span
-                    className={`h-[7px] w-[7px] rounded-full transition-all duration-500 ${
-                      isCurrent
-                        ? "bg-gradient-to-br from-periwinkle to-coral shadow-[0_0_12px_rgb(var(--accent))]"
-                        : "bg-white/25 group-[.is-lit]:scale-110 group-[.is-lit]:bg-bone"
+                    className={`h-[7px] w-[7px] rounded-full transition-colors duration-500 ${
+                      isCurrent ? "bg-accent" : "bg-white/25 group-[.is-lit]:bg-bone"
                     }`}
                   />
                 </span>

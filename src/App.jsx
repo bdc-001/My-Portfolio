@@ -2,12 +2,11 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
-import AmbientField from "./components/AmbientField";
 import Navbar from "./components/Navbar";
 import Contact from "./components/Contact";
 import SmoothScroll from "./components/motion/SmoothScroll";
-import Cursor from "./components/motion/Cursor";
 import PageTransition from "./components/motion/PageTransition";
+import Stage from "./components/motion/Stage";
 import Home from "./pages/Home";
 import { ScrollTrigger, scrollToTarget } from "./lib/motion";
 import { accentFor, routeLabel } from "./lib/routes";
@@ -106,7 +105,7 @@ const Shell = () => {
 
   return (
     <div className="relative min-h-screen overflow-x-clip text-neutral-300 antialiased">
-      <AmbientField />
+      <Stage />
       <Navbar />
 
       <main>
@@ -133,7 +132,6 @@ const Shell = () => {
       </main>
 
       <Contact />
-      <Cursor />
       <Analytics />
     </div>
   );

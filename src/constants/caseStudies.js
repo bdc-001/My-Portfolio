@@ -1,4 +1,4 @@
-import { FiLayers, FiSearch, FiHash, FiTrendingUp } from "react-icons/fi";
+import { FiBookOpen, FiLayers, FiTrendingUp } from "react-icons/fi";
 
 // ─── Case Studies Data ────────────────────────────────────────────────────────
 // To add a file: drop your PDF in /public/case-studies/ and set file: "/case-studies/filename.pdf"
@@ -19,30 +19,6 @@ export const CASE_STUDY_CATEGORIES = [
     frameworkFile: "/case-studies/product-design-framework.pdf", // e.g. "/case-studies/product-design-framework.pdf"
   },
   {
-    id: "root-cause-analysis",
-    label: "Root Cause Analysis",
-    slug: "root-cause-analysis",
-    icon: FiSearch,
-    tagline: "Why did it break and what next?",
-    description:
-      "Structured problem breakdowns using 5-Whys, fishbone and MECE frameworks. These are real product incidents dissected with data and first principles.",
-    color: "blue",
-    countLabel: (n) => `${n} case${n !== 1 ? "s" : ""}`,
-    frameworkFile: "/case-studies/root-cause-analysis-framework.pdf", // e.g. "/case-studies/rca-framework.pdf"
-  },
-  {
-    id: "guesstimate",
-    label: "Guesstimate",
-    slug: "guesstimate",
-    icon: FiHash,
-    tagline: "Numbers from thin air, with rigour",
-    description:
-      "Fermi estimation and market-sizing walkthroughs with annotated workings. Every question is answered with explicit assumptions and sanity checks.",
-    color: "emerald",
-    countLabel: (n) => `${n} question${n !== 1 ? "s" : ""}`,
-    frameworkFile: "/case-studies/guesstimate-framework.pdf", // e.g. "/case-studies/guesstimate-framework.pdf"
-  },
-  {
     id: "business-analysis",
     label: "Business Analysis",
     slug: "business-analysis",
@@ -54,6 +30,17 @@ export const CASE_STUDY_CATEGORIES = [
     countLabel: (n) => `${n} case${n !== 1 ? "s" : ""}`,
     frameworkFile: "/case-studies/business-analysis-framework.pdf",
   },
+  {
+    id: "business-stories",
+    label: "Business Stories",
+    slug: "business-stories",
+    icon: FiBookOpen,
+    tagline: "What people actually paid for",
+    description:
+      "Plain-language stories of startups that grew 10x, unusual businesses that won without venture capital, and companies that failed in public. Each one names the value a customer could understand in one sentence.",
+    color: "violet",
+    countLabel: (n) => `${n} ${n === 1 ? "story" : "stories"}`,
+  },
 ];
 
 // Each category's accent from the orb palette, as "R G B" for the --accent custom property.
@@ -62,6 +49,7 @@ export const CAT_COLORS = {
   blue: "169 189 255",
   emerald: "127 224 195",
   amber: "255 138 92",
+  violet: "167 139 250",
 };
 
 /** Inline style that re-tints everything accent-coloured inside an element to the category colour. */
@@ -149,247 +137,6 @@ export const CASE_STUDIES = [
     <li><strong>Challenge the Premise:</strong> Always validate if the problem actually needs solving before jumping into features.</li>
     <li><strong>Focus on Friction:</strong> The best products don't just add capabilities; they remove barriers.</li>
     <li><strong>Metrics Matter:</strong> Tie your design decisions back to measurable business or user outcomes.</li>
-  </ul>
-</div>
-    `
-  },
-
-  // ROOT CAUSE ANALYSIS
-  {
-    id: "rca-001",
-    category: "root-cause-analysis",
-    title: '<span class="term-tooltip" data-tooltip="Daily Active Users: The number of unique people who use the app every single day.">DAU<span class="term-icon">i</span></span> Dropped 23% in Q3',
-    question: "Our daily active users dropped 23% week-over-week after an OS update. Why?",
-    snapshot:
-      "Segmented users by OS version. Android 13 users showed 0 retention at day 4. Drilled into push notification delivery logs and found the permission prompt was silently suppressed post-update due to a broken notification-channel registration.",
-    approach: ['<span class="term-tooltip" data-tooltip="A problem-solving technique used to find the root cause of an issue by asking \'Why?\' five times in a row.">5-Whys<span class="term-icon">i</span></span>', '<span class="term-tooltip" data-tooltip="Grouping users who share a common characteristic (like the date they joined) to track their behavior over time.">Cohort Segmentation<span class="term-icon">i</span></span>', "Log Analysis", "OS-level Debugging"],
-    tags: ["Retention", "Android", "Notifications", "5-Whys", "Cohort Analysis"],
-    difficulty: "Intermediate",
-    company: "Convin",
-    date: "2024-09",
-    file: "/case-studies/rca-001.pdf",
-  },
-  {
-    id: "rca-002",
-    category: "root-cause-analysis",
-    title: "3x Spike in Support Tickets Post Launch",
-    question: "Support volume tripled within 48 hours of a major feature release. What broke?",
-    snapshot:
-      'Fishbone analysis flagged <span class="term-tooltip" data-tooltip="Application Programming Interface: A way for two different pieces of software to talk to each other.">API<span class="term-icon">i</span></span>, UI, and docs as branches. <span class="term-tooltip" data-tooltip="Mutually Exclusive, Collectively Exhaustive: A framework to break down a problem so that there are no overlaps or gaps.">MECE<span class="term-icon">i</span></span> breakdown of ticket themes showed 68% were about data not syncing. Traced to an undocumented breaking change in a third-party API endpoint hitting mid-market accounts only.',
-    approach: ['<span class="term-tooltip" data-tooltip="A visual tool used to identify the possible causes of a problem, organized into categories that look like fish bones.">Fishbone Diagram<span class="term-icon">i</span></span>', '<span class="term-tooltip" data-tooltip="Mutually Exclusive, Collectively Exhaustive: A framework to break down a problem so that there are no overlaps or gaps.">MECE<span class="term-icon">i</span></span>', "Ticket Taxonomy", "API Audit"],
-    tags: ["Support", "API", "Fishbone", "MECE", "Launch"],
-    difficulty: "Advanced",
-    company: "Aspire",
-    date: "2024-03",
-    file: "/case-studies/rca-002.pdf",
-  },
-  {
-    id: "rca-003",
-    category: "root-cause-analysis",
-    title: "Revenue Attribution Discrepancy",
-    question: "Why is the revenue attribution engine reporting a 40% discrepancy vs CRM data?",
-    snapshot:
-      "Built a data lineage map. Found two event streams using different timestamps (event-time vs ingestion-time). Double-counting occurred in multi-touch attribution for cross-device journeys. Fixed via a de-duplication layer and unified timestamp schema.",
-    approach: ["Data Lineage Mapping", "5-Whys", "Schema Audit", "Cross-team Alignment"],
-    tags: ["Analytics", "Revenue", "Data Quality", "Attribution", "5-Whys"],
-    difficulty: "Advanced",
-    company: "Black Diamond",
-    date: "2024-06",
-    file: "/case-studies/rca-003.pdf",
-  },
-  {
-    id: "rca-004",
-    category: "root-cause-analysis",
-    title: '<span class="term-tooltip" data-tooltip="Net Promoter Score: A metric used to measure how likely customers are to recommend your product to others.">NPS<span class="term-icon">i</span></span> Fell from 52 to 31 in One Quarter',
-    question: "What caused a 21-point NPS drop among enterprise customers?",
-    snapshot:
-      "Segmented NPS by cohort, plan tier, and CSM assignment. Enterprise accounts on a specific plan had an 80% detractor rate. Traced to a UI change that removed a bulk-action feature enterprise users relied on daily.",
-    approach: ["NPS Segmentation", "Cohort Analysis", "Customer Interviews", "Feature Audit"],
-    tags: ["NPS", "Enterprise", "Retention", "Customer Feedback", "Cohort Analysis"],
-    difficulty: "Intermediate",
-    company: "Convin",
-    date: "2025-02",
-    file: "/case-studies/rca-004.pdf",
-  },
-
-  // GUESSTIMATES
-  {
-    id: "ge-001",
-    category: "guesstimate",
-    title: "Instagram Daily Active Users in India",
-    question: "How many people in India use Instagram daily?",
-    snapshot:
-      "Estimated ~150-160M DAU using a population funnel (1.45B -> 255M accessible) and a 65% DAU/MAU ratio. Sanity checked against WhatsApp (500M) and YouTube (250M).",
-    approach: ["Population Funnel", "DAU/MAU Ratio", "Sanity Checks"],
-    tags: ["Social Media", "DAU", "Market Sizing", "India"],
-    difficulty: "Intermediate",
-    company: "Practice",
-    date: "2025-05",
-    file: "/case-studies/ge-001.pdf",
-    detailedSolution: `
-<h3>Step 1: Population Funnel</h3>
-<div class="overflow-x-auto my-6">
-  <table class="w-full text-left border-collapse min-w-[600px]">
-    <thead>
-      <tr class="bg-neutral-100">
-        <th class="p-3 border-b font-bold text-neutral-800">Layer</th>
-        <th class="p-3 border-b font-bold text-neutral-800">Logic</th>
-        <th class="p-3 border-b font-bold text-neutral-800">Number</th>
-      </tr>
-    </thead>
-    <tbody class="text-neutral-700">
-      <tr>
-        <td class="p-3 border-b">India Population</td>
-        <td class="p-3 border-b">Known</td>
-        <td class="p-3 border-b font-semibold">~1.45B</td>
-      </tr>
-      <tr>
-        <td class="p-3 border-b">Internet Users</td>
-        <td class="p-3 border-b">~55% penetration</td>
-        <td class="p-3 border-b font-semibold">~800M</td>
-      </tr>
-      <tr>
-        <td class="p-3 border-b">Smartphone Users</td>
-        <td class="p-3 border-b">~85% of internet users</td>
-        <td class="p-3 border-b font-semibold">~680M</td>
-      </tr>
-      <tr>
-        <td class="p-3 border-b">Social Media Users</td>
-        <td class="p-3 border-b">~75% of smartphone users</td>
-        <td class="p-3 border-b font-semibold">~510M</td>
-      </tr>
-      <tr>
-        <td class="p-3 border-b">Instagram Accessible Users</td>
-        <td class="p-3 border-b">Instagram skews urban, 18-35 (~50% of social media)</td>
-        <td class="p-3 border-b font-semibold text-emerald-600">~255M</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<h3>Step 2: <span class="term-tooltip" data-tooltip="The ratio of people who use the app every day vs. every month. It shows how addictive an app is.">DAU/MAU Ratio<span class="term-icon">i</span></span></h3>
-<p>Instagram globally runs ~60-65% <span class="term-tooltip" data-tooltip="Daily Active Users divided by Monthly Active Users.">DAU/MAU<span class="term-icon">i</span></span>. India is a high-engagement, mobile-first market. People doom-scroll Reels hard. So I'll use 65%.</p>
-<ul>
-  <li>Instagram India <span class="term-tooltip" data-tooltip="Monthly Active Users: The number of unique people who use the app at least once a month.">MAU<span class="term-icon">i</span></span> ≈ ~230-250M (reasonable estimate for a market this size)</li>
-  <li><strong><span class="term-tooltip" data-tooltip="Daily Active Users: The number of unique people who use the app every single day.">DAU<span class="term-icon">i</span></span> = 250M × 65% ≈ 160M</strong></li>
-</ul>
-
-<h3>Step 3: Sanity Checks</h3>
-<ul>
-  <li>WhatsApp India <span class="term-tooltip" data-tooltip="Daily Active Users: The number of unique people who use the app every single day.">DAU<span class="term-icon">i</span></span> ~500M → Instagram at ~30% of that makes sense (more niche, skews younger/urban)</li>
-  <li>YouTube India <span class="term-tooltip" data-tooltip="Daily Active Users: The number of unique people who use the app every single day.">DAU<span class="term-icon">i</span></span> ~250M → Instagram slightly below, reasonable since YouTube is more mass-market</li>
-  <li>Meta has disclosed India as their #1 or #2 market by users globally, 160M DAU tracks</li>
-</ul>
-
-<div class="mt-8 p-6 bg-emerald-50 rounded-xl border border-emerald-100">
-  <h3 class="text-emerald-800 m-0 mb-2">Final Answer</h3>
-  <p class="text-2xl font-bold text-emerald-900 m-0">~150-160 Million <span class="term-tooltip" data-tooltip="Daily Active Users: The number of unique people who use the app every single day.">Daily Active Users<span class="term-icon">i</span></span></p>
-</div>
-
-<div class="mt-8 p-6 bg-blue-50 rounded-xl border border-blue-100">
-  <h3 class="text-blue-800 m-0 mb-2">💡 Pro Tips for Guesstimates</h3>
-  <ul class="text-blue-900 m-0 pl-4">
-    <li><strong><span class="term-tooltip" data-tooltip="A way to check if your final answer makes sense by comparing it to something you already know.">Sanity Check<span class="term-icon">i</span></span>:</strong> Always compare your final number against a known benchmark (like WhatsApp or YouTube users).</li>
-    <li><strong>State Assumptions Clearly:</strong> Interviewers care more about your logic and structure than the exact final number.</li>
-    <li><strong><span class="term-tooltip" data-tooltip="Dividing a large group of people into smaller groups based on how they behave or what they need.">Segmentation<span class="term-icon">i</span></span> is Key:</strong> Break down populations into logical buckets (e.g., power users vs. occasional users) to show depth of thought.</li>
-  </ul>
-</div>
-    `
-  },
-  {
-    id: "ge-002",
-    category: "guesstimate",
-    title: "Daily Swiggy/Zomato Orders in India",
-    question: "Estimate the daily number of Swiggy or Zomato orders in India.",
-    snapshot:
-      "Estimated ~20-22M total daily orders. Calculated base orders (~16M) via urban smartphone user funnel and order frequency segmentation. Adjusted for Quick Commerce (+4-5M) and split market share.",
-    approach: ["Addressable Funnel", "Frequency Segmentation", "Quick Commerce Adjustment", "Market Share Split"],
-    tags: ["Food Delivery", "Market Sizing", "India", "Quick Commerce"],
-    difficulty: "Advanced",
-    company: "Practice",
-    date: "2025-05",
-    file: "/case-studies/ge-002.pdf",
-    detailedSolution: `
-<h3>Step 1: Addressable User <span class="term-tooltip" data-tooltip="A series of steps a person takes from first hearing about a product to finally buying it.">Funnel<span class="term-icon">i</span></span></h3>
-<div class="overflow-x-auto my-6">
-  <table class="w-full text-left border-collapse min-w-[600px]">
-    <thead>
-      <tr class="bg-neutral-100">
-        <th class="p-3 border-b font-bold text-neutral-800">Layer</th>
-        <th class="p-3 border-b font-bold text-neutral-800">Logic</th>
-        <th class="p-3 border-b font-bold text-neutral-800">Number</th>
-      </tr>
-    </thead>
-    <tbody class="text-neutral-700">
-      <tr><td class="p-3 border-b">India Population</td><td class="p-3 border-b">Known</td><td class="p-3 border-b">~1.45B</td></tr>
-      <tr><td class="p-3 border-b">Urban Population</td><td class="p-3 border-b">~35% live in cities</td><td class="p-3 border-b">~500M</td></tr>
-      <tr><td class="p-3 border-b">Smartphone + Internet Users (Urban)</td><td class="p-3 border-b">~80% of urban</td><td class="p-3 border-b">~400M</td></tr>
-      <tr><td class="p-3 border-b">Food Delivery App Installed</td><td class="p-3 border-b">~40% of those, not everyone orders online</td><td class="p-3 border-b">~160M</td></tr>
-      <tr><td class="p-3 border-b">Monthly Active <span class="term-tooltip" data-tooltip="People who actually perform the main action (like ordering food) at least once a month.">Orderers<span class="term-icon">i</span></span></td><td class="p-3 border-b">~50% actually order in a given month</td><td class="p-3 border-b font-semibold text-emerald-600">~80M</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<h3>Step 2: Order Frequency Segmentation</h3>
-<div class="overflow-x-auto my-6">
-  <table class="w-full text-left border-collapse min-w-[600px]">
-    <thead>
-      <tr class="bg-neutral-100">
-        <th class="p-3 border-b font-bold text-neutral-800">Segment</th>
-        <th class="p-3 border-b font-bold text-neutral-800">% of MAU / Users</th>
-        <th class="p-3 border-b font-bold text-neutral-800">Orders/Month</th>
-        <th class="p-3 border-b font-bold text-neutral-800">Monthly Orders</th>
-      </tr>
-    </thead>
-    <tbody class="text-neutral-700">
-      <tr><td class="p-3 border-b">Power Users (bachelors, urban professionals)</td><td class="p-3 border-b">15% | 12M</td><td class="p-3 border-b">12</td><td class="p-3 border-b">144M</td></tr>
-      <tr><td class="p-3 border-b">Regular Users (2-3x/week)</td><td class="p-3 border-b">25% | 20M</td><td class="p-3 border-b">10</td><td class="p-3 border-b">200M</td></tr>
-      <tr><td class="p-3 border-b">Occasional Users (weekends)</td><td class="p-3 border-b">60% | 48M</td><td class="p-3 border-b">3</td><td class="p-3 border-b">144M</td></tr>
-    </tbody>
-  </table>
-</div>
-<p><strong>Total Monthly Orders ≈ ~488M | Daily Orders = 488M ÷ 30 ≈ ~16M/day</strong></p>
-
-<h3>Step 3: Adjust for <span class="term-tooltip" data-tooltip="Ultra-fast delivery of groceries and food, usually within 10-30 minutes.">Quick Commerce<span class="term-icon">i</span></span> Food Players</h3>
-<p>My funnel above only captures Swiggy/Zomato-type behaviour, planned meal ordering. It misses impulse 10-min orders which have a different user psychology and incrementally add to the market.</p>
-<ul>
-  <li>Zepto Café + Bistro + Swish = ~4-5M/day incremental</li>
-  <li><strong>Adjusted Total Market: ~20-22M orders/day</strong></li>
-</ul>
-
-<h3>Step 4: Market Share Split</h3>
-<div class="overflow-x-auto my-6">
-  <table class="w-full text-left border-collapse min-w-[600px]">
-    <thead>
-      <tr class="bg-neutral-100">
-        <th class="p-3 border-b font-bold text-neutral-800">Player</th>
-        <th class="p-3 border-b font-bold text-neutral-800">Market Share</th>
-        <th class="p-3 border-b font-bold text-neutral-800">Daily Orders</th>
-      </tr>
-    </thead>
-    <tbody class="text-neutral-700">
-      <tr><td class="p-3 border-b">Zomato</td><td class="p-3 border-b">~38%</td><td class="p-3 border-b font-semibold">~8-9M</td></tr>
-      <tr><td class="p-3 border-b">Swiggy</td><td class="p-3 border-b">~30%</td><td class="p-3 border-b font-semibold">~6-7M</td></tr>
-      <tr><td class="p-3 border-b">Zepto Café</td><td class="p-3 border-b">~10%</td><td class="p-3 border-b">~2M</td></tr>
-      <tr><td class="p-3 border-b">Bistro (Zomato)</td><td class="p-3 border-b">~7%</td><td class="p-3 border-b">~1.5M</td></tr>
-      <tr><td class="p-3 border-b">Swish</td><td class="p-3 border-b">~5%</td><td class="p-3 border-b">~1M</td></tr>
-      <tr><td class="p-3 border-b">Others</td><td class="p-3 border-b">~10%</td><td class="p-3 border-b">~2M</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="mt-8 p-6 bg-emerald-50 rounded-xl border border-emerald-100">
-  <h3 class="text-emerald-800 m-0 mb-2">Final Answer</h3>
-  <p class="text-xl font-bold text-emerald-900 m-0">Total market: ~20-22M orders/day</p>
-  <p class="text-emerald-800 mt-2 m-0 font-medium">Zomato: ~8-9M | Swiggy: ~6-7M | Quick commerce food: ~4-5M | Rest: ~2M</p>
-</div>
-
-<div class="mt-8 p-6 bg-blue-50 rounded-xl border border-blue-100">
-  <h3 class="text-blue-800 m-0 mb-2">💡 Pro Tips for Guesstimates</h3>
-  <ul class="text-blue-900 m-0 pl-4">
-    <li><strong>Sanity Check:</strong> Always compare your final number against a known benchmark (like WhatsApp or YouTube users).</li>
-    <li><strong>State Assumptions Clearly:</strong> Interviewers care more about your logic and structure than the exact final number.</li>
-    <li><strong>Segmentation is Key:</strong> Break down populations into logical buckets (e.g., power users vs. occasional users) to show depth of thought.</li>
   </ul>
 </div>
     `
@@ -539,6 +286,166 @@ export const CASE_STUDIES = [
     <li><strong>Own Your Data:</strong> By selling directly to your users, you learn what they want much faster than if you sell through a middle-man.</li>
   </ul>
 </div>
+    `
+  },
+
+  // BUSINESS STORIES
+  // Public companies. Not projects I worked on. Numbers are from reporting named in the copy.
+  {
+    id: "zerodha-20-rupee-broker",
+    category: "business-stories",
+    title: "How Zerodha Grew 10x by Charging ₹20 a Trade",
+    question: "A broker that refused to call you with a stock tip became India's largest. It took no venture capital to do it.",
+    snapshot:
+      "Zerodha charged a flat ₹20 a trade, skipped stock tips, and grew from 1 million users in 2019 to 10.2 million by September 2022. Fortune India reported the 10x. No outside investors.",
+    approach: ["One price anyone can repeat", "No tips, no research desk", "Customers paid to join", "No venture capital"],
+    tags: ["Zerodha", "Startup growth", "10x", "Bootstrapped", "India", "Discount broker"],
+    difficulty: "Beginner",
+    company: "Public story",
+    date: "2022-09",
+    cover: "/case-studies/covers/zerodha.jpg",
+    coverAlt: "The Bombay Stock Exchange building on Dalal Street, with live prices on the ticker",
+    coverCredit: "BSEINDIA · CC BY-SA 3.0",
+    coverCreditUrl: "https://commons.wikimedia.org/wiki/File:BSE_building_at_Dalal_Street.JPG",
+    detailedSolution: `
+<p>This is a public business story, not a project I worked on. The figures below come from Fortune India, the Times of India, and Moneycontrol.</p>
+<h2>The joke that gave the value away</h2>
+<p>In 2010, Nithin and Nikhil Kamath opened a brokerage in Bengaluru and named it Zerodha. Zero, plus rodha, a Sanskrit word for obstruction. The offer was strange for the time. A trade cost ₹20. Not a percentage of the money you put in. Twenty rupees, whether the order was small or large.</p>
+<p>Full-service brokers charged a cut of the trade and employed people to phone you with buy and sell ideas. Some of them joked that ₹20 would not buy samosas. That joke is the whole case. Customers understood the price in one sentence. The incumbents were selling advice. Zerodha was selling the trade, and nothing else.</p>
+<h2>What the customer was actually buying</h2>
+<p>A discount broker does not tell you what to buy. It takes the order and gets out of the way. Zerodha spent nothing on a research desk, and it passed that saving on. Later it made equity delivery free and kept the ₹20 cap for intraday and futures trades. The promise stayed the same: you will not be surprised by the bill, and nobody will ring you with a tip.</p>
+<p>The unusual part was how they got customers. Most startups pay to acquire a user. Zerodha charged about ₹200 to open an account. Fortune India quoted Nithin Kamath saying they made money when a customer joined. The sign-up was not a cost. It was a fee.</p>
+<h2>How the 10x happened</h2>
+<p>The first year was small. Moneycontrol reported about 3,000 accounts. Growth was slow on purpose. They did not raise venture capital, so they were not obliged to buy users.</p>
+<p>Two outside changes did the heavy lifting after 2016. Cheap mobile data, and account opening that no longer needed a stack of paper. In the year to March 2017 they added about 170,000 customers, more than they had added in total before that.</p>
+<p>By January 2019 they were India's largest broker, with 8.47 lakh active clients, just ahead of ICICI Securities, according to the Times of India, citing NSE data. Then the pandemic pulled a new crowd into the market. Fortune India put the user base at 1 million in 2019 and 10.2 million by September 2022. That is the 10x. Same price. Same refusal to sell tips. A much bigger room.</p>
+<p>The business made money while it grew. Fortune India reported profit of ₹2,094 crore on revenue of ₹4,964 crore in FY22. That is the opposite of the usual startup chart, where the line of users goes up and the line of losses goes with it.</p>
+<h2>Why this is hard to copy, and what is not</h2>
+<p>The flat fee itself was copied. Other discount brokers showed up. What travelled less well was the restraint. No investor asking for a bigger year. No call centre whose job was to sound sure about a stock. A product, Kite, that active traders actually kept open. The Times of India quoted Nikhil Kamath saying nearly 90 percent of clients used it. The fee got people in the door. The screen kept them.</p>
+<p>If you are starting something, the usable piece is the sentence a stranger can repeat. "₹20, whatever the size of the trade." Not a deck. A price and a thing you will not do. Zerodha's thing was: we will not pretend to know which stock you should buy.</p>
+<h2>Questions people ask about Zerodha</h2>
+<h3>How did Zerodha grow so fast?</h3>
+<p>A flat ₹20 fee, free delivery trades later, and account opening that became easy on a phone. Fortune India reported users rising from 1 million in 2019 to 10.2 million by September 2022. They did not buy that growth with venture capital.</p>
+<h3>What is a discount broker?</h3>
+<p>A broker that executes the trade and does not sell research or stock tips. The missing research team is why the fee can be low.</p>
+<h3>Did Zerodha raise venture capital?</h3>
+<p>No. It stayed privately owned by the founders. That is why it could refuse to spend heavily to acquire customers.</p>
+<p>The same test, cheap and easy to understand, shows up in a different industry in <a href="/case-studies/business-stories/physics-wallah-youtube-to-unicorn">how Physics Wallah grew from a free YouTube class</a>. The opposite bet, an expensive course sold with a loan, is <a href="/case-studies/business-stories/why-byjus-failed">why Byju's failed</a>.</p>
+    `
+  },
+  {
+    id: "physics-wallah-youtube-to-unicorn",
+    category: "business-stories",
+    title: "How Physics Wallah Grew from a Free YouTube Class",
+    question: "A teacher in Prayagraj put physics on YouTube for free, then charged ₹999. Revenue grew ninefold in a year.",
+    snapshot:
+      "Physics Wallah grew from free YouTube classes to a $1.1 billion valuation in 2022. Alakh Pandey said revenue grew ninefold in FY22. Courses cost about ₹999 to ₹4,500, not a loan.",
+    approach: ["Free class as the shop window", "A price a family can pay", "Profitable before the fundraise", "Hindi, not a sales script"],
+    tags: ["Physics Wallah", "Startup growth", "Edtech", "YouTube", "India", "Unicorn"],
+    difficulty: "Beginner",
+    company: "Public story",
+    date: "2022-06",
+    cover: "/case-studies/covers/physics-wallah.jpg",
+    coverAlt: "A hand writing calculus on a blackboard",
+    coverCredit: "Monstera Production · Pexels",
+    coverCreditUrl: "https://www.pexels.com/photo/equations-written-on-blackboard-6238297/",
+    detailedSolution: `
+<p>This is a public business story, not a project I worked on. The figures below come from TechCrunch and YourStory, including numbers Alakh Pandey stated.</p>
+<h2>The class was the product</h2>
+<p>Alakh Pandey started teaching physics and chemistry for the JEE and NEET on YouTube in 2016, from Prayagraj. The videos were free. He talked the way a student revises, not the way a brand film talks. People who could not pay for Kota, or could not leave home, could still sit in the class.</p>
+<p>That is the unusual move. Most education companies start with a sales team and a price. He started with a teacher and a camera. The free video was not a trailer for a brand. It was the teaching.</p>
+<h2>The value, in one price</h2>
+<p>When he charged, the first course, Lakshya, was ₹999 for physics. YourStory reported that about 70,000 students signed up for that six-month course. Later paid batches sat around ₹1,000 to ₹4,500 a year. Rival apps were selling courses that cost tens of thousands of rupees, often more, and often with a loan attached.</p>
+<p>A parent could explain the purchase at the dinner table. "The same teacher, from the free videos, for less than a phone bill a month." That sentence is the value proposition. Not "personalised learning." Not "AI tutor." A known teacher, a low price, and no one sitting in the living room with a form.</p>
+<h2>Ninefold, then a unicorn</h2>
+<p>TechCrunch reported his statement that revenue in FY22 was nine times FY21, and that the company had been profitable since the start, with cash in the bank. In June 2022 Westbridge and GSV Ventures put in $100 million. The valuation was $1.1 billion. It was the company's first institutional round. The growth had already happened on YouTube and on a cheap course.</p>
+<p>YourStory put app signups in 2021 at 2.1 million. Offline centres came later, and those cost more, on the order of ₹30,000 to ₹35,000 a year. The online price stayed the hook. The classroom was an extra, not the thing that made the company.</p>
+<h2>What to copy</h2>
+<p>Give the real thing away long enough that strangers already trust the person. Then charge an amount a family can pay from this month's salary, not from a lender. Pandey did not outspend Byju's. He underpriced the fear. The student already knew his voice before anyone asked for money.</p>
+<p>The contrasting story, same students, opposite sale, is <a href="/case-studies/business-stories/why-byjus-failed">why Byju's failed after a $22 billion valuation</a>. A company that also refused outside money, in software rather than teaching, is <a href="/case-studies/business-stories/zoho-no-investors">how Zoho reached $1 billion with no investors</a>.</p>
+<h2>Questions people ask about Physics Wallah</h2>
+<h3>How did Physics Wallah grow?</h3>
+<p>Free JEE and NEET classes on YouTube, then a paid course around ₹999 to ₹4,500. Alakh Pandey said revenue grew ninefold in FY22. The company became a unicorn in June 2022 at $1.1 billion.</p>
+<h3>Why was the price the strategy?</h3>
+<p>Coaching in India was sold as a large, scary purchase. A four-figure course let a middle-class family say yes without a loan. The free videos had already done the convincing.</p>
+<h3>Was Physics Wallah profitable before funding?</h3>
+<p>Pandey told TechCrunch it had been profitable since the beginning. The $100 million round came after that, not before.</p>
+    `
+  },
+  {
+    id: "why-byjus-failed",
+    category: "business-stories",
+    title: "Why Byju's Failed After a $22 Billion Valuation",
+    question: "India's most valuable startup promised a teacher in an app. A lot of parents were sold an expensive course and a loan.",
+    snapshot:
+      "Byju's was valued at $22 billion in 2022 after raising over $5.8 billion. By early 2024 investors had marked it down toward $1 billion. The product people heard about and the sale they sat through were not the same thing.",
+    approach: ["Name the promise", "Name the actual sale", "Debt and late accounts", "What the markdown measured"],
+    tags: ["Byju's", "Startup failure", "Edtech", "India", "Valuation"],
+    difficulty: "Beginner",
+    company: "Public story",
+    date: "2024-02",
+    cover: "/case-studies/covers/byjus.jpg",
+    coverAlt: "An empty lecture hall facing a blank blackboard",
+    coverCredit: "Pixabay · Pexels",
+    coverCreditUrl: "https://www.pexels.com/photo/brown-wooden-chairs-207691/",
+    detailedSolution: `
+<p>This is a public business story, not a project I worked on. The figures below come from CNBC, TechCrunch, and later reporting in the Financial Express. It sticks to what those outlets documented: the valuation, the money raised, the sales model, the debt, and the accounts.</p>
+<h2>The promise was simple. The sale was not.</h2>
+<p>Byju's told India it would put a great teacher on a tablet. For a while, that was a clean value proposition. A child who could not get to a top school could still sit with a clear lesson. During the pandemic, when classrooms shut, investors believed it at full volume. In 2022 the company was valued at $22 billion, the highest for a startup in India. The Financial Express, citing TechCrunch, put the money raised from 2015 to 2022 at more than $5.8 billion.</p>
+<p>The unusual part is how far the sale drifted from that sentence. Families were visited at home. Courses ran for years and cost what a car costs. Many were financed. The person in the living room was not the teacher from the ad. The person was a salesperson with a target. Parents were not buying "a lesson tonight." They were signing a long contract, often before a child had sat through a week of it.</p>
+<h2>Buying size, then running out of trust</h2>
+<p>The money went into acquisitions as well as classes. Aakash, the coaching chain, cost close to $1 billion. WhiteHat Jr cost about $300 million. More brands were added on top. The company was assembling a pile of education businesses faster than it was proving that one of them kept students.</p>
+<p>When schools reopened, the rush to apps slowed. The bills did not. CNBC reported that Byju's was struggling with a $1.2 billion loan, that it had delayed financial filings, and that in 2023 its auditor, Deloitte, and three board members left. Operating losses for the core online business, once the late 2022 numbers appeared, were about ₹2,400 crore. In February 2024 the US unit, Byju's Alpha, filed for Chapter 11. BlackRock and others marked the stake down until reports put the company near $1 billion. A $22 billion headline had fallen by about 95 percent.</p>
+<p>Insolvency proceedings against the parent company followed in India. Courts and lenders spent the next year on where the money had gone, including a disputed transfer out of the US unit. Those fights are public record. They are not required to see the earlier break. The break was already in the sale.</p>
+<h2>The lesson, without the courtroom</h2>
+<p>A value proposition is the sentence a customer repeats before they pay. Byju's sentence was "a great teacher, on a screen." The payment was a multi-year course pushed in the home, often with credit. When those two sentences diverge, growth is a count of contracts, not of children who learned something. Contracts can be booked in a quarter. Learning shows up later, and by then the cash has been spent on the next acquisition.</p>
+<p>The company that sold the other sentence, a known teacher at a price you can pay this month, is <a href="/case-studies/business-stories/physics-wallah-youtube-to-unicorn">Physics Wallah</a>. The company that refused the pile of outside money altogether is <a href="/case-studies/business-stories/zoho-no-investors">Zoho</a>.</p>
+<h2>Questions people ask about the Byju's collapse</h2>
+<h3>Why did Byju's fail?</h3>
+<p>It sold long, expensive courses, often on finance, faster than it could show that students stayed and learned. It borrowed and acquired heavily. Filings slipped, the auditor left, and the valuation was cut from $22 billion in 2022 to around $1 billion in early 2024 reports.</p>
+<h3>What was Byju's valued at?</h3>
+<p>$22 billion at the 2022 peak. CNBC reported later markdowns that took published marks to about $1 billion.</p>
+<h3>How is this different from Physics Wallah?</h3>
+<p>Physics Wallah charged about ₹999 to ₹4,500 and gave the teaching away first on YouTube. Byju's asked for a large commitment up front, often through a salesperson in the house. One price a family can refuse easily. The other is a contract.</p>
+    `
+  },
+  {
+    id: "zoho-no-investors",
+    category: "business-stories",
+    title: "How Zoho Reached $1 Billion with No Investors",
+    question: "A software company in a Tamil Nadu village crossed a billion dollars in revenue. It never took venture capital.",
+    snapshot:
+      "Zoho reached more than $1 billion in annual revenue with no outside investors, no debt, and no IPO. Sridhar Vembu runs it from a village in Tenkasi. More than 50 business apps, priced so a small company can start free.",
+    approach: ["No outside money", "One product, then the next", "Hire and teach locally", "A price a small business can start on"],
+    tags: ["Zoho", "Bootstrapped", "Unusual business", "SaaS", "India"],
+    difficulty: "Beginner",
+    company: "Public story",
+    date: "2022-11",
+    cover: "/case-studies/covers/zoho.jpg",
+    coverAlt: "The gateway of the Kasi Viswanathar temple in Tenkasi, Tamil Nadu",
+    coverCredit: "Vinayaraj · CC BY-SA 4.0",
+    coverCreditUrl: "https://commons.wikimedia.org/wiki/File:Kasi_Viswanathar_temple,_Tenkasi_2014_(11).jpg",
+    detailedSolution: `
+<p>This is a public business story, not a project I worked on. The figures below come from TechCrunch, Business Standard, and The Hindu BusinessLine, including what Sridhar Vembu has said on the record.</p>
+<h2>The unusual decision</h2>
+<p>The normal story of a software company is a short one. Build a product, raise money, hire faster than revenue, sell or list. Zoho did not do that. Sridhar Vembu and his co-founders kept the company private. TechCrunch wrote in 2022 that Zoho had never taken outside investment. In November 2022 the company said annual revenue had crossed $1 billion. Vembu told Business Standard that even people inside Zoho had not believed an Indian product company could get there, because none had.</p>
+<p>He does not run it from a glass tower. After years in the US he moved to Govindapperi, a village in Tenkasi district in Tamil Nadu. The Hindu BusinessLine interviewed him there in 2023. By then the company had close to 12,000 people. A large share of the work sits in small towns, with people the company hired nearby and taught.</p>
+<h2>What a customer pays for</h2>
+<p>Zoho sells the software a business uses to keep itself standing: mail, documents, sales, books, support. TechCrunch counted more than 50 products, about 80 million users, and more than 600,000 businesses that pay. A small team can start free. A larger one pays a subscription that undercuts Salesforce, Google, and Microsoft on price, not on slogans.</p>
+<p>The value proposition is dull on purpose. "The tools to run the company, at a price you can keep paying, from a firm that does not need to flip you to the next investor." Dull is a feature when the buyer is a 20-person firm that cannot afford a migration every three years.</p>
+<h2>Why no investors was the product</h2>
+<p>Vembu's point, repeated in the BusinessLine interview, is freedom. In a downturn Zoho could accept slower growth and thinner profit so it would not have to lay people off. A company with a board full of funds, or a share price, has a harder time making that choice. He also said the company was profitable and carried no debt. Staying private was not a delay on the way to an IPO. He said they would not list.</p>
+<p>The cost of that choice is speed. Zoho did not become a household name in one news cycle. It added a product, made a modest profit, and funded the next product itself. That is a bad plan if the market disappears in eighteen months. It is a good plan if the customer is still going to need accounts and a help desk in twenty years.</p>
+<h2>What to copy</h2>
+<p>You do not need a village, and you do not need fifty products. You need one tool a real business will pay for next year, priced so they do not have to raise money of their own to afford you. Then you keep the profit and build the next tool. The unusual part of Zoho is not the software category. Every large company sells software. The unusual part is refusing the money that would have forced a different company.</p>
+<p>Another Indian company that stayed off venture capital and still grew 10x is <a href="/case-studies/business-stories/zerodha-20-rupee-broker">Zerodha</a>. The warning next to both stories is <a href="/case-studies/business-stories/why-byjus-failed">Byju's</a>, which raised more than $5 billion and still ran out of trust.</p>
+<h2>Questions people ask about Zoho</h2>
+<h3>Did Zoho raise venture capital?</h3>
+<p>No. TechCrunch and the company both describe it as never having taken outside investment. Vembu has said it will stay private.</p>
+<h3>How big is Zoho?</h3>
+<p>It said annual revenue crossed $1 billion in 2022. TechCrunch reported about 80 million users and more than 600,000 paying businesses at that time. The Hindu BusinessLine later described nearly 12,000 employees.</p>
+<h3>Why does it matter that the CEO works from a village?</h3>
+<p>Because the talent model matches the ownership model. Zoho hires and trains people in small towns instead of bidding only in Bengaluru and Chennai. That keeps costs sane and gives the company a pool its rivals are not fighting over.</p>
     `
   },
 ];

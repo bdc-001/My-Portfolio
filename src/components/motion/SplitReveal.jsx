@@ -30,7 +30,11 @@ const SplitReveal = ({
             onSplit: (self) =>
               gsap.from(by === "chars" ? self.chars : self.words, {
                 yPercent: 115,
-                duration: by === "chars" ? 0.9 : 1.1,
+                rotationX: -75,
+                z: -40,
+                transformPerspective: 700,
+                transformOrigin: "50% 100% -20px",
+                duration: by === "chars" ? 1.1 : 1.3,
                 stagger: stagger ?? (by === "chars" ? 0.012 : STAGGER),
                 delay,
                 scrollTrigger: trigger === "scroll" ? { trigger: ref.current, start: "top 88%", once: true } : undefined,

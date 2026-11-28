@@ -50,14 +50,9 @@ const Contact = () => {
     <footer id="contact" ref={root} className="relative overflow-hidden">
       <div data-footer-inner className="will-change-transform">
         <div className="container-site pt-28 md:pt-44">
-          <GlowCard className="overflow-hidden !rounded-[28px] px-6 py-14 sm:px-12 md:px-16 md:py-20">
-            <div
-              className="pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent)/0.22),transparent)]"
-              aria-hidden
-            />
-
+          <GlowCard className="overflow-hidden px-6 py-14 sm:px-12 md:px-16 md:py-20">
             <div className="relative">
-              <SplitReveal className="display max-w-[11em] text-[clamp(2.75rem,7.5vw,6.25rem)] leading-[0.98]">
+              <SplitReveal className="display max-w-[12em] text-[clamp(2.75rem,7vw,6rem)]">
                 Let&apos;s build <span className="text-neutral-500">something bold.</span>
               </SplitReveal>
               <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-neutral-400">
@@ -69,10 +64,10 @@ const Contact = () => {
                   <Magnetic strength={0.2}>
                     <a
                       href={`mailto:${CONTACT.email}`}
-                      className="group inline-flex items-center gap-3 rounded-full bg-bone px-5 py-3.5 text-[15px] font-medium tracking-normal text-ink transition-colors hover:bg-white sm:pl-6 sm:pr-3.5 sm:text-lg"
+                      className="group inline-flex items-center gap-3 rounded-[3px] bg-bone px-5 py-3.5 text-[15px] font-medium tracking-normal text-ink transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-white active:translate-y-px sm:pl-6 sm:pr-3.5 sm:text-lg"
                     >
                       <span className="break-all">{CONTACT.email}</span>
-                      <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-bone transition-transform duration-500 ease-expo group-hover:rotate-45 sm:flex">
+                      <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-[3px] bg-ink text-bone transition-transform duration-500 ease-expo group-hover:rotate-45 sm:flex">
                         <FiArrowUpRight className="h-4 w-4" />
                       </span>
                     </a>
@@ -80,7 +75,7 @@ const Contact = () => {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-neutral-300 transition-colors hover:border-white/40 hover:text-bone"
+                    className="flex h-12 w-12 items-center justify-center rounded-[3px] border border-white/15 text-neutral-300 transition-colors hover:border-white/40 hover:text-bone"
                     aria-label={copied ? "Email copied" : "Copy email address"}
                   >
                     {copied ? <FiCheck className="h-4 w-4" /> : <FiCopy className="h-4 w-4" />}
@@ -105,7 +100,7 @@ const Contact = () => {
         <div className="container-site mt-14 overflow-hidden pb-3 [container-type:inline-size] md:mt-20 md:pb-5">
           <p
             data-wordmark
-            className="select-none whitespace-nowrap bg-gradient-to-b from-white/[0.16] to-white/[0.02] bg-clip-text text-center font-display text-[length:11.6cqw] font-light leading-[1.05] tracking-[-0.05em] text-transparent"
+            className="select-none whitespace-nowrap text-center font-display text-[clamp(2.75rem,8vw,6rem)] leading-[0.95] tracking-[-0.03em] text-bone/20"
             aria-hidden
           >
             {PROFILE.name}

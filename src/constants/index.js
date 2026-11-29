@@ -7,6 +7,10 @@ import accessShieldImage from "../assets/projects/accessshield.webp";
 import convinImage from "../assets/projects/convin.webp";
 import aspireImage from "../assets/projects/aspire.webp";
 import revenueImage from "../assets/projects/revenue-attribution.webp";
+import utsavPhoto from "../assets/testimonials/utsav-tiwari.jpg";
+import umerPhoto from "../assets/testimonials/umer-ashik.jpg";
+import anujPhoto from "../assets/testimonials/anuj-singh.jpg";
+import zeeshanPhoto from "../assets/testimonials/zeeshan-akhtar.jpg";
 
 export const PROFILE = {
   name: "Arsalaan Mohammed",
@@ -395,18 +399,47 @@ export const COUPLET = {
   author: "Allama Iqbal",
 };
 
+/** LinkedIn recommendations. `highlight` must be an exact substring of `text`. */
 export const TESTIMONIALS = [
   {
-    text: "I had the pleasure of working with Arsalaan on a comprehensive secondary research project focusing on 10+ Japanese and Western automotive OEMs. His work was exceptionally well-organized and thorough, showcasing his strong problem-solving and logical thinking abilities.",
-    author: "Anuj Singh",
-    role: "Strategy at Accenture Japan",
+    text: "I had the opportunity to work closely with Arsalaan from the Product team, where he owned the Analytics and Billing modules end-to-end. He has an excellent eye for detail and a strong understanding of both product and business requirements. What stood out most was his sense of ownership: he consistently went the extra mile to ensure things were well thought through, executed smoothly, and delivered with quality. He is sharp, dependable, collaborative, and always open to feedback and discussion. I've really enjoyed working with Arsalaan and would highly recommend him to any product team looking for someone who takes true ownership and gets things done.",
+    highlight: "someone who takes true ownership and gets things done",
+    author: "Utsav Tiwari",
+    role: "Customer Success & Revenue Strategy, Enterprise SaaS",
+    relation: "Senior colleague",
+    date: "Aug 2026",
+    photo: utsavPhoto,
   },
   {
-    text: "Arsalaan demonstrated exceptional skill and dedication at Mailmodo. He analyzed low PageSpeed pages and focused on improving Core Web Vitals (INP & LCP), providing technical solutions that enhanced mobile scores. His contributions have been invaluable for the organization.",
+    text: "When I first met Arsalaan over a Google Meet call back when he was an intern, I honestly thought he'd just be another face passing through. I couldn't have been more wrong. Watching him work his way up to an APM has been incredible. What sets Arsalaan apart is his pure curiosity. He wants to understand everything, not just his side of product management. His requirements are always clean, but his biggest strength is listening and communication, which is rare for a PM. We would brainstorm an abstract idea, and he'd show up the next day with a solid solution.",
+    highlight: "What sets Arsalaan apart is his pure curiosity.",
+    author: "Mohammed Umer Ashik S",
+    role: "Product Design Manager at Equal AI",
+    relation: "Senior colleague",
+    date: "Jun 2026",
+    photo: umerPhoto,
+  },
+  {
+    text: "I had the pleasure of working with Arsalaan on a comprehensive secondary research project focusing on 10+ Japanese and Western automotive OEMs. His work was exceptionally well-organized and thorough, showcasing his strong problem-solving and logical thinking abilities.",
+    highlight: "exceptionally well-organized and thorough",
+    author: "Anuj Singh",
+    role: "Strategy at Accenture",
+    relation: "Managed me directly",
+    date: "Jun 2024",
+    photo: anujPhoto,
+  },
+  {
+    text: "Arsalaan did a project with me at Mailmodo where he demonstrated exceptional skill and dedication. During this project he analyzed the low PageSpeed pages using lab and user environments, focused on improving Core Web Vitals such as Input Delay (INP) and Largest Contentful Paint (LCP), and provided technical solutions aimed at enhancing the mobile page speed score. Arsalaan's contributions have been invaluable for the organization.",
+    highlight: "exceptional skill and dedication",
     author: "Zeeshan Akhtar",
     role: "Ex-Head of Marketing at Mailmodo",
+    relation: "Managed me directly",
+    date: "Jun 2024",
+    photo: zeeshanPhoto,
   },
 ];
+
+export const RECOMMENDATIONS_URL = "https://www.linkedin.com/in/arsalaan-pm/details/recommendations/";
 
 export const CONTACT = {
   address: "Bangalore, Karnataka",

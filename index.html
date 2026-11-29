@@ -89,6 +89,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://images.unsplash.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" />
+
+    <!-- Assets are cached as immutable, so a bad copy (e.g. HTML served mid-deploy) would blank the page for a year: refetch them once and reload. -->
+    <script>
+      addEventListener("error", function (e) {
+        var el = e.target;
+        if (!el || !/\/assets\//.test(el.src || el.href || "")) return;
+        try {
+          if (sessionStorage.getItem("kh-boot-retry")) return;
+          sessionStorage.setItem("kh-boot-retry", "1");
+        } catch (_) { return; }
+        var urls = [].map.call(document.querySelectorAll('script[src*="/assets/"],link[href*="/assets/"]'), function (n) { return n.src || n.href; });
+        Promise.all(urls.map(function (u) { return fetch(u, { cache: "reload" }).catch(function () {}); })).then(function () { location.reload(); });
+      }, true);
+    </script>
   </head>
   <body>
     <div id="root"></div>

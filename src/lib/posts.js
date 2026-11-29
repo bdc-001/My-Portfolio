@@ -31,6 +31,22 @@ export const POSTS = Object.entries(metas)
 
 export const LATEST_SLUG = POSTS[0]?.slug;
 
+/** The pinned lead story: the post marked `featured: true`, else the newest. */
+export const FEATURED_POST = POSTS.find((post) => post.featured) ?? POSTS[0];
+
+export const SERIES = {
+  "end-of-ai": {
+    title: "The end of AI",
+    blurb: "What the end of AI actually looks like, for your paycheck, your industry and your classroom. Start with the central essay, then go deeper.",
+  },
+};
+
+/** Posts in a series ordered by their `part`; part 1 is the hub essay. */
+export const getSeries = (id) =>
+  id && SERIES[id]
+    ? { id, ...SERIES[id], posts: POSTS.filter((post) => post.series === id).sort((a, b) => Number(a.part) - Number(b.part)) }
+    : null;
+
 export const getPost = (slug) => POSTS.find((post) => post.slug === slug);
 
 export const getAdjacentPosts = (slug) => {

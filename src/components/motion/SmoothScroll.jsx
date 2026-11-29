@@ -8,7 +8,7 @@ const SmoothScroll = () => {
     // Touch devices keep native scrolling: Lenis adds a per-frame JS loop there for no visual gain.
     if (prefersReducedMotion() || !hasFinePointer()) return undefined;
 
-    const lenis = new Lenis({ lerp: 0.2, wheelMultiplier: 1.2, smoothWheel: true });
+    const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true });
     setLenis(lenis);
     lenis.on("scroll", ScrollTrigger.update);
 

@@ -13,6 +13,7 @@ const Cover = ({ post, className = "", eager = false }) => {
       src={post.coverImage}
       alt={post.coverAlt ?? ""}
       className={`h-full w-full object-cover transition-transform duration-[1.4s] ease-expo group-hover:scale-[1.03] ${className}`}
+      style={{ objectPosition: post.coverPosition || "center" }}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
       decoding="async"

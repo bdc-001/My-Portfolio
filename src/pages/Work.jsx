@@ -225,7 +225,7 @@ const Work = () => (
   <>
     <SEO
       title="Work by Arsalaan Mohammed, Product Manager"
-      description="Product roles at Convin and Aspire, plus AI products I've built and shipped: Stayora, Product OS, QuanTum and AccessShield."
+      description="Product roles at Convin and Aspire, plus AI products I've built and shipped: Loop, Niyam, Stayora and QuanTum."
     />
 
     <section className="relative isolate overflow-hidden">

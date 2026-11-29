@@ -47,11 +47,11 @@ That's the honest version. I learned a lot of it without meaning to.
 
 Design was one of the first places I felt it.
 
-The design team was removed. Completely. There are no designers now.
-
-I still needed a screen before anyone could react to a feature. So I build them in Lovable. I describe the flow. I get a screen people can click through, while the question is still fresh. No design team is in that step.
+I still needed a screen before anyone could react to a feature, and there was no longer anyone to hand that step to. So I build them in Lovable. I describe the flow. I get a screen people can click through, while the question is still fresh.
 
 ![The Lovable logo](./screens.webp "Lovable. This is where I build the screens. | Lovable")
+
+The practice I use so those screens are something engineering can build, not just click, is in [how to prototype with AI and ship a production-ready design](/blog/ai-prototype-production-ready-design).
 
 On 9 June I could not have done this. I picked it up because that work landed on my desk.
 
@@ -77,7 +77,7 @@ The screens, and this content system. I built both. Not as a plan I made in adva
 
 I still work with engineering. They are still in the room. A product manager who stops doing that just builds the wrong thing, faster.
 
-Design is not a handoff anymore. There is no design team to give a screen to. And the content does not wait on a marketing team either. A feature leaves the codebase, and the system I coded turns it into a LinkedIn post, a carousel, a product video, a one-pager and a sales brief.
+Design is not a handoff for me anymore. I make the first screen myself. And the content does not wait on a marketing team either. A feature leaves the codebase, and the system I coded turns it into a LinkedIn post, a carousel, a product video, a one-pager and a sales brief.
 
 I'm not only the person who connects teams anymore. A lot of the making is mine now.
 

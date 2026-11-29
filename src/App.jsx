@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
@@ -15,6 +15,7 @@ const loadWork = () => import("./pages/Work");
 const loadWorkDetail = () => import("./pages/WorkDetail");
 const loadBlog = () => import("./pages/Blog");
 const loadBlogPost = () => import("./pages/BlogPost");
+const loadContribute = () => import("./pages/Contribute");
 const loadCaseStudies = () => import("./pages/CaseStudies");
 const loadCaseStudyCategory = () => import("./pages/CaseStudyCategory");
 const loadCaseStudyDetail = () => import("./pages/CaseStudyDetail");
@@ -23,6 +24,7 @@ const Work = lazy(loadWork);
 const WorkDetail = lazy(loadWorkDetail);
 const Blog = lazy(loadBlog);
 const BlogPost = lazy(loadBlogPost);
+const Contribute = lazy(loadContribute);
 const CaseStudies = lazy(loadCaseStudies);
 const CaseStudyCategory = lazy(loadCaseStudyCategory);
 const CaseStudyDetail = lazy(loadCaseStudyDetail);
@@ -117,9 +119,12 @@ const Shell = () => {
                 <Routes location={location}>
                   <Route path="/" element={<Home />} />
                   <Route path="/work" element={<Work />} />
+                  <Route path="/work/product-os" element={<Navigate to="/work/loop" replace />} />
+                  <Route path="/work/accessshield" element={<Navigate to="/work/niyam" replace />} />
                   <Route path="/work/:slug" element={<WorkDetail />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
+                  <Route path="/contribute" element={<Contribute />} />
                   <Route path="/case-studies" element={<CaseStudies />} />
                   <Route path="/case-studies/:category" element={<CaseStudyCategory />} />
                   <Route path="/case-studies/:category/:id" element={<CaseStudyDetail />} />

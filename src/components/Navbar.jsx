@@ -1,8 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiArrowUpRight } from "react-icons/fi";
-import { CONTACT, PROFILE } from "../constants";
+import { PROFILE } from "../constants";
 import { EASE, scrollToTarget, setScrollLocked } from "../lib/motion";
 import Magnetic from "./motion/Magnetic";
 
@@ -101,9 +100,6 @@ const Navbar = () => {
         </div>
 
         <div className="hidden items-center gap-1.5 md:flex">
-          <a href={CONTACT.resume} target="_blank" rel="noopener noreferrer" className="btn-ghost !px-4 !py-2 text-[13px]">
-            Resume
-          </a>
           <Magnetic strength={0.25}>
             <Link to="/#contact" className="btn-primary !px-4 !py-2 text-[13px]">
               Get in touch
@@ -168,9 +164,6 @@ const Navbar = () => {
                 <Link to="/#contact" className="btn-primary flex-1 justify-center">
                   Get in touch
                 </Link>
-                <a href={CONTACT.resume} target="_blank" rel="noopener noreferrer" className="btn-ghost flex-1 justify-center">
-                  Resume <FiArrowUpRight className="h-3.5 w-3.5" />
-                </a>
               </motion.div>
             </div>
           </motion.div>

@@ -30,9 +30,17 @@ button,
 input,
 textarea,
 select {
-  font-family: Geist, "Segoe UI", system-ui, sans-serif;
+  font-family: Figtree, "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Preflight maps these to the mono family, which is Figtree on this site. */
+code,
+kbd,
+pre,
+samp {
+  font-family: theme("fontFamily.code");
 }
 
 html {

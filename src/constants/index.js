@@ -49,6 +49,16 @@ export const NOW = [
 /** The hero ship log. `stage`: 0 discover, 1 building, 2 shipped. Keep it to what you're actually working on. */
 export const HERO_BUILDS = [
   {
+    id: "loop",
+    stage: 2,
+    title: "Loop",
+    source: "Side build",
+    problem: "A release shipped in the repo, and the launch was still a blank page.",
+    build: "Loop drafts the campaign and the film from the code, then waits.",
+    outcome: { value: "100%", label: "Approved before it files in Drive" },
+    href: "/work/loop",
+  },
+  {
     id: "self-hosted-llms",
     stage: 2,
     title: "Self-hosted LLMs",
@@ -57,16 +67,6 @@ export const HERO_BUILDS = [
     build: "Fine-tuned open models, served on our own H200s.",
     outcome: { value: "−65%", label: "LLM infra cost" },
     href: "/work/convin",
-  },
-  {
-    id: "stayora",
-    stage: 2,
-    title: "Stayora trip agent",
-    source: "Side build",
-    problem: "AI trip planners stop at a paragraph and leave the booking to you.",
-    build: "An agent that plans the trip, asks for approval, then books it.",
-    outcome: { value: "Live", label: "Plan, approve, pay in ₹" },
-    href: "/work/stayora",
   },
   {
     id: "rule-engine",
@@ -79,14 +79,14 @@ export const HERO_BUILDS = [
     href: "/work/convin",
   },
   {
-    id: "product-os",
-    stage: 1,
-    title: "Product OS copilot",
+    id: "stayora",
+    stage: 2,
+    title: "Stayora trip agent",
     source: "Side build",
-    problem: "Every PRD started with an hour of digging through Jira, chat and code.",
-    build: "One copilot over Jira, team chat, the codebase and customer calls.",
-    outcome: { value: "4", label: "Sources, one copilot" },
-    href: "/work/product-os",
+    problem: "AI trip planners stop at a paragraph and leave the booking to you.",
+    build: "An agent that plans the trip, asks for approval, then books it.",
+    outcome: { value: "Live", label: "Plan, approve, pay in ₹" },
+    href: "/work/stayora",
   },
   {
     id: "rejected-calls",
@@ -112,8 +112,8 @@ export const HERO_BUILDS = [
 
 export const ABOUT_PARAGRAPHS = [
   "I was hired to keep teams talking. A year later, I make the things those conversations used to hand off.",
-  "At Convin there is no design team left to draw the screen, so I prototype it in Lovable and put it in front of people while the question is still warm. The words that leave with a feature are built the same way. I coded pipelines that read a release from the codebase and turn it into the LinkedIn post, the carousel, the product video, the one-pager and the sales brief. Gumloop only carries them out.",
-  "The morning is already on the desk before I sit down. Sourabh, a PM OS I built, has the Jira tickets, the internal messages and the codebase in one place, and customer calls come in through Fireflies. I look for the thread they share, and the PRD starts there. Cursor stays open on the repo. Claude drafts. Lately Grok runs the next step, and I still read the end before anything is allowed to move.",
+  "A feature leaves as something people can click, and as the words that go with it. I put the screen in front of someone while the question is still warm. The post, the carousel, the film, the one-pager and the brief leave with it.",
+  "The morning is already on the desk before I sit down. The tickets, the messages, the code and the calls are already in one place. I look for the thread they share, and the writing starts there. I still read the end before anything is allowed to move.",
 ];
 
 export const ABOUT_STATS = [
@@ -146,13 +146,13 @@ export const JOURNEY = [
   },
   {
     when: "Jan – May 2023",
-    title: "Junior Product Manager, Aspire",
-    text: "Owned a payment-rail migration for high-value accounts and automated accounting integrations for SMEs.",
+    title: "Product Management Intern, Aspire",
+    text: "Migrated 800+ clients across payment rails with zero downtime, and automated accounting integrations for 1,000+ SMEs.",
   },
   {
     when: "Sept 2023 – now",
-    title: "Associate Product Manager, Convin.ai",
-    text: "Joined on a PPO. Now shaping LLM infrastructure, automated QA, and AI insight delivery for enterprise CX teams.",
+    title: "Associate Product Manager II, Convin.ai",
+    text: "Joined on a PPO, full-time since June 2025. Now leading LLM cost, Convin Sense billing and MCP for enterprise CX teams.",
   },
 ];
 
@@ -163,20 +163,20 @@ export const WORK = [
     featured: true,
     title: "Convin",
     subtitle: "Making enterprise conversation intelligence cheaper, smarter, and self-serve.",
-    role: "Associate Product Manager",
-    period: "Sept 2023 – Present",
+    role: "Associate Product Manager II",
+    period: "June 2025 – Present",
     image: convinImage,
     category: "B2B SaaS · AI",
     problem:
-      "Convin's AI stack depended on expensive third-party LLM infrastructure, QA for customer conversations was largely manual, and insights rarely reached the people who could act on them.",
+      "Convin's AI stack depended on expensive third-party LLM inference, QA rules for customer conversations needed engineering tickets, and insights rarely reached the leaders who could act on them.",
     solution:
-      "Led the migration to self-hosted H200 GPU clusters running fine-tuned models. Designed a no-code Rule Engine so CX teams could automate QA without engineering help, and shipped an LLM-powered insight delivery system that pushes what matters to reps and leaders.",
+      "Benchmarked ~10 models against human-reviewed datasets and moved the workload to self-hosted Qwen, with a cost dashboard steering model routing. Built the usage-based billing and monetisation foundation for Convin Sense, led a security-first MCP rollout, shipped LLM conversational insights for enterprise CXOs, bilingual voice agents, and a no-code Rule Engine QA teams run themselves.",
     impact: [
-      { value: "65%", label: "LLM infrastructure cost reduction" },
-      { value: "$1.7M", label: "Renewals influenced" },
-      { value: "140k", label: "API calls served per day" },
+      { value: "~65%", label: "LLM inference cost cut" },
+      { value: "28", label: "Enterprise accounts on the Rule Engine ($1.3M ACV)" },
+      { value: "+20%", label: "Weekly active leadership users" },
     ],
-    stack: ["LLM Infrastructure", "No-code Rule Engine", "AI Strategy", "Enterprise CX"],
+    stack: ["LLM Cost & Evals", "Usage-based Billing", "MCP", "Voice Agents", "No-code Rule Engine"],
     relatedPosts: ["the-gold-in-rejected-calls"],
   },
   {
@@ -185,26 +185,50 @@ export const WORK = [
     featured: true,
     title: "Aspire",
     subtitle: "Migrating high-value accounts and automating SME accounting, without breaking trust.",
-    role: "Junior Product Manager",
+    role: "Product Management Intern",
     period: "Jan 2023 – May 2023",
     image: aspireImage,
     category: "Fintech",
     problem:
       "A critical migration of high-value accounts between payment rails, alongside slow, manual accounting workflows for SME customers.",
     solution:
-      "Owned the end-to-end Nium-SG to DBS-HK payment rail migration. Drove QuickBooks Online and Xero API integrations to automate bank-feed syncing for customers.",
+      "Owned the migration of 800+ clients from Nium-SG to DBS-HK payment rails across engineering, compliance and ops. Drove QuickBooks Online and Xero integrations that automate expense categorisation and bank-feed sync.",
     impact: [
-      { value: "<1.25%", label: "Migration error rate" },
-      { value: "+15%", label: "CSAT" },
-      { value: "10%", label: "Operating cost reduction" },
+      { value: "800+", label: "Clients migrated" },
+      { value: "Zero", label: "Downtime on high-value accounts" },
+      { value: "1,000+", label: "SME clients on automated sync" },
     ],
     stack: ["Payment Rails", "API Integrations", "Migration Planning", "Fintech Ops"],
     relatedPosts: [],
   },
   {
-    slug: "stayora",
+    slug: "loop",
     type: "project",
     track: "flagship",
+    title: "Loop",
+    subtitle: "Every release becomes a launch. The campaign and the film come from the code, the team approves, and Loop files them in Drive.",
+    role: "Solo builder",
+    period: "2026",
+    image: productOsImage,
+    category: "Launch marketing · AI",
+    repo: "https://github.com/bdc-001/Product-OS",
+    pipeline: ["Read the release", "Draft the launch", "Team approves", "File it in Drive"],
+    problem:
+      "The code merges, and the launch is still a blank page. The post, the one-pager and the film have to be written by hand from a release nobody has time to reread.",
+    solution:
+      "Built Loop, a self-hosted workspace whose main job is the launch. It reads what merged, drafts the campaign and the launch film from the code, and files them in Drive after the team approves. The same place holds the week, Jira, Cliq, PRDs, prototypes and the roadmap, plus sales tasks, avatar videos and a market watch. Each workspace brings its own AI keys. Nothing writes back to Jira until a person says so.",
+    impact: [
+      { value: "100%", label: "Launches approved before they file" },
+      { value: "Drive", label: "Campaigns and films land in Drive" },
+      { value: "MIT", label: "Open source and self-hosted" },
+    ],
+    stack: ["Next.js", "TypeScript", "Material UI", "FastAPI", "SQLite", "PostgreSQL", "Redis", "Playwright"],
+    relatedPosts: [],
+  },
+  {
+    slug: "stayora",
+    type: "project",
+    track: "build",
     title: "Stayora",
     subtitle: "Hotel booking for India, with an AI travel agent that plans the whole trip and waits for your approval before anyone pays.",
     role: "Solo builder",
@@ -224,30 +248,6 @@ export const WORK = [
       { value: "100%", label: "Bookings human-approved" },
     ],
     stack: ["React", "TypeScript", "Express", "MongoDB", "FastAPI", "PydanticAI", "Stripe", "Playwright"],
-    relatedPosts: [],
-  },
-  {
-    slug: "product-os",
-    type: "project",
-    track: "build",
-    title: "Product OS",
-    subtitle: "A self-hosted workspace for product work: notes, PRDs, prototypes, roadmap and launch docs in one place, with a copilot that knows your tickets and your code.",
-    role: "Solo builder",
-    period: "2026",
-    image: productOsImage,
-    category: "Product tooling · AI",
-    repo: "https://github.com/bdc-001/Product-OS",
-    pipeline: ["Jira, chat & code", "Index the context", "Draft PRD or prototype", "Approve & ship"],
-    problem:
-      "A PM's context is scattered across Jira, team chat, docs, the codebase and a dozen drafts. Every PRD, release note and campaign starts with an hour of digging before any real thinking happens.",
-    solution:
-      "Built one workspace that pulls it all together. Jira tickets, team chat and an indexed branch of the codebase feed into notes, PRDs (with AI drafts from tickets and code), interactive prototypes, a searchable document library, the roadmap and release comms. A copilot drafts answers and proposes actions from that context, and any write back to Jira waits for my approval.",
-    impact: [
-      { value: "9", label: "Workspace areas, from notes to marketing" },
-      { value: "4", label: "Integrations: Jira, Cliq, Git, Drive" },
-      { value: "Local", label: "Self-hosted, data stays on your machine" },
-    ],
-    stack: ["Next.js", "TypeScript", "Material UI", "FastAPI", "SQLite", "Playwright"],
     relatedPosts: [],
   },
   {
@@ -275,27 +275,27 @@ export const WORK = [
     relatedPosts: [],
   },
   {
-    slug: "accessshield",
+    slug: "niyam",
     type: "project",
     track: "build",
     image: accessShieldImage,
-    title: "AccessShield",
-    subtitle: "Four AI agents that audit a website for ADA compliance and hand back the fixes in plain English.",
+    title: "Niyam",
+    subtitle: "Four agents scan a website, grade it A+ to F, and hand the owner ADA fixes in plain English.",
     role: "Solo builder",
     period: "2026",
     category: "Compliance · AI agents",
     repo: "https://github.com/bdc-001/ADA-Compliance",
     pipeline: ["Scout", "Audit", "Fix", "Report"],
     problem:
-      "Small businesses get hit with ADA lawsuits over issues they didn't know existed, and accessibility reports are written for auditors, not owners.",
+      "Small businesses get sued over ADA issues they never saw, and the report is written for an auditor, not the person who has to fix the page.",
     solution:
-      "A Scout renders the site in a headless browser, an Auditor runs 34 WCAG 2.1 AA checks and scores lawsuit risk, an Engineer uses Gemini Vision to write real alt text and code fixes, and a Closer turns it all into a plain-English report. Know your risk in 30 seconds; fix it in 30 minutes.",
+      "Niyam runs four agents in a row. A Scout renders the page. An Auditor runs 34 WCAG 2.1 AA checks with axe-core, grades it A+ to F, and scores the lawsuit risk. An Engineer uses a vision model to write real alt text and copy-paste fixes. A Closer says it in plain English, the kind of line an owner understands: a blind visitor cannot use this form. A free scan covers the homepage. A deeper audit walks up to 10 pages and exports the fixes. A script tag stays on the live site and keeps repairing alt text and ARIA.",
     impact: [
       { value: "34", label: "WCAG 2.1 AA checks" },
-      { value: "4", label: "Autonomous agents" },
-      { value: "30s", label: "To a risk score" },
+      { value: "4", label: "Agents: scout, audit, fix, report" },
+      { value: "A–F", label: "Grade, plus a lawsuit risk score" },
     ],
-    stack: ["Python", "FastAPI", "Playwright", "Gemini Vision"],
+    stack: ["Python", "FastAPI", "Playwright", "axe-core", "Gemini", "OpenAI"],
     relatedPosts: [],
   },
   {

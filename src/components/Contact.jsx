@@ -80,6 +80,10 @@ const Contact = () => {
                   >
                     {copied ? <FiCheck className="h-4 w-4" /> : <FiCopy className="h-4 w-4" />}
                   </button>
+                  <a href={CONTACT.resume} download="Arsalaan_Mohammed_Resume_2026.pdf" className="btn-ghost h-12">
+                    <FiDownload className="h-4 w-4" aria-hidden />
+                    Download resume
+                  </a>
                 </div>
 
                 <ul className="flex flex-wrap gap-2">
@@ -112,14 +116,6 @@ const Contact = () => {
             <p>
               © {new Date().getFullYear()} Keep Hustling · {PROFILE.name} · {CONTACT.address}
             </p>
-            <a
-              href={CONTACT.resume}
-              download="Arsalaan_Mohammed_Resume.pdf"
-              className="inline-flex items-center gap-2 transition-colors hover:text-bone"
-            >
-              <FiDownload className="h-3.5 w-3.5" aria-hidden />
-              For the HODs &amp; hiring managers
-            </a>
             <button
               type="button"
               onClick={() => scrollToTarget(0)}

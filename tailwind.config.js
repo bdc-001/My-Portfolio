@@ -7,9 +7,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Geist', '"Segoe UI"', 'system-ui', 'sans-serif'],
-        display: ['Geist', '"Segoe UI"', 'system-ui', 'sans-serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
+        sans: ['Figtree', '"Segoe UI"', 'system-ui', 'sans-serif'],
+        display: ['Figtree', '"Segoe UI"', 'system-ui', 'sans-serif'],
+        serif: ['Figtree', '"Segoe UI"', 'system-ui', 'sans-serif'],
+        // Labels and counters share the site face; only code blocks keep a true monospace.
+        mono: ['Figtree', '"Segoe UI"', 'system-ui', 'sans-serif'],
+        code: ['ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
       },
       colors: {
         primary: 'var(--color-text-primary)',
@@ -56,7 +59,7 @@ export default {
       },
       letterSpacing: {
         label: '0.04em',
-        display: '-0.045em',
+        display: '-0.03em',
       },
       transitionTimingFunction: {
         expo: 'cubic-bezier(0.16, 1, 0.3, 1)',

@@ -16,7 +16,7 @@ summary:
 
 The offer said Associate Product Manager.
 
-I had wanted those words. At IIT I coordinated the Product Management Club, and I did it without really knowing what a product manager was. Then a few months at Aspire, in Singapore, as a junior product manager. So when the PPO came, I treated the title like the job.
+I had wanted those words. At IIT I coordinated the Product Management Club, and I did it without really knowing what a product manager was. Then a few months at Aspire, in Singapore, as a product management intern. So when the PPO came, I treated the title like the job.
 
 People still ask what a first year as a product manager looks like. On 9 June 2025 I would have answered with that line.
 

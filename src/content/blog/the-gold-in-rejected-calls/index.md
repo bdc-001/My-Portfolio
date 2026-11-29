@@ -1,6 +1,6 @@
 ---
-title: "AI & Lead Identification: Uncovering the Gold in Rejected Conversations"
-excerpt: Most companies look for growth in the wrong places. Analyzing dozens of sales calls revealed that the shortest conversations often hold the most valuable intelligence.
+title: "The Gold in Rejected Calls: What 100 'Dead' Sales Conversations Taught Me"
+excerpt: "Everyone skips the 30-second rejected calls. I put on headphones and listened to 100 of them. They held the clearest signal in the funnel, and the AI was misreading it."
 date: 2025-12-22
 tags: [Product Strategy, AI/LLM, Sales, Lead Generation]
 cover: ./cover.webp
@@ -84,3 +84,5 @@ The real gold is not in finding more people to talk to. It is in truly understan
 Whether it is identifying car renters in Mumbai or selling enterprise software in Silicon Valley, the principles remain the same. Listen to the short calls, define your NICP, deliver insights proactively, and align your incentives with impact.
 
 The mountain of data is not the obstacle. It is the mine. You just have to know where to dig.
+
+If you want the method on its own, with the three labels and a rule sheet a CX lead can edit, it is in [your AI call center is skipping the 30-second calls](/blog/ai-call-center-skipping-30-second-calls).

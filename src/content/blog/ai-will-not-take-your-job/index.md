@@ -46,7 +46,7 @@ That is a fairer question. It is also one you can do something about.
 
 Design was one of the first places I felt it.
 
-The design team was removed. Completely. There are no designers now. I still needed a screen before anyone could react to a feature. So I build them in Lovable. I describe the flow. I get something people can click through while the question is still warm.
+I still needed a screen before anyone could react to a feature, and the person who used to draw it was no longer in the room. So I build them in Lovable. I describe the flow. I get something people can click through while the question is still warm.
 
 ![The Lovable logo on a dark card](./screens.webp "Lovable. This is where the screens get built now. | Lovable")
 
@@ -101,8 +101,11 @@ Those are AI skills for freshers in the sense that matters. The tools change eve
 If you want a practice plan for this year, keep it small.
 
 1. Pick one tool and use it every week on real work, not only demos.
+
 2. Keep a short before-and-after note. What you asked. What you changed. What you threw away.
+
 3. Ship one thing a month that a manager, mentor or friend can open without you explaining it.
+
 4. Read one piece of work you did not generate. A call transcript. A support ticket. A competitor page. Stay close to the problem.
 
 I learned a lot of my current week while the task was already due. I wrote about the early stretch of that seat in [what my first year as a product manager actually looked like](/blog/first-year-as-a-product-manager). The title stayed still. The Tuesday did not. AI made that pattern louder, not quieter.
@@ -116,6 +119,8 @@ From here, the future of work India does not look like a single replacement even
 Will AI take my job is the question that trends. Will I still be the person who notices the gap is the question that pays rent.
 
 You do not need to become an engineer overnight. You do need to stop treating AI as weather that happens to other people.
+
+If you want the measured version, I separated it so this essay can stay about the practice. [How much has AI actually changed jobs](/blog/how-much-has-ai-actually-changed-jobs) keeps exposure and employment apart. [What the end of AI looks like for every income group](/blog/what-ai-changes-for-each-income-group) asks the same question by how you get paid.
 
 Make something with it this week. Check it like it matters. Put your name on the version you would defend in a meeting.
 

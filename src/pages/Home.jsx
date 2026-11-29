@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Hero from "../components/Hero";
 import AboutStory from "../components/AboutStory";
+import OnStage from "../components/OnStage";
 import Now from "../components/Now";
 import Journey from "../components/Journey";
 import FeaturedWriting from "../components/FeaturedWriting";
@@ -8,7 +9,7 @@ import OffTheClock from "../components/OffTheClock";
 import Testimonials from "../components/Testimonials";
 import SEO from "../components/SEO";
 
-const BELOW_FOLD = [AboutStory, Now, Journey, FeaturedWriting, OffTheClock, Testimonials];
+const BELOW_FOLD = [AboutStory, OnStage, Now, Journey, FeaturedWriting, OffTheClock, Testimonials];
 
 /**
  * Mounts below-the-fold sections one per task after the hero has painted, so first render

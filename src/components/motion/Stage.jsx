@@ -4,8 +4,8 @@ import { prefersReducedMotion } from "../../lib/motion";
 import { modeForPath, stage } from "../../lib/stage";
 
 /**
- * One WebGL canvas behind every page. Routes rearrange the same glass cards instead of
- * mounting new scenes; three.js loads after first paint so it never competes with LCP.
+ * One WebGL canvas behind every page. Routes move the same light instead of mounting new
+ * scenes; the shader loads after first paint so it never competes with LCP.
  */
 const Stage = () => {
   const canvasRef = useRef(null);

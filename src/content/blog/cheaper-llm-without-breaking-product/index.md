@@ -1,5 +1,5 @@
 ---
-title: "How to Switch to a Cheaper LLM Without Breaking Your Product: A Practical Eval Playbook"
+title: "How to Switch to a Cheaper LLM Without Breaking Your Product"
 excerpt: Moving from an expensive model to a cheaper one is not a migration. It is a bet. Here is how we made that bet systematic, so the product survived and the costs dropped.
 date: 2026-10-26
 tags: [AI/LLM, Product Strategy, Engineering, Cost Optimization]
@@ -122,6 +122,8 @@ Then run the same 80 through the cheaper model. Score those too.
 Now you have numbers. Not vibes. Not "it seems fine." Actual scores.
 
 If the cheaper model is within 10% on the metrics that matter, you have a case. If it is 30% worse on accuracy, you have a different conversation.
+
+![Labeled power cables in a server rack, with status lights behind them](./cables.webp "A cheaper model still needs an owner. Every one of these cables has a number. | Photo: Victor Grigas (WMF) · CC BY-SA 3.0")
 
 ## Shadow testing the cheaper setup
 
@@ -281,6 +283,8 @@ That is what success looks like. Not a dramatic launch. Just a quiet migration t
 If you are sitting at your desk right now, staring at an API bill that is too high and a cheaper model that might work, this is your checklist. Do the work. Build the test set. Shadow test. Roll out carefully.
 
 The cost savings are real. So is the risk. This is how you get one without the other.
+
+If the cheaper setup you are considering is a local model on your own machines, read [when a local LLM is the wrong move](/blog/local-llm-or-the-api) before you price a GPU. The 65% infrastructure cut came after this checklist, not instead of it.
 
 ---
 

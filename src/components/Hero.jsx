@@ -1,175 +1,99 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { FiArrowRight } from "react-icons/fi";
-import { HERO_PROOF, PROFILE } from "../constants";
-import { hasFinePointer, MOTION_OK, gsap, ScrollTrigger, SplitText, useGSAP } from "../lib/motion";
-import { stage } from "../lib/stage";
-import Magnetic from "./motion/Magnetic";
-import ShipConsole from "./ShipConsole";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { FiArrowUpRight } from "react-icons/fi";
+import { FaLinkedinIn } from "react-icons/fa";
+import { CONTACT } from "../constants";
+import { prefersReducedMotion } from "../lib/motion";
+import { POSTS } from "../lib/posts";
+import horizon from "../assets/horizon-portrait.webp";
 
+const PROOF = ["LinkedIn Top PM Voice", `${POSTS.length} essays and counting`, "IIT (ISM) Dhanbad"];
+
+const EASE = [0.16, 1, 0.3, 1];
+
+const rise = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
+};
+
+/** Full-bleed first screen: type on the left, a violet horizon, and a portrait held in shadow. */
 const Hero = () => {
-  const root = useRef(null);
-
-  useGSAP(
-    () => {
-      // The stage shows the roadmap only while the hero is on screen.
-      ScrollTrigger.create({
-        trigger: root.current,
-        start: "top bottom",
-        end: "bottom 20%",
-        onToggle: (self) => stage.setMode(self.isActive ? "roadmap" : "drift"),
-      });
-
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        SplitText.create("[data-hero-h1]", {
-          type: "words,chars",
-          autoSplit: true,
-          onSplit: (self) =>
-            gsap.from(self.chars, {
-              rotationX: -85,
-              yPercent: 45,
-              z: -60,
-              transformPerspective: 700,
-              transformOrigin: "50% 100% -24px",
-              duration: 1.5,
-              ease: "expo.out",
-              stagger: 0.012,
-              delay: 0.05,
-            }),
-        });
-        gsap.from("[data-hero-deck], [data-hero-label]", { y: 36, duration: 1.6, ease: "power3.out", delay: 0.35 });
-        gsap.from("[data-hero-float-visual]", {
-          y: 90,
-          rotationX: 28,
-          rotationY: -18,
-          scale: 0.92,
-          transformPerspective: 1000,
-          duration: 2,
-          delay: 0.2,
-          ease: "expo.out",
-        });
-      });
-
-      // Desktop holds the frame while the camera flies into the ring. Phone lets the layers drift.
-      mm.add(`${MOTION_OK} and (min-width: 1024px)`, () => {
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: root.current,
-              start: "top top",
-              end: "+=90%",
-              pin: true,
-              scrub: 0.85,
-              anticipatePin: 1,
-              onUpdate: (self) => stage.setProgress(self.progress),
-            },
-          })
-          .to("[data-hero-title]", { y: -90, rotationX: 22, transformPerspective: 1100, transformOrigin: "50% 100%", ease: "none" }, 0)
-          .to("[data-hero-deck]", { y: 30, autoAlpha: 0.2, ease: "none" }, 0)
-          .to("[data-hero-visual]", { y: 70, z: -200, rotationX: -12, transformPerspective: 1100, ease: "none" }, 0);
-
-        if (!hasFinePointer()) return undefined;
-
-        const onMove = (event) => {
-          const dx = event.clientX / window.innerWidth - 0.5;
-          const dy = event.clientY / window.innerHeight - 0.5;
-          gsap.to("[data-hero-float-visual]", {
-            x: dx * 30,
-            y: dy * 18,
-            rotateY: dx * -14,
-            rotateX: dy * 10,
-            transformPerspective: 900,
-            duration: 1.2,
-            ease: "power3.out",
-            overwrite: "auto",
-          });
-          gsap.to("[data-hero-float-copy]", {
-            x: dx * -18,
-            y: dy * -10,
-            duration: 1.35,
-            ease: "power3.out",
-            overwrite: "auto",
-          });
-        };
-
-        window.addEventListener("pointermove", onMove);
-        return () => window.removeEventListener("pointermove", onMove);
-      });
-
-      mm.add(`${MOTION_OK} and (max-width: 1023px)`, () => {
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: root.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.6,
-              onUpdate: (self) => stage.setProgress(self.progress * 0.6),
-            },
-          })
-          .to("[data-hero-title]", { y: -36, ease: "none" }, 0)
-          .to("[data-hero-visual]", { y: 40, ease: "none" }, 0);
-      });
-    },
-    { scope: root }
-  );
+  const quiet = prefersReducedMotion();
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const arcY = useTransform(scrollYProgress, [0, 1], [0, -160]);
 
   return (
-    <section ref={root} className="relative isolate overflow-hidden" aria-label="Introduction">
-
-      <div
-        data-hero-stage
-        className="container-site grid items-center gap-16 pb-20 pt-32 md:pt-40 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-28"
+    <section ref={ref} className="relative isolate min-h-[100svh] overflow-hidden" aria-label="Introduction">
+      <motion.div
+        className="pointer-events-none absolute bottom-0 right-[-18%] z-[1] aspect-[3/4] h-[70%] origin-bottom sm:right-[-3%] sm:h-[90%]"
+        style={quiet ? undefined : { y: portraitY, scale: portraitScale }}
       >
-        <div data-hero-float-copy className="relative z-10 will-change-transform lg:col-span-7">
-          <div data-hero-title>
-            <p data-hero-label className="label flex items-center gap-2.5">
-              <span className="relative flex h-2 w-2" aria-hidden>
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative h-2 w-2 rounded-full bg-accent" />
-              </span>
-              {PROFILE.role}, {PROFILE.company} · Bangalore
-            </p>
+        <motion.div className="absolute inset-0" style={quiet ? undefined : { y: arcY }} aria-hidden>
+          <motion.div
+            className="absolute left-[54%] top-[-90%] aspect-square w-[140%] -translate-x-1/2 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle closest-side, rgb(var(--accent) / 0.16) 0%, rgb(var(--accent) / 0.08) 78%, rgb(var(--accent) / 0.35) 87%, rgb(237 233 254 / 0.95) 90%, rgb(var(--accent) / 0.45) 92%, rgb(var(--accent) / 0.12) 96%, transparent 100%)",
+              filter: "blur(1px)",
+            }}
+            animate={quiet ? undefined : { opacity: [0.75, 1, 0.75] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.div>
+        <motion.img
+          src={horizon}
+          alt="Arsalaan Mohammed"
+          className="relative h-full w-full object-cover mix-blend-lighten [mask-image:radial-gradient(ellipse_closest-side_at_56%_48%,black_62%,transparent_100%)]"
+          initial={quiet ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: EASE, delay: 0.15 }}
+        />
+      </motion.div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[min(40rem,50%)] bg-gradient-to-r from-ink/70 via-ink/30 to-transparent" aria-hidden />
 
-            <h1 data-hero-h1 className="display mt-7 text-balance text-[clamp(2.4rem,4.2vw,3.6rem)]">
-              I&apos;m Arsalaan. I build AI products <span className="text-neutral-500">{PROFILE.headline}</span>
-            </h1>
-          </div>
-
-          <div data-hero-deck>
-            <p className="mt-8 max-w-lg text-pretty text-lg leading-relaxed text-neutral-400">{PROFILE.tagline}</p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Magnetic strength={0.25}>
-                <Link to="/work" className="btn-primary group !px-6 !py-3">
-                  See what I&apos;ve shipped
-                  <FiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </Link>
-              </Magnetic>
-              <Link to="/blog" className="btn-ghost !px-6 !py-3">
-                Read the build notes
-              </Link>
-            </div>
-
-            <dl className="mt-12 grid max-w-lg grid-cols-3 border-t border-white/[0.08] pt-6">
-              {HERO_PROOF.map((proof, i) => (
-                <div key={proof.label} className={i ? "border-l border-white/[0.08] pl-5" : "pr-5"}>
-                  <dt className="sr-only">{proof.label}</dt>
-                  <dd className="display text-[1.75rem] leading-none text-bone">{proof.value}</dd>
-                  <dd className="mt-2 font-mono text-[10.5px] uppercase tracking-label text-neutral-500">{proof.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-
-        <div data-hero-visual className="relative w-full max-w-[500px] justify-self-center will-change-transform lg:col-span-5 lg:justify-self-end">
-          <div data-hero-float-visual>
-            <ShipConsole />
-          </div>
-        </div>
-      </div>
+      <motion.div
+        className="container-site relative z-10 flex min-h-[100svh] items-end pb-16 pt-28 sm:items-center sm:pb-0 sm:pt-20"
+        style={quiet ? undefined : { y: copyY, opacity: copyOpacity }}
+      >
+        <motion.div
+          className="max-w-xl"
+          initial={quiet ? "visible" : "hidden"}
+          animate="visible"
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.08 } } }}
+        >
+          <motion.h1 variants={rise} className="display text-balance text-[clamp(2.8rem,6vw,5.4rem)] font-semibold leading-[0.98] text-white">
+            Building with AI,
+            <span className="mt-1 block text-neutral-500">in public.</span>
+          </motion.h1>
+          <motion.p variants={rise} className="mt-6 max-w-md text-pretty text-base leading-relaxed text-neutral-300 sm:text-lg">
+            I'm a product manager at Convin.ai. I write honest notes on AI, product and careers: what worked, what broke, and what I'd do differently.
+          </motion.p>
+          <motion.div variants={rise} className="mt-8 flex flex-wrap items-center gap-3">
+            <Link to="/blog" className="btn-primary !rounded-full !px-5 !py-3">
+              Read the notes
+              <FiArrowUpRight className="h-4 w-4" />
+            </Link>
+            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost !rounded-full !px-5 !py-3">
+              <FaLinkedinIn className="h-3.5 w-3.5" aria-hidden />
+              Follow on LinkedIn
+            </a>
+          </motion.div>
+          <motion.ul variants={rise} className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-neutral-500">
+            {PROOF.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <span className="h-1 w-1 rounded-full bg-accent/70" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </motion.ul>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

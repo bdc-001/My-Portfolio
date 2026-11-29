@@ -6,6 +6,7 @@ export const routeLabel = (pathname) => {
   if (!section) return "About";
   if (section === "work") return (slug && WORK.find((item) => item.slug === slug)?.title) || "Work";
   if (section === "blog") return "Blog";
+  if (section === "contribute") return "Contribute";
   if (section === "case-studies") return "Case Studies";
   return "Lost";
 };
@@ -13,7 +14,7 @@ export const routeLabel = (pathname) => {
 /** Accent theme for a pathname; matches the [data-accent] blocks in index.css. */
 export const accentFor = (pathname) => {
   if (pathname.startsWith("/work")) return "work";
-  if (pathname.startsWith("/blog")) return "blog";
+  if (pathname.startsWith("/blog") || pathname.startsWith("/contribute")) return "blog";
   if (pathname.startsWith("/case-studies")) return "cases";
   return "";
 };

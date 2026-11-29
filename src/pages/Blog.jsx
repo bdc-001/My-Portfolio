@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiSearch, FiX } from "react-icons/fi";
-import { POSTS, ALL_TAGS, searchPosts } from "../lib/posts";
+import { POSTS, ALL_TAGS, FEATURED_POST, getSeries, searchPosts } from "../lib/posts";
 import { formatCount, useAllPostStats } from "../lib/blogStats";
 import { EASE, ScrollTrigger } from "../lib/motion";
 import BlogCard from "../components/BlogCard";
+import ContributeCTA from "../components/ContributeCTA";
 import Reveal from "../components/Reveal";
+import SeriesGuide from "../components/SeriesGuide";
 import SEO from "../components/SEO";
 import CountUp from "../components/motion/CountUp";
 import SplitReveal from "../components/motion/SplitReveal";
@@ -62,7 +64,7 @@ const TopicButton = ({ selected, onClick, children }) => (
   </button>
 );
 
-const featuredPost = () => POSTS.find((post) => post.featured) ?? POSTS[0];
+const featuredSeries = getSeries(FEATURED_POST?.series);
 
 const Blog = () => {
   const { posts: stats, status } = useAllPostStats();
@@ -82,7 +84,7 @@ const Blog = () => {
   );
 
   const browsing = !query.trim() && !tag && sort === "latest";
-  const feature = browsing ? featuredPost() : null;
+  const feature = browsing ? FEATURED_POST : null;
 
   const results = useMemo(() => {
     const byTag = tag ? POSTS.filter((post) => post.tags.includes(tag)) : POSTS;
@@ -110,8 +112,8 @@ const Blog = () => {
   return (
     <>
       <SEO
-        title="Blog by Arsalaan Mohammed: Stories from the Journey"
-        description="Personal reflections on product, AI, growth, and the unexpected paths that lead us where we are. From the hills of Darjeeling to IIT, and beyond."
+        title="Blog by Arsalaan Mohammed: AI, Product and Careers"
+        description="Honest essays on AI, product and careers by Arsalaan Mohammed. Start with the series on what the end of AI looks like for every income group, industry and classroom."
       />
 
       <section className="relative isolate overflow-hidden">
@@ -128,7 +130,8 @@ const Blog = () => {
                 Stories &amp; <span className="text-neutral-500">shared lessons.</span>
               </SplitReveal>
               <Reveal as="p" delay={0.3} className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-neutral-400">
-                Honest reflections on product, AI, and the long way round, mostly written so I don&apos;t forget them myself.
+                Honest notes on AI, product and careers, from inside an AI company. Start with the question everyone asks
+                me: what does the end of AI actually look like for you?
               </Reveal>
             </div>
             <Reveal delay={0.4} className="flex gap-10 lg:col-span-4 lg:justify-end">
@@ -143,7 +146,12 @@ const Blog = () => {
       <section className="container-site pb-20 pt-12 md:pb-28 md:pt-16">
         {feature && (
           <Reveal className="mb-14 md:mb-20">
-            <BlogCard post={feature} variant="feature" eyebrow={feature.featured ? "Featured story" : "Latest story"} />
+            <BlogCard
+              post={feature}
+              variant="feature"
+              eyebrow={feature.featured ? `Start here${featuredSeries ? ` · ${featuredSeries.title}` : ""}` : "Latest story"}
+            />
+            {featuredSeries && <SeriesGuide series={featuredSeries} className="mt-5" />}
           </Reveal>
         )}
 
@@ -249,6 +257,10 @@ const Blog = () => {
             </button>
           </div>
         )}
+
+        <Reveal className="mt-20 md:mt-28">
+          <ContributeCTA />
+        </Reveal>
       </section>
     </>
   );

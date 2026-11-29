@@ -47,9 +47,13 @@ Keep the shape boring. Boring is what gets skimmed and still understood.
 Here is a weekly update template I would paste into a Friday draft and fill in under ten minutes.
 
 1. **Decision needed.** One sentence. What you want them to do or say.
+
 2. **This week.** Three bullets max. Outcomes, not attendance. Shipped, unblocked, learned.
+
 3. **Next week.** Two or three bullets. The smallest set that matters.
+
 4. **Risks / blockers.** Only the ones that need air. Name the owner if you can.
+
 5. **Links.** The doc, the ticket, the prototype. Do not paste the whole page into the mail.
 
 That is the whole form. Five blocks. No soft landing at the bottom.
@@ -111,3 +115,5 @@ How to write a weekly status update is not a mystery of tone. It is a sequence. 
 ![Three clay kulhads of frothy chai on a dark table](./close.webp "Friday evening. Send the note. Then let the week go. | Photo: Mihir0699 · CC BY-SA 4.0")
 
 Save the template. Use it next Friday. If your manager can reply with one clear line, you did the job.
+
+The week something actually reaches a customer, send a different note. The five lines are in [the launch update your manager actually forwards](/blog/launch-update-your-manager-forwards).

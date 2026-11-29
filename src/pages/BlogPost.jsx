@@ -4,14 +4,16 @@ import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "fra
 import { FiArrowLeft, FiArrowRight, FiCheck, FiChevronDown, FiLink, FiShare2, FiThumbsDown, FiThumbsUp } from "react-icons/fi";
 import { FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { CONTACT } from "../constants";
-import { formatDate, getPost, getRelatedPosts } from "../lib/posts";
+import { formatDate, getPost, getRelatedPosts, getSeries } from "../lib/posts";
 import { formatCount, usePostStats } from "../lib/blogStats";
 import { EASE, ScrollTrigger, prefersReducedMotion, scrollToTarget } from "../lib/motion";
 import portraitAvatar from "../assets/portrait-avatar.webp";
 import BlogCard from "../components/BlogCard";
+import ContributeCTA from "../components/ContributeCTA";
 import ReadingDock from "../components/ReadingDock";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
+import SeriesGuide from "../components/SeriesGuide";
 import GlowCard from "../components/motion/GlowCard";
 import SplitReveal from "../components/motion/SplitReveal";
 import NotFound from "./NotFound";
@@ -67,21 +69,61 @@ const Lines = ({ lines }) =>
     </span>
   ));
 
-const Figure = ({ block }) => (
-  <figure className="my-12 sm:-mx-4 md:my-14 lg:-mx-10 xl:mx-0">
-    <div className="overflow-hidden rounded-2xl bg-ink-800 ring-1 ring-inset ring-white/[0.06]">
-      <img src={block.src} alt={block.alt} className="h-auto w-full" loading="lazy" decoding="async" />
-    </div>
-    {(block.caption || block.credit) && (
-      <figcaption className="mt-3.5 flex flex-col gap-1 px-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-        {block.caption && <span className="text-pretty text-[15px] leading-relaxed text-neutral-400">{block.caption}</span>}
-        {block.credit && (
-          <span className="shrink-0 font-mono text-[10.5px] uppercase tracking-wider text-neutral-600">{block.credit}</span>
-        )}
-      </figcaption>
-    )}
-  </figure>
-);
+const rise = {
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-10%" },
+  transition: { duration: 0.8, ease: EASE },
+};
+
+const Figure = ({ block }) => {
+  const quiet = prefersReducedMotion();
+  return (
+    <motion.figure
+      className="my-12 sm:-mx-4 md:my-14 lg:-mx-10 xl:mx-0"
+      initial={quiet ? false : rise.initial}
+      whileInView={rise.whileInView}
+      viewport={rise.viewport}
+      transition={rise.transition}
+    >
+      <div className="overflow-hidden rounded-2xl bg-ink-800 ring-1 ring-inset ring-white/[0.06]">
+        <motion.img
+          src={block.src}
+          alt={block.alt}
+          className="h-auto w-full"
+          loading="lazy"
+          decoding="async"
+          initial={quiet ? false : { scale: 1.06 }}
+          whileInView={{ scale: 1 }}
+          viewport={rise.viewport}
+          transition={{ duration: 1.4, ease: EASE }}
+        />
+      </div>
+      {(block.caption || block.credit) && (
+        <figcaption className="mt-3.5 flex flex-col gap-1 px-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          {block.caption && <span className="text-pretty text-[15px] leading-relaxed text-neutral-400">{block.caption}</span>}
+          {block.credit && (
+            <span className="shrink-0 font-mono text-[10.5px] uppercase tracking-wider text-neutral-600">{block.credit}</span>
+          )}
+        </figcaption>
+      )}
+    </motion.figure>
+  );
+};
+
+const SectionRule = () => {
+  const quiet = prefersReducedMotion();
+  return (
+    <motion.span
+      aria-hidden="true"
+      className="mb-4 block h-px w-10 origin-left bg-accent/80"
+      initial={quiet ? false : { scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, margin: "-12%" }}
+      transition={{ duration: 0.7, ease: EASE }}
+    />
+  );
+};
 
 const Block = ({ block, isLead }) => {
   switch (block.type) {
@@ -90,6 +132,7 @@ const Block = ({ block, isLead }) => {
     case "h2":
       return (
         <h2 id={block.id} className="display mb-6 mt-16 scroll-mt-28 text-balance text-[2rem] leading-[1.1] md:text-[2.5rem]">
+          <SectionRule />
           {block.text}
         </h2>
       );
@@ -125,9 +168,15 @@ const Block = ({ block, isLead }) => {
       );
     case "quote":
       return (
-        <blockquote className="display my-12 border-l-2 border-accent/60 pl-6 text-[1.9rem] leading-[1.2] md:text-[2.3rem]">
+        <motion.blockquote
+          className="display my-12 border-l-2 border-accent/60 pl-6 text-[1.9rem] leading-[1.2] md:text-[2.3rem]"
+          initial={prefersReducedMotion() ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.7, ease: EASE }}
+        >
           &ldquo;{block.text}&rdquo;
-        </blockquote>
+        </motion.blockquote>
       );
     case "verse":
       return (
@@ -137,14 +186,20 @@ const Block = ({ block, isLead }) => {
       );
     case "dialogue":
       return (
-        <div className="card my-10 space-y-3 p-5 md:p-6">
+        <motion.div
+          className="card my-10 space-y-3 p-5 md:p-6"
+          initial={prefersReducedMotion() ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.7, ease: EASE }}
+        >
           {block.lines.map((line, i) => (
             <p key={i} className="grid gap-1 text-[0.95rem] leading-relaxed sm:grid-cols-[7.5rem_1fr] sm:gap-4">
               <span className="label pt-0.5">{line.speaker}</span>
               <span className="text-neutral-200">{line.text}</span>
             </p>
           ))}
-        </div>
+        </motion.div>
       );
     default:
       return (
@@ -340,6 +395,44 @@ const useShare = (post) => {
   };
 };
 
+const OWNER = "Arsalaan Mohammed";
+
+/** Guest essays set `author` (and optionally `authorBio`, `authorUrl`) in frontmatter. */
+const bylineOf = (post) =>
+  post.author && post.author !== OWNER
+    ? { name: post.author, bio: post.authorBio, url: post.authorUrl, guest: true }
+    : { name: OWNER, guest: false };
+
+const Avatar = ({ byline, className }) =>
+  byline.guest ? (
+    <span
+      className={`flex shrink-0 items-center justify-center rounded-full bg-accent/20 font-display text-bone ring-1 ring-white/20 ${className}`}
+      aria-hidden
+    >
+      {byline.name.charAt(0)}
+    </span>
+  ) : (
+    <img src={portraitAvatar} alt="" className={`shrink-0 rounded-full object-cover ring-1 ring-white/20 ${className}`} />
+  );
+
+const SeriesBanner = ({ series, slug }) => {
+  const index = series.posts.findIndex((p) => p.slug === slug);
+  const hub = series.posts[0];
+  return (
+    <Reveal className="mb-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-white/[0.07] py-4 text-sm">
+      <p className="text-neutral-400">
+        Part {index + 1} of {series.posts.length} in <span className="text-bone">{series.title}</span>
+      </p>
+      {index > 0 && (
+        <Link to={`/blog/${hub.slug}`} className="group inline-flex items-center gap-2 text-bone">
+          New here? Start with the central essay
+          <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      )}
+    </Reveal>
+  );
+};
+
 const iconButton =
   "flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-neutral-300 transition-colors duration-300 hover:border-white/40 hover:text-bone";
 
@@ -409,9 +502,12 @@ const Hero = ({ post, stats, share }) => {
 
         <Reveal delay={0.4} className="mt-10 flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <img src={portraitAvatar} alt="" className="h-11 w-11 rounded-full object-cover ring-1 ring-white/20" />
+            <Avatar byline={bylineOf(post)} className="h-11 w-11 text-lg" />
             <div>
-              <p className="text-sm text-white">Arsalaan Mohammed</p>
+              <p className="text-sm text-white">
+                {bylineOf(post).name}
+                {bylineOf(post).guest && <span className="text-neutral-400"> · Guest essay</span>}
+              </p>
               <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
                 {formatDate(post.date, { month: "long" })} · {post.readTime}
                 {stats && ` · ${formatCount(stats.views)} ${stats.views === 1 ? "read" : "reads"}`}
@@ -498,6 +594,8 @@ const Article = ({ post }) => {
   const { stats, vote, status, error, castVote } = usePostStats(post.slug);
   const share = useShare(post);
   const related = useMemo(() => getRelatedPosts(post, 3), [post]);
+  const series = useMemo(() => getSeries(post.series), [post]);
+  const byline = bylineOf(post);
   const bodyRef = useRef(null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
@@ -571,6 +669,7 @@ const Article = ({ post }) => {
           </aside>
 
           <div className="mx-auto w-full max-w-[680px]">
+            {series && <SeriesBanner series={series} slug={post.slug} />}
             {post.summary.length > 0 && <Summary items={post.summary} />}
             {headings.length > 2 && <MobileContents headings={headings} onJump={scrollToHeading} />}
             <div ref={bodyRef}>
@@ -580,6 +679,11 @@ const Article = ({ post }) => {
                 <BodySkeleton />
               )}
             </div>
+            {series && blocks && (
+              <Reveal className="mt-16">
+                <SeriesGuide series={series} currentSlug={post.slug} />
+              </Reveal>
+            )}
           </div>
 
           <aside className="hidden xl:block">
@@ -638,24 +742,39 @@ const Article = ({ post }) => {
 
         <Reveal as="section" className="mx-auto mt-14 max-w-[680px] px-5 sm:px-0">
           <div className="flex items-start gap-5 border-t border-white/[0.07] pt-10">
-            <img src={portraitAvatar} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover ring-1 ring-white/10" />
+            <Avatar byline={byline} className="h-14 w-14 text-2xl" />
             <div>
-              <p className="label">Written by</p>
-              <p className="display mt-1 text-3xl">Arsalaan Mohammed</p>
+              <p className="label">{byline.guest ? "Guest essay by" : "Written by"}</p>
+              <p className="display mt-1 text-3xl">{byline.name}</p>
               <p className="mt-2 text-pretty leading-relaxed text-neutral-400">
-                Product manager at Convin.ai and IIT (ISM) Dhanbad alum. I write about AI, product, and the long way
-                round.
+                {byline.guest
+                  ? byline.bio
+                  : "Product manager at Convin.ai and IIT (ISM) Dhanbad alum. I write about AI, product, and the long way round."}
               </p>
               <div className="mt-4 flex gap-5 text-sm">
-                <Link to="/" className="link-underline text-bone">
-                  More about me
-                </Link>
-                <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="link-underline text-bone">
-                  Follow on LinkedIn
-                </a>
+                {byline.guest ? (
+                  byline.url && (
+                    <a href={byline.url} target="_blank" rel="noopener noreferrer" className="link-underline text-bone">
+                      Follow {byline.name.split(" ")[0]}
+                    </a>
+                  )
+                ) : (
+                  <>
+                    <Link to="/" className="link-underline text-bone">
+                      More about me
+                    </Link>
+                    <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="link-underline text-bone">
+                      Follow on LinkedIn
+                    </a>
+                  </>
+                )}
               </div>
             </div>
           </div>
+        </Reveal>
+
+        <Reveal className="mx-auto mt-14 max-w-[680px] px-5 sm:px-0">
+          <ContributeCTA compact />
         </Reveal>
 
         {related.length > 0 && (

@@ -1,68 +1,222 @@
-import {
-  ACESFilmicToneMapping,
-  CanvasTexture,
-  CatmullRomCurve3,
-  Clock,
-  Color,
-  Euler,
-  Group,
-  IcosahedronGeometry,
-  InstancedMesh,
-  MathUtils,
-  Mesh,
-  MeshBasicMaterial,
-  MeshPhysicalMaterial,
-  Object3D,
-  PerspectiveCamera,
-  PlaneGeometry,
-  PMREMGenerator,
-  PointLight,
-  Quaternion,
-  Scene,
-  SRGBColorSpace,
-  TubeGeometry,
-  Vector3,
-  WebGLRenderer,
-} from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { ARTIFACTS, artifactTexture } from "./stageArtifacts";
+// Site background in plain WebGL, two passes:
+// 1. a full-screen shader for the violet light, faint stars and grain;
+// 2. a few thousand additive points that morph between shapes as the page scrolls:
+//    horizon wave -> globe -> eclipse ring -> double helix.
 
-const INK = "#09090c";
-const VIOLET = 0xa78bfa;
-const INDIGO = 0x6366f1;
-const WHITE = 0xf5f5fa;
-const CAMERA_Z = 7;
-const TILES = 12;
-const ROADMAP_TILES = 6;
+const LIGHT_VERT = `
+attribute vec2 a_pos;
+void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+`;
 
-// Transmission only refracts opaque objects, so the light is baked into an opaque plane
-// that fades to exactly the page colour well before its edge.
-function glowTexture() {
-  const size = 512;
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = INK;
-  ctx.fillRect(0, 0, size, size);
-  ctx.globalCompositeOperation = "lighter";
-  const blob = (x, y, radius, rgb, strength) => {
-    const gradient = ctx.createRadialGradient(x * size, y * size, 0, x * size, y * size, radius * size);
-    gradient.addColorStop(0, `rgba(${rgb}, ${strength})`);
-    gradient.addColorStop(0.45, `rgba(${rgb}, ${strength * 0.3})`);
-    gradient.addColorStop(1, `rgba(${rgb}, 0)`);
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, size, size);
-  };
-  blob(0.5, 0.5, 0.26, "110, 60, 230", 0.36);
-  blob(0.57, 0.44, 0.18, "70, 80, 230", 0.3);
-  blob(0.44, 0.56, 0.14, "190, 70, 230", 0.18);
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
-  return texture;
+const LIGHT_FRAG = `
+precision mediump float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform float u_scroll;
+uniform vec2 u_pointer;
+uniform vec2 u_focus;
+uniform float u_intensity;
+
+const vec3 INK = vec3(0.035, 0.035, 0.047);
+const vec3 VIOLET = vec3(0.62, 0.50, 0.98);
+const vec3 INDIGO = vec3(0.36, 0.38, 0.95);
+const vec3 FUCHSIA = vec3(0.78, 0.36, 0.92);
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
 }
 
-// mulberry32: small seeds still give well-spread first values.
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 4; i++) {
+    v += a * noise(p);
+    p = p * 2.03 + vec2(17.1, 9.2);
+    a *= 0.5;
+  }
+  return v;
+}
+
+float stars(vec2 p, float scale, float density, float t) {
+  vec2 sp = p * scale;
+  vec2 cell = floor(sp);
+  float h = hash(cell);
+  if (h < density) return 0.0;
+  vec2 pos = cell + 0.5 + (vec2(hash(cell + 7.1), hash(cell + 3.7)) - 0.5) * 0.7;
+  float twinkle = 0.55 + 0.45 * sin(t * (0.6 + h * 1.4) + h * 40.0);
+  return smoothstep(0.16, 0.0, length(sp - pos)) * twinkle;
+}
+
+void main() {
+  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  float t = u_time;
+  float aspect = u_res.x / u_res.y;
+
+  vec2 f = u_focus * vec2(0.5 * aspect, 0.5);
+  vec2 rel = p - f;
+  float d = length(rel);
+  float warp = fbm(p * 1.3 + vec2(t * 0.035, -t * 0.028 + u_scroll * 0.12));
+
+  vec2 dir = rel / max(d, 0.001);
+  float rays = fbm(dir * 2.4 + vec2(d * 1.1 - t * 0.05, warp * 1.4));
+  // Shafts converge to a point at the source; hand that area to the smooth noise instead.
+  rays = mix(warp, rays, smoothstep(0.08, 0.55, d));
+  float light = exp(-d * d * 2.4) * (0.35 + 1.1 * rays * rays) * 0.5;
+
+  vec3 tint = mix(VIOLET, INDIGO, smoothstep(-0.6, 0.6, p.x - f.x + (warp - 0.5) * 1.2));
+  tint = mix(tint, FUCHSIA, smoothstep(0.58, 0.85, warp) * 0.45);
+  vec3 col = INK + tint * light * u_intensity;
+
+  vec2 g = -f * 0.8 + vec2(0.0, -0.1);
+  col += INDIGO * exp(-dot(g - p, g - p) * 3.2) * 0.06 * u_intensity;
+
+  vec2 m = p - u_pointer * vec2(0.5 * aspect, 0.5);
+  col += VIOLET * exp(-dot(m, m) * 16.0) * 0.06;
+
+  vec2 drift = vec2(t * 0.004, u_scroll * 0.06);
+  float s = stars(p + drift, 38.0, 0.97, t) * 0.6 + stars(p + drift * 2.2, 64.0, 0.98, t * 1.3) * 0.4;
+  col += vec3(0.82, 0.8, 1.0) * s;
+
+  col *= mix(1.0, 0.72, smoothstep(0.5, 1.35, length(p * vec2(0.85, 1.0))));
+  col += (hash(gl_FragCoord.xy + fract(t * 7.3) * 91.0) - 0.5) * 0.024;
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+const POINT_VERT = `
+attribute vec3 a_seed;
+uniform float u_time;
+uniform float u_morph;
+uniform float u_side;
+uniform float u_aspect;
+uniform float u_dpr;
+uniform float u_alpha;
+uniform float u_burst;
+uniform float u_spin;
+uniform vec2 u_pointer;
+varying float v_alpha;
+varying vec3 v_color;
+
+const float TAU = 6.2831853;
+const float CAMERA_Z = 6.0;
+const float FOCAL = 3.17;
+
+vec3 rotY(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z); }
+vec3 rotX(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, c * p.y - s * p.z, s * p.y + c * p.z); }
+
+// The horizon spans the whole viewport; the other shapes sit to one side of the copy.
+vec3 wave(vec3 s) {
+  float x = (s.x - 0.5) * 12.0;
+  float z = -s.y * 7.0 + 1.5;
+  float y = sin(x * 0.7 + u_time * 0.5) * 0.22 + cos(z * 1.3 - u_time * 0.4 + x * 0.3) * 0.2;
+  return vec3(x, y - 1.55, z);
+}
+
+vec3 globe(vec3 s) {
+  float th = s.x * TAU;
+  float ph = acos(2.0 * s.y - 1.0);
+  vec3 p = vec3(sin(ph) * cos(th), cos(ph), sin(ph) * sin(th)) * (1.25 + (s.z - 0.5) * 0.05);
+  return p;
+}
+
+vec3 ring(vec3 s) {
+  float a = s.x * TAU + u_time * 0.06 * (1.0 + s.z);
+  float r = 1.05 + pow(s.y, 1.6) * 1.05;
+  vec3 p = vec3(cos(a) * r, (s.z - 0.5) * 0.06, sin(a) * r);
+  return rotX(p, 1.12);
+}
+
+vec3 helix(vec3 s) {
+  float h = s.x;
+  float y = (h - 0.5) * 4.4;
+  float a = h * 15.0;
+  vec3 strandA = vec3(cos(a) * 0.75, y, sin(a) * 0.75);
+  vec3 strandB = vec3(cos(a + 3.14159) * 0.75, y, sin(a + 3.14159) * 0.75);
+  if (s.y < 0.42) return strandA;
+  if (s.y < 0.84) return strandB;
+  // Rungs: points spread along the bar between the two strands at evenly spaced heights.
+  float rung = floor(h * 26.0) / 26.0;
+  float ra = rung * 15.0;
+  float ry = (rung - 0.5) * 4.4;
+  return mix(vec3(cos(ra) * 0.75, ry, sin(ra) * 0.75), vec3(cos(ra + 3.14159) * 0.75, ry, sin(ra + 3.14159) * 0.75), s.z);
+}
+
+vec3 shape(float k, vec3 s) {
+  if (k < 0.5) return wave(s);
+  vec3 p;
+  if (k < 1.5) p = globe(s);
+  else if (k < 2.5) p = ring(s);
+  else p = helix(s);
+  p = rotY(p, u_time * 0.12 + u_spin);
+  p = rotX(p, u_pointer.y * 0.18);
+  p = rotY(p, u_pointer.x * 0.3);
+  return p + vec3(u_side, 0.05, 0.0);
+}
+
+void main() {
+  vec3 s = a_seed;
+  float a = floor(u_morph);
+  float b = min(a + 1.0, 3.0);
+  // Points leave in a staggered wave instead of all at once.
+  float local = smoothstep(0.0, 1.0, clamp(fract(u_morph) * 1.6 - s.z * 0.6, 0.0, 1.0));
+  vec3 p = mix(shape(a, s), shape(b, s), local);
+
+  p += vec3(sin(u_time * 0.7 + s.x * 40.0), cos(u_time * 0.6 + s.y * 37.0), sin(u_time * 0.5 + s.z * 29.0)) * 0.025;
+  p += (s - 0.5) * u_burst * 4.0;
+
+  float w = CAMERA_Z - p.z;
+  vec2 ndc = vec2(p.x * FOCAL / u_aspect, p.y * FOCAL) / w;
+
+  // Points near the cursor step aside.
+  vec2 diff = (ndc - u_pointer) * vec2(u_aspect, 1.0);
+  float dist = length(diff);
+  float push = smoothstep(0.32, 0.0, dist) * 0.08;
+  ndc += normalize(diff + 0.0001) / vec2(u_aspect, 1.0) * push;
+
+  gl_Position = vec4(ndc * w, 0.0, w);
+  float sparkle = step(0.975, s.z);
+  gl_PointSize = (2.6 + sparkle * 2.2) * u_dpr * (CAMERA_Z / w);
+
+  float near = clamp(1.45 - w / 11.0, 0.3, 1.0);
+  v_alpha = u_alpha * near * (0.6 + 0.6 * s.y) * (1.0 + sparkle);
+  v_color = mix(vec3(0.45, 0.42, 0.98), vec3(0.72, 0.6, 1.0), s.x);
+  v_color = mix(v_color, vec3(0.95, 0.93, 1.0), sparkle * 0.8);
+}
+`;
+
+const POINT_FRAG = `
+precision mediump float;
+varying float v_alpha;
+varying vec3 v_color;
+void main() {
+  float d = length(gl_PointCoord - 0.5);
+  float a = smoothstep(0.5, 0.05, d);
+  gl_FragColor = vec4(v_color * a * v_alpha, 1.0);
+}
+`;
+
+const SHAPES = 3;
+
+// Per route mode: where the light sits, how strong it is, and which shape the points hold.
+// `morph: null` means the points follow the scroll.
+const MODES = {
+  drift: { focus: [0.62, 0.78], intensity: 1, alpha: 0.85, morph: null },
+  read: { focus: [0.0, 1.05], intensity: 0.5, alpha: 0.3, morph: 0 },
+  stack: { focus: [0.95, 0.35], intensity: 0.8, alpha: 0.7, morph: 3 },
+  chaos: { focus: [-0.2, 0.6], intensity: 1.1, alpha: 0.9, morph: 1 },
+};
+
+const damp = (current, target, lambda, dt) => current + (target - current) * (1 - Math.exp(-lambda * dt));
+
 const seeded = (seed) => {
   let s = seed >>> 0;
   return () => {
@@ -74,373 +228,178 @@ const seeded = (seed) => {
   };
 };
 
-const damp = (current, target, lambda, dt) => MathUtils.lerp(current, target, 1 - Math.exp(-lambda * dt));
-const wrap = (value, range) => ((((value + range) % (2 * range)) + 2 * range) % (2 * range)) - range;
+function program(gl, vertSource, fragSource) {
+  const compile = (type, source) => {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) || "shader");
+    return shader;
+  };
+  const prog = gl.createProgram();
+  const shaders = [compile(gl.VERTEX_SHADER, vertSource), compile(gl.FRAGMENT_SHADER, fragSource)];
+  shaders.forEach((shader) => gl.attachShader(prog, shader));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || "link");
+  return { prog, shaders };
+}
+
+const uniforms = (gl, prog, names) => Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(prog, name)]));
 
 export function createStageScene(canvas, { still = false } = {}) {
   const small = window.innerWidth < 1024;
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.25 : 1.6));
-  renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.outputColorSpace = SRGBColorSpace;
+  const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" });
+  if (!gl) throw new Error("webgl unavailable");
 
-  const scene = new Scene();
-  scene.background = new Color(INK);
-  const pmrem = new PMREMGenerator(renderer);
-  const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
-  scene.environment = envTarget.texture;
-  scene.environmentIntensity = 0.55;
-
-  const camera = new PerspectiveCamera(35, 1, 0.1, 60);
-  camera.position.set(0, 0, CAMERA_Z);
-
-  const disposables = [envTarget, pmrem];
-  const track = (item) => {
-    disposables.push(item);
-    return item;
-  };
-
-  const backdrop = new Mesh(
-    track(new PlaneGeometry(30, 30)),
-    track(new MeshBasicMaterial({ map: track(glowTexture()), toneMapped: false }))
-  );
-  backdrop.position.z = -6;
-  scene.add(backdrop);
-
-  // Glass clears up as work moves right: Discover is frosted, Shipped is clear.
-  const glassFor = (roughness, thickness) =>
-    track(
-      new MeshPhysicalMaterial({
-        color: 0xffffff,
-        roughness,
-        transmission: 1,
-        thickness,
-        ior: 1.45,
-        dispersion: small ? 0 : 0.4,
-        iridescence: 0.3,
-        iridescenceIOR: 1.25,
-        clearcoat: 0.5,
-        clearcoatRoughness: 0.12,
-        specularIntensity: 0.6,
-        attenuationColor: new Color(0xd9d0ff),
-        attenuationDistance: 1.6,
-      })
-    );
-  const materials = [glassFor(0.2, 0.5), glassFor(0.09, 0.7), glassFor(0.02, 0.9)];
-  materials[2].attenuationColor = new Color(0xb69cff);
-  materials[2].attenuationDistance = 0.9;
-
-  const tileGeometry = track(new RoundedBoxGeometry(0.78, 0.5, 0.06, 4, 0.05));
-  const faceGeometry = track(new PlaneGeometry(0.74, 0.46));
-  const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const tiles = Array.from({ length: TILES }, (_, i) => {
-    const random = seeded(i * 977 + 13);
-    // Roadmap cards clear up as work moves right; the backlog is mid-frost.
-    const column = i < ROADMAP_TILES ? Math.floor(i / 2) : 1;
-    const mesh = new Mesh(tileGeometry, materials[column]);
-    const faceMaterial = track(
-      new MeshBasicMaterial({ map: track(artifactTexture(ARTIFACTS[i], anisotropy)), toneMapped: false })
-    );
-    // One face per side, each just behind the glass from its own viewpoint, so cards read from any angle.
-    [-1, 1].forEach((side) => {
-      const face = new Mesh(faceGeometry, faceMaterial);
-      face.position.z = side * 0.034;
-      if (side > 0) face.rotation.y = Math.PI;
-      mesh.add(face);
-    });
-    const r = Array.from({ length: 6 }, random);
-    mesh.position.set((r[0] - 0.5) * 9, (r[1] - 0.5) * 6, -2 - r[2] * 3);
-    mesh.quaternion.setFromEuler(new Euler(r[3] * 6, r[4] * 6, r[5] * 6));
-    scene.add(mesh);
-    return { mesh, r, phase: r[0] * Math.PI * 2, goal: new Vector3(), goalQuat: new Quaternion(), scale: 1 };
-  });
-
-  // The roadmap lives on a tilted plane so the grid reads as an isometric board.
-  const grid = new Group();
-  grid.rotation.set(-0.32, -0.55, -0.06);
-  scene.add(grid);
-  const slot = new Object3D();
-  grid.add(slot);
-
-  const curve = new CatmullRomCurve3([
-    new Vector3(-2.2, 0.9, -0.35),
-    new Vector3(-0.95, 0.31, -0.3),
-    new Vector3(0, -0.31, -0.3),
-    new Vector3(0.95, 0.31, -0.3),
-    new Vector3(2.2, -0.4, -0.35),
+  const light = program(gl, LIGHT_VERT, LIGHT_FRAG);
+  const points = program(gl, POINT_VERT, POINT_FRAG);
+  const lightU = uniforms(gl, light.prog, ["u_res", "u_time", "u_scroll", "u_pointer", "u_focus", "u_intensity"]);
+  const pointU = uniforms(gl, points.prog, [
+    "u_time", "u_morph", "u_side", "u_aspect", "u_dpr", "u_alpha", "u_burst", "u_spin", "u_pointer",
   ]);
-  const pipeline = new Group();
-  grid.add(pipeline);
-  pipeline.add(new Mesh(track(new TubeGeometry(curve, 220, 0.009, 6)), track(new MeshBasicMaterial({ color: VIOLET, toneMapped: false }))));
-  const beadGeometry = track(new IcosahedronGeometry(0.03, 1));
-  const beadMaterial = track(new MeshBasicMaterial({ color: WHITE, toneMapped: false }));
-  const beads = Array.from({ length: 5 }, () => {
-    const bead = new Mesh(beadGeometry, beadMaterial);
-    pipeline.add(bead);
-    return bead;
-  });
+  const aPos = gl.getAttribLocation(light.prog, "a_pos");
+  const aSeed = gl.getAttribLocation(points.prog, "a_seed");
 
-  const DUST = small ? 60 : 110;
-  const dust = new InstancedMesh(track(new IcosahedronGeometry(0.011, 0)), track(new MeshBasicMaterial({ color: 0x7c6fd6, toneMapped: false })), DUST);
-  const dummy = new Object3D();
-  const dustRandom = seeded(4242);
-  for (let i = 0; i < DUST; i += 1) {
-    dummy.position.set((dustRandom() - 0.5) * 12, (dustRandom() - 0.5) * 8, -1.5 - dustRandom() * 3.5);
-    dummy.scale.setScalar(0.5 + dustRandom() * 1.1);
-    dummy.updateMatrix();
-    dust.setMatrixAt(i, dummy.matrix);
-  }
-  scene.add(dust);
+  const quad = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 
-  const warm = new PointLight(VIOLET, 26, 14);
-  warm.position.set(2.4, 1.8, 3);
-  const cool = new PointLight(INDIGO, 14, 14);
-  cool.position.set(-3, -1.5, 2);
-  scene.add(warm, cool);
+  const COUNT = small ? 2200 : 5200;
+  const random = seeded(7);
+  const seeds = new Float32Array(COUNT * 3);
+  for (let i = 0; i < seeds.length; i += 1) seeds[i] = random();
+  const seedBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, seedBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
 
   const state = {
     mode: "drift",
-    progress: 0,
-    smoothProgress: 0,
-    pointer: { x: 0, y: 0, ndcX: 9, ndcY: 9 },
-    smooth: { x: 0, y: 0 },
-    scatter: 1,
-    spin: 0,
-    spinVelocity: 0,
-    roadmap: 0,
-    glowX: 0,
-    glowScale: 1,
-    lastScroll: window.scrollY,
     active: true,
     frame: 0,
-    width: 1,
-    height: 1,
-    halfW: 1,
-    halfH: 1,
+    last: performance.now(),
+    time: 0,
+    dpr: 1,
+    pointer: { x: 0.4, y: 0.4 },
+    smoothPointer: { x: 0.4, y: 0.4 },
+    focus: [...MODES.drift.focus],
+    intensity: 0,
+    alpha: 0,
+    morph: 0,
+    burst: 0,
+    spin: 0,
+    spinVelocity: 0,
+    lastScroll: window.scrollY,
   };
-
-  const euler = new Euler();
-  const wobble = new Quaternion();
-  const messyQuat = new Quaternion();
-  const messyPos = new Vector3();
-  const projected = new Vector3();
-  const look = new Vector3();
-  const gridWorld = new Vector3();
-  const clock = new Clock();
-
-  // Positions are authored at z = 0; deeper objects are pushed out so they keep the same screen spot.
-  const depth = (z) => (CAMERA_Z - z) / CAMERA_Z;
-
-  function messy(tile, out, quat) {
-    const { r } = tile;
-    const z = -1.4 - r[2] * 3;
-    out.set((r[0] - 0.5) * 1.9 * state.halfW * depth(z), (r[1] - 0.5) * 1.9 * state.halfH * depth(z), z);
-    quat.setFromEuler(euler.set(r[3] * 6, r[4] * 6, r[5] * 6));
-  }
-
-  function slotWorld(x, y, z, out, quat) {
-    slot.position.set(x, y, z);
-    slot.updateMatrixWorld(true);
-    slot.getWorldPosition(out);
-    slot.getWorldQuaternion(quat);
-  }
-
-  function computeGoal(tile, index, scrollY, p) {
-    const { r, goal, goalQuat } = tile;
-    const side = index % 2 ? 1 : -1;
-    tile.scale = 1;
-
-    switch (state.mode) {
-      case "roadmap": {
-        if (index < ROADMAP_TILES) {
-          const column = Math.floor(index / 2);
-          slotWorld((column - 1) * 0.95, index % 2 ? -0.31 : 0.31, 0, goal, goalQuat);
-          tile.scale = grid.scale.x;
-        } else {
-          // The backlog: loose problems behind the headline that the pipeline pulls in on scroll.
-          const k = index - ROADMAP_TILES;
-          const z = -2.8 - r[2] * 1.6;
-          messyPos.set((-0.35 - r[0] * 0.6) * state.halfW * depth(z), (r[1] - 0.5) * 1.7 * state.halfH * depth(z), z);
-          messyQuat.setFromEuler(euler.set(r[3] * 2.4, r[4] * 2.4, r[5] * 1.2));
-          slotWorld(-0.95, k % 2 ? -0.31 : 0.31, -0.16 * (1 + Math.floor(k / 2)), goal, goalQuat);
-          const pull = MathUtils.smoothstep(p, 0.15 + k * 0.08, 0.6 + k * 0.06);
-          goal.lerpVectors(messyPos, goal, pull);
-          goalQuat.slerpQuaternions(messyQuat, goalQuat, pull);
-          tile.scale = MathUtils.lerp(0.55, grid.scale.x, pull);
-        }
-        break;
-      }
-      case "stack": {
-        const z = -2.4 - (index % 3) * 0.15;
-        const y = (index - (TILES - 1) / 2) * 0.22 + Math.sin(scrollY * 0.002 - index * 0.55) * 0.06;
-        goal.set(state.halfW * (small ? 0.7 : 0.86) * depth(z), y * depth(z), z);
-        goalQuat.setFromEuler(euler.set(-1.15, Math.sin(scrollY * 0.0015 - index * 0.4) * 0.35, -0.5));
-        tile.scale = small ? 0.6 : 0.85;
-        break;
-      }
-      case "chaos": {
-        messy(tile, goal, goalQuat);
-        break;
-      }
-      default: {
-        const read = state.mode === "read";
-        const z = read ? -2.6 - r[2] * 2.4 : -1 - r[2] * 3;
-        const reach = read ? 0.98 + 0.18 * r[0] : 0.72 + 0.25 * r[0];
-        const y = wrap((r[1] - 0.5) * 2.4 + scrollY * 0.0011 * (0.5 + r[2]), 1.25);
-        tile.wrapped = tile.lastY !== undefined && Math.abs(y - tile.lastY) > 1.5;
-        tile.lastY = y;
-        goal.set(side * state.halfW * reach * depth(z), y * state.halfH * depth(z), z);
-        goalQuat.setFromEuler(euler.set(r[3] * 2 - 1, r[4] * 2 - 1, r[5] - 0.5));
-        tile.scale = read ? 0.7 : 1.05;
-      }
-    }
-
-    if (state.scatter > 0.001) {
-      messy(tile, messyPos, messyQuat);
-      goal.lerp(messyPos, state.scatter);
-      goalQuat.slerp(messyQuat, state.scatter);
-    }
-  }
-
-  function layoutGrid() {
-    const wide = state.width >= 1024;
-    grid.position.set(state.halfW * (wide ? 0.5 : 1.05), wide ? -0.05 : state.halfH * 1.12, wide ? -0.9 : -2.4);
-    grid.scale.setScalar(wide ? Math.min(1.15, state.halfH / 1.9) : 0.48);
-    grid.updateMatrixWorld(true);
-  }
 
   function resize() {
-    state.width = canvas.clientWidth || window.innerWidth;
-    state.height = canvas.clientHeight || window.innerHeight;
-    renderer.setSize(state.width, state.height, false);
-    camera.aspect = state.width / state.height;
-    camera.updateProjectionMatrix();
-    state.halfH = CAMERA_Z * Math.tan(MathUtils.degToRad(camera.fov / 2));
-    state.halfW = state.halfH * camera.aspect;
-    layoutGrid();
-    if (still) renderStill();
+    state.dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
+    canvas.width = Math.max(1, Math.round((canvas.clientWidth || window.innerWidth) * state.dpr));
+    canvas.height = Math.max(1, Math.round((canvas.clientHeight || window.innerHeight) * state.dpr));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (still) draw(1 / 60, true);
   }
 
-  function frame(t, dt, snap = false) {
-    const scrollY = window.scrollY;
-    const scrollVelocity = (scrollY - state.lastScroll) / Math.max(dt, 1 / 120);
-    state.lastScroll = scrollY;
-
-    const lambda = (fast) => (snap ? Infinity : fast);
-    state.scatter = snap ? 0 : state.scatter * Math.exp(-1.5 * dt);
-    const p = (state.smoothProgress = damp(state.smoothProgress, state.progress, lambda(5), dt));
-    const sx = (state.smooth.x = damp(state.smooth.x, state.pointer.x, lambda(2.6), dt));
-    const sy = (state.smooth.y = damp(state.smooth.y, state.pointer.y, lambda(2.6), dt));
-    state.spinVelocity = damp(state.spinVelocity, MathUtils.clamp(scrollVelocity * 0.0009, -2.5, 2.5), 3, dt);
-    state.spin += (0.05 + state.spinVelocity) * dt;
-    const roadmap = (state.roadmap = damp(state.roadmap, state.mode === "roadmap" ? 1 : 0, lambda(2.4), dt));
-
-    const chaos = state.mode === "chaos";
-    const stacked = state.mode === "stack";
-    const lag = MathUtils.clamp(-scrollVelocity * 0.00012, -0.35, 0.35);
-
-    tiles.forEach((tile, index) => {
-      computeGoal(tile, index, scrollY, p);
-      const amp = chaos ? 0.9 : stacked ? 0.05 : 0.12;
-      const turn = stacked ? state.spinVelocity * 0.25 : state.spin * (chaos ? 1 : 0.6) * (index % 2 ? 1 : -1);
-      wobble.setFromEuler(
-        euler.set(
-          Math.sin(t * 0.5 + tile.phase) * amp,
-          Math.cos(t * 0.4 + tile.phase) * amp + turn,
-          Math.sin(t * 0.3 + tile.phase) * amp * 0.5
-        )
-      );
-      tile.goalQuat.multiply(wobble);
-      tile.goal.x += Math.sin(t * 0.6 + tile.phase) * 0.06;
-      tile.goal.y += Math.cos(t * 0.5 + tile.phase) * 0.07 + lag * (0.5 + tile.r[2]);
-
-      // Cards duck away from the pointer, then spring back.
-      projected.copy(tile.mesh.position).project(camera);
-      const dx = (projected.x - state.pointer.ndcX) * camera.aspect;
-      const dy = projected.y - state.pointer.ndcY;
-      const distance = Math.hypot(dx, dy);
-      if (distance < 0.45 && distance > 0.0001) {
-        const push = ((0.45 - distance) / 0.45) ** 2 * 0.9;
-        tile.goal.x += (dx / distance) * push;
-        tile.goal.y += (dy / distance) * push;
-        tile.goal.z += push * 0.6;
-      }
-
-      const mesh = tile.mesh;
-      if (tile.wrapped) mesh.position.y = tile.goal.y;
-      mesh.position.x = damp(mesh.position.x, tile.goal.x, lambda(2.2), dt);
-      mesh.position.y = damp(mesh.position.y, tile.goal.y, lambda(2.2), dt);
-      mesh.position.z = damp(mesh.position.z, tile.goal.z, lambda(2.2), dt);
-      mesh.quaternion.slerp(tile.goalQuat, snap ? 1 : 1 - Math.exp(-2.6 * dt));
-      mesh.scale.setScalar(damp(mesh.scale.x, tile.scale, lambda(2.2), dt));
-    });
-
-    pipeline.visible = roadmap > 0.01;
-    pipeline.scale.setScalar(Math.max(roadmap, 0.001));
-    beads.forEach((bead, j) => bead.position.copy(curve.getPointAt((t * 0.09 + j / beads.length + p * 0.6) % 1)));
-
-    dust.rotation.set(sy * 0.1, t * 0.02 + scrollY * 0.00025 + sx * 0.2, 0);
-
-    const focusX = { roadmap: grid.position.x * 1.7, stack: state.halfW * 1.5 }[state.mode] ?? 0;
-    const focusScale = { roadmap: 1, stack: 0.85, chaos: 1.1, read: 0.5 }[state.mode] ?? 0.7;
-    state.glowX = damp(state.glowX, focusX, lambda(1.8), dt);
-    state.glowScale = damp(state.glowScale, focusScale, lambda(1.8), dt);
-    backdrop.position.x = state.glowX;
-    backdrop.scale.setScalar(state.glowScale);
-
-    // One continuous camera: drift with the pointer, dolly toward the board on the hero scroll.
-    gridWorld.copy(grid.position);
-    const dolly = p * roadmap;
-    camera.position.set(
-      MathUtils.lerp(sx * 0.45, gridWorld.x * 0.8, dolly),
-      MathUtils.lerp(-sy * 0.3, gridWorld.y, dolly),
-      CAMERA_Z - dolly * 3
-    );
-    look.set(gridWorld.x * dolly * 0.9, gridWorld.y * dolly, 0);
-    camera.lookAt(look);
-
-    renderer.render(scene, camera);
+  function scrollMorph() {
+    const vh = Math.max(window.innerHeight, 1);
+    const range = Math.max(document.documentElement.scrollHeight - vh * 1.6, 1);
+    return SHAPES * Math.min(Math.max((window.scrollY - vh * 0.45) / range, 0), 1);
   }
 
-  function renderStill() {
-    frame(0, 1 / 60, true);
+  function draw(dt, snap = false) {
+    const target = MODES[state.mode] ?? MODES.drift;
+    const vh = Math.max(window.innerHeight, 1);
+    const scroll = window.scrollY / vh;
+    const k = snap ? Infinity : 1;
+    const wander = state.mode === "drift" ? 1 : 0.3;
+
+    state.focus[0] = damp(state.focus[0], target.focus[0] + Math.sin(scroll * 0.55) * 0.35 * wander, 1.6 * k, dt);
+    state.focus[1] = damp(state.focus[1], target.focus[1] - (1 - Math.cos(scroll * 0.4)) * 0.22 * wander, 1.6 * k, dt);
+    state.burst *= Math.exp(-2.2 * dt);
+    state.intensity = damp(state.intensity, target.intensity + state.burst * 0.6, 1.4 * k, dt);
+    state.alpha = damp(state.alpha, target.alpha, 1.2 * k, dt);
+    state.morph = damp(state.morph, target.morph ?? scrollMorph(), 2.4 * k, dt);
+    state.smoothPointer.x = damp(state.smoothPointer.x, state.pointer.x, 2.2 * k, dt);
+    state.smoothPointer.y = damp(state.smoothPointer.y, state.pointer.y, 2.2 * k, dt);
+
+    const velocity = (window.scrollY - state.lastScroll) / Math.max(dt, 1 / 120) / vh;
+    state.lastScroll = window.scrollY;
+    state.spinVelocity = damp(state.spinVelocity, Math.max(-1.5, Math.min(1.5, velocity * 0.6)), 3, dt);
+    state.spin += state.spinVelocity * dt;
+    if (!still) state.time += dt;
+
+    const aspect = canvas.width / canvas.height;
+    const side = small ? 0 : Math.min(1.75, 0.62 * 1.89 * aspect);
+
+    gl.disable(gl.BLEND);
+    gl.useProgram(light.prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform2f(lightU.u_res, canvas.width, canvas.height);
+    gl.uniform1f(lightU.u_time, state.time + 20);
+    gl.uniform1f(lightU.u_scroll, scroll);
+    gl.uniform2f(lightU.u_pointer, state.smoothPointer.x, state.smoothPointer.y);
+    gl.uniform2f(lightU.u_focus, state.focus[0], state.focus[1]);
+    gl.uniform1f(lightU.u_intensity, state.intensity);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.disableVertexAttribArray(aPos);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.useProgram(points.prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, seedBuffer);
+    gl.enableVertexAttribArray(aSeed);
+    gl.vertexAttribPointer(aSeed, 3, gl.FLOAT, false, 0, 0);
+    gl.uniform1f(pointU.u_time, state.time);
+    gl.uniform1f(pointU.u_morph, state.morph);
+    gl.uniform1f(pointU.u_side, side);
+    gl.uniform1f(pointU.u_aspect, aspect);
+    gl.uniform1f(pointU.u_dpr, state.dpr);
+    gl.uniform1f(pointU.u_alpha, state.alpha * (small ? 0.65 : 1));
+    gl.uniform1f(pointU.u_burst, state.burst);
+    gl.uniform1f(pointU.u_spin, state.spin);
+    gl.uniform2f(pointU.u_pointer, state.smoothPointer.x, state.smoothPointer.y);
+    gl.drawArrays(gl.POINTS, 0, COUNT);
+    gl.disableVertexAttribArray(aSeed);
   }
 
-  function loop() {
+  function loop(now) {
     if (!state.active) return;
-    const dt = Math.min(clock.getDelta(), 0.05);
-    frame(clock.elapsedTime, dt);
+    const dt = Math.min((now - state.last) / 1000, 0.05);
+    state.last = now;
+    draw(dt);
     state.frame = requestAnimationFrame(loop);
   }
-
-  const onPointer = (event) => {
-    if (event.pointerType !== "mouse") return;
-    state.pointer.x = event.clientX / window.innerWidth - 0.5;
-    state.pointer.y = event.clientY / window.innerHeight - 0.5;
-    state.pointer.ndcX = state.pointer.x * 2;
-    state.pointer.ndcY = -state.pointer.y * 2;
-  };
-  const onLeave = () => {
-    state.pointer.ndcX = 9;
-    state.pointer.ndcY = 9;
-  };
-  const onVisibility = () => setActive(!document.hidden);
 
   function setActive(active) {
     if (still || active === state.active) return;
     state.active = active;
     if (active) {
-      clock.getDelta();
+      state.last = performance.now();
       state.frame = requestAnimationFrame(loop);
     } else {
       cancelAnimationFrame(state.frame);
     }
   }
 
+  const onPointer = (event) => {
+    if (event.pointerType !== "mouse") return;
+    state.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+    state.pointer.y = 1 - (event.clientY / window.innerHeight) * 2;
+  };
+  const onScroll = () => {
+    if (still) draw(1 / 60, true);
+  };
+  const onVisibility = () => setActive(!document.hidden);
+  const onLost = (event) => {
+    event.preventDefault();
+    setActive(false);
+  };
+
   window.addEventListener("pointermove", onPointer, { passive: true });
-  document.documentElement.addEventListener("pointerleave", onLeave);
+  window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", onVisibility);
+  canvas.addEventListener("webglcontextlost", onLost);
   resize();
   if (!still) state.frame = requestAnimationFrame(loop);
 
@@ -448,26 +407,25 @@ export function createStageScene(canvas, { still = false } = {}) {
     resize,
     setMode(mode) {
       state.mode = mode;
-      if (still) renderStill();
+      if (still) draw(1 / 60, true);
     },
-    setProgress(value) {
-      state.progress = value;
-      if (still) renderStill();
-    },
+    setProgress() {},
     burst() {
-      if (still) return;
-      state.scatter = Math.max(state.scatter, 0.85);
-      state.spinVelocity += 1.5;
+      if (!still) state.burst = Math.max(state.burst, 0.7);
     },
     dispose() {
       state.active = false;
       cancelAnimationFrame(state.frame);
       window.removeEventListener("pointermove", onPointer);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
-      for (const item of disposables) item.dispose?.();
-      renderer.dispose();
-      renderer.forceContextLoss();
+      canvas.removeEventListener("webglcontextlost", onLost);
+      gl.deleteBuffer(quad);
+      gl.deleteBuffer(seedBuffer);
+      [light, points].forEach(({ prog, shaders }) => {
+        shaders.forEach((shader) => gl.deleteShader(shader));
+        gl.deleteProgram(prog);
+      });
     },
   };
 }

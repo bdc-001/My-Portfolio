@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
-import { POSTS } from "../lib/posts";
+import { FEATURED_POST, POSTS } from "../lib/posts";
 import SectionHeader from "./SectionHeader";
 import BlogCard from "./BlogCard";
 import Reveal from "./Reveal";
+
+const PICKS = [FEATURED_POST, ...POSTS.filter((post) => post !== FEATURED_POST)].slice(0, 2);
 
 const FeaturedWriting = () => (
   <section id="writing" className="container-site scroll-mt-24 py-20 md:py-28">
@@ -16,7 +18,7 @@ const FeaturedWriting = () => (
           Stories &amp; <span className="text-neutral-500">shared lessons.</span>
         </>
       }
-      description="Honest reflections on product, growth, and the occasional pivot, mostly written so I don't forget them myself."
+      description="Honest notes on AI, product and careers. Start with the one everyone asks me about: what the end of AI looks like for your paycheck."
       action={
         <Link to="/blog" className="btn-ghost group">
           All posts
@@ -26,7 +28,7 @@ const FeaturedWriting = () => (
     />
 
     <div className="grid gap-4 md:grid-cols-2">
-      {POSTS.slice(0, 2).map((post, i) => (
+      {PICKS.map((post, i) => (
         <Reveal key={post.slug} delay={i * 0.08} className="h-full">
           <BlogCard post={post} />
         </Reveal>

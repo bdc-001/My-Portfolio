@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiArrowRight, FiCheck, FiChevronUp, FiCornerDownRight, FiX } from "react-icons/fi";
+import { FiArrowRight, FiCheck, FiCornerDownRight, FiX } from "react-icons/fi";
 import { EASE, scrollToTarget } from "../lib/motion";
 import { countWords, loadReading, minutes, saveReading, WORDS_PER_MINUTE } from "../lib/reading";
 
 const READING_LINE = 0.55;
-const SKIM_SPEED = 2600;
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -46,17 +45,15 @@ const measureSections = (sections, body) => {
 /**
  * A reading companion for long posts, built on how people actually read:
  * a countdown in minutes (goal gradient), one checkpoint per section (chunking and small wins),
- * the next heading teased near the end of each section (curiosity gap), an outline offered to
- * fast scrollers (skimmers want structure), a resume point (unfinished things pull people back),
- * and a clear finish (people remember endings).
+ * the next heading teased near the end of each section (curiosity gap), a resume point
+ * (unfinished things pull people back), and a clear finish (people remember endings).
+ * The bar stays a single line. It does not open.
  */
 const ReadingDock = ({ post, blocks, bodyRef, next }) => {
   const sections = useSections(blocks);
   const totalWords = useMemo(() => sections.reduce((sum, s) => sum + s.words, 0), [sections]);
 
   const [view, setView] = useState({ fills: [], index: 0, left: 0, visible: false, progress: 0 });
-  const [open, setOpen] = useState(false);
-  const [skimming, setSkimming] = useState(false);
   const [finished, setFinished] = useState(false);
   const [resume, setResume] = useState(null);
   const [pulse, setPulse] = useState(-1);
@@ -90,25 +87,8 @@ const ReadingDock = ({ post, blocks, bodyRef, next }) => {
     if (!body || !sections.length) return undefined;
 
     let frame = 0;
-    let lastY = window.scrollY;
-    let lastT = performance.now();
-    let speed = 0;
-    let fastSince = 0;
-    let slowSince = 0;
-    // Jumps (resume, contents, links) scroll fast too; only the reader's own input counts as skimming.
-    let lastInput = 0;
-    const markInput = () => {
-      lastInput = performance.now();
-    };
-
     const update = () => {
       frame = 0;
-      const now = performance.now();
-      const dt = Math.max(now - lastT, 1) / 1000;
-      speed = speed * 0.7 + (Math.abs(window.scrollY - lastY) / dt) * 0.3;
-      lastY = window.scrollY;
-      lastT = now;
-
       const { top, fills } = measureSections(sections, body);
       const read = sections.reduce((sum, s, i) => sum + s.words * fills[i], 0);
       const progress = totalWords ? read / totalWords : 0;
@@ -136,15 +116,6 @@ const ReadingDock = ({ post, blocks, bodyRef, next }) => {
       const p = resumeRef.current;
       if (p && progress >= p.p - 0.02) setResume(null);
 
-      if (speed > SKIM_SPEED && now - lastInput < 400 && progress > 0.03 && progress < 0.9) {
-        fastSince ||= now;
-        if (now - fastSince > 350) setSkimming(true);
-      } else fastSince = 0;
-      if (speed < 300) {
-        slowSince ||= now;
-        if (now - slowSince > 2200) setSkimming(false);
-      } else slowSince = 0;
-
       const visible = top < window.innerHeight * 0.75 && !done;
       const left = Math.max(0, Math.ceil((totalWords - read) / WORDS_PER_MINUTE));
       const key = `${fills.map((f) => Math.round(f * 50)).join()}|${index}|${left}|${visible}`;
@@ -171,17 +142,14 @@ const ReadingDock = ({ post, blocks, bodyRef, next }) => {
       }
     }, 1000);
 
-    const inputs = ["wheel", "touchmove", "keydown"];
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    inputs.forEach((type) => window.addEventListener(type, markInput, { passive: true }));
     return () => {
       cancelAnimationFrame(frame);
       clearInterval(clock);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      inputs.forEach((type) => window.removeEventListener(type, markInput));
     };
   }, [bodyRef, sections, totalWords, post.slug]);
 
@@ -199,13 +167,6 @@ const ReadingDock = ({ post, blocks, bodyRef, next }) => {
 
   if (!sections.length) return null;
 
-  const jump = (section) => {
-    const target = section.id ? document.getElementById(section.id) : bodyRef.current;
-    if (target) scrollToTarget(target, { offset: -110 });
-    setOpen(false);
-    setSkimming(false);
-  };
-
   const resumeReading = () => {
     const target = resume?.id && document.getElementById(resume.id);
     if (target) scrollToTarget(target, { offset: -110 });
@@ -222,7 +183,6 @@ const ReadingDock = ({ post, blocks, bodyRef, next }) => {
   const upcoming = sections[index + 1];
   const teaseNext = upcoming && (fills[index] ?? 0) > 0.72;
   const doneCount = fills.filter((fill) => fill >= 0.98).length;
-  const expanded = open || skimming;
   const spentMinutes = Math.max(1, Math.round(live.current.spent / 60));
 
   return (
@@ -337,62 +297,9 @@ const ReadingDock = ({ post, blocks, bodyRef, next }) => {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="pointer-events-auto w-full max-w-[560px] overflow-hidden rounded-2xl bg-ink/75 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/10 backdrop-blur-xl"
+            className="pointer-events-none w-full max-w-[420px] overflow-hidden rounded-full bg-ink/80 shadow-[0_16px_40px_-18px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/10 backdrop-blur-xl"
           >
-            <AnimatePresence initial={false}>
-              {expanded && (
-                <motion.div
-                  key="outline"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.45, ease: EASE }}
-                >
-                  <div className="max-h-[50vh] overflow-y-auto border-b border-white/[0.07] px-2 pb-2 pt-3" data-lenis-prevent>
-                    <p className="px-3 pb-2 font-mono text-[11px] uppercase tracking-label text-neutral-500">
-                      {skimming && !open ? "Skimming? Jump to the part you need" : "Sections"}
-                    </p>
-                    <ol>
-                      {sections.map((section, i) => {
-                        const done = (fills[i] ?? 0) >= 0.98;
-                        const here = i === index;
-                        return (
-                          <li key={section.id ?? "intro"}>
-                            <button
-                              type="button"
-                              onClick={() => jump(section)}
-                              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
-                                here ? "bg-white/[0.06] text-bone" : "text-neutral-400 hover:bg-white/[0.04] hover:text-bone"
-                              }`}
-                            >
-                              <span
-                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] ${
-                                  done ? "bg-accent text-ink" : here ? "ring-1 ring-accent text-accent" : "ring-1 ring-white/15 text-neutral-500"
-                                }`}
-                              >
-                                {done ? <FiCheck className="h-3 w-3" aria-label="Read" /> : i + 1}
-                              </span>
-                              <span className="min-w-0 flex-1 truncate">{section.text}</span>
-                              <span className="shrink-0 font-mono text-[11px] text-neutral-500">{minutes(section.words)} min</span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <button
-              type="button"
-              onClick={() => {
-                setOpen((value) => !(value || skimming));
-                setSkimming(false);
-              }}
-              aria-expanded={expanded}
-              className="flex w-full items-center gap-3 px-4 pb-2.5 pt-3 text-left"
-            >
+            <div className="flex items-center gap-3 px-4 py-2">
               <span className="shrink-0 font-mono text-[11px] tabular-nums text-accent">
                 {pad(index + 1)}/{pad(sections.length)}
               </span>
@@ -404,7 +311,7 @@ const ReadingDock = ({ post, blocks, bodyRef, next }) => {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -18, opacity: 0 }}
                     transition={{ duration: 0.4, ease: EASE }}
-                    className="absolute inset-0 truncate text-sm"
+                    className="absolute inset-0 truncate text-[13px]"
                   >
                     {teaseNext ? (
                       <>
@@ -418,15 +325,10 @@ const ReadingDock = ({ post, blocks, bodyRef, next }) => {
                 </AnimatePresence>
               </span>
               <span className="shrink-0 font-mono text-[11px] tabular-nums text-neutral-400">
-                {left <= 0 ? "almost done" : `${left} min left`}
+                {left <= 0 ? "almost done" : `${left} min`}
               </span>
-              <FiChevronUp
-                className={`h-4 w-4 shrink-0 text-neutral-500 transition-transform duration-300 ${expanded ? "" : "rotate-180"}`}
-                aria-hidden
-              />
-            </button>
-
-            <div className="flex gap-1 px-4 pb-3.5" aria-hidden>
+            </div>
+            <div className="flex gap-1 px-4 pb-2" aria-hidden>
               {sections.map((section, i) => {
                 const fill = fills[i] ?? 0;
                 return (

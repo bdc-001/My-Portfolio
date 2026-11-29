@@ -1,22 +1,26 @@
 import { ABOUT_FACTS, ABOUT_PARAGRAPHS, ABOUT_STATS } from "../constants";
-import portrait from "../assets/portrait-640.webp";
+import portrait from "../assets/portrait-studio.webp";
 import ScrollLitText from "./motion/ScrollLitText";
 import GlowCard from "./motion/GlowCard";
 import CountUp from "./motion/CountUp";
+import ParallaxImage from "./motion/ParallaxImage";
 import Reveal from "./Reveal";
 
 const Portrait = () => (
-  <figure className="group relative overflow-hidden rounded-card bg-ink-800 ring-1 ring-white/10">
-    <img
-      src={portrait}
-      alt="Arsalaan Mohammed in the studio"
-      className="aspect-[4/5] w-full object-cover object-[50%_20%] transition-transform duration-700 ease-expo group-hover:scale-[1.02]"
-      loading="lazy"
-      decoding="async"
-      width="640"
-      height="800"
-    />
-  </figure>
+  <ParallaxImage
+    src={portrait}
+    alt="Arsalaan Mohammed, studio portrait"
+    amount={4}
+    reveal="scroll"
+    className="group aspect-[4/5] w-full rounded-card bg-ink-800 ring-1 ring-white/10"
+    imgClassName="transition-[filter] duration-700 ease-expo group-hover:brightness-110"
+  >
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" aria-hidden />
+    <div className="absolute inset-x-0 bottom-0 p-5">
+      <p className="text-[15px] font-medium text-bone">Arsalaan Mohammed</p>
+      <p className="mt-0.5 text-[13px] text-neutral-400">Product Manager, Convin.ai</p>
+    </div>
+  </ParallaxImage>
 );
 
 const AboutStory = () => {
@@ -34,9 +38,7 @@ const AboutStory = () => {
       <div className="mt-20 grid gap-14 md:mt-28 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="mx-auto max-w-sm lg:sticky lg:top-28 lg:mx-0 lg:max-w-[340px]">
-            <Reveal>
-              <Portrait />
-            </Reveal>
+            <Portrait />
             <Reveal as="dl" delay={0.1} className="mt-6 divide-y divide-white/[0.07] border-y border-white/[0.07]">
               {ABOUT_FACTS.map((fact) => (
                 <div key={fact.label} className="flex items-baseline justify-between gap-6 py-3.5 text-sm">

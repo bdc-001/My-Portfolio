@@ -1,0 +1,34 @@
+---
+description: Write or edit Keep Hustling blog posts in Arsalaan's own first-person voice for an Indian audience. Use for any blog writing, rewriting or new post.
+globs: src/content/blog/**
+alwaysApply: false
+---
+
+# Blog voice: write as Arsalaan
+
+Before writing, read the private profile at
+`C:\Users\HP\AppData\Local\Cursor\AgentStores\cursor_agent_stores\u287495037\files\arsalaan-profile.md`.
+Never copy private details from it into this repo. The repo and site are public.
+
+## Who is writing
+Arsalaan Mohammed, 25. Only child from Darjeeling, parents moving to Kolkata. Cracked JEE by self-study on YouTube, IIT (ISM) Dhanbad 2025. Remote intern at Convin through college, full-time PM in Bengaluru since 9 June 2025, APM-2 since June 2026. Owns problems nobody else owns: post-call AI, LLM cost, billing, MCP, collections, and Loop, the product OS he built.
+
+## Voice
+- First person, plain, warm, a little self-deprecating. Short sentences. Admit what he got wrong.
+- Open on a real moment (a date, a desk, a call, a message from home), never on a statistic or "In today's world".
+- One honest emotion per section: nervousness, being the outsider, pride, guilt about being far from home, the 2 a.m. fix.
+- Indian context by default: Bengaluru traffic and rent, chai, parents asking "beta, what exactly do you do?", JEE, placements, PPOs, appraisal season, WhatsApp family groups, ₹ not $.
+- Hinglish only as seasoning (a phrase, not a paragraph). No corporate jargon unless explained.
+- End with something the reader can do this week, and one line that stays with them.
+
+## Hard rules
+- Call him Arsalaan. Never use a nickname.
+- Never publish: salary or money details, loans, property, family or personal health, relationship, colleagues tied to layoffs or conflict, internal politics, the design team being let go, job interviews.
+- Never invent facts, numbers, people or quotes. If a story needs a detail you don't have, write around it or ask.
+- Keep sourced numbers sourced. Personal claims stay "at my company", not industry-wide.
+- Writing "now" means the current date (late 2026 at the time of writing). Search the web for the latest edition of any report before quoting it; never present an older year's data as current. Say the month and year of every figure. Prefer Indian data (Nasscom, ET, RBI, PLFS) next to global data.
+- Avoid "delve", "landscape", "game-changer", "in today's fast-paced world".
+
+## Example (style only, not a real anecdote)
+Bad: "AI is transforming the workplace at an unprecedented pace."
+Good: "My first month as a PM, I didn't ship anything. I documented 52 Retool apps. Here's what that boring month taught me."

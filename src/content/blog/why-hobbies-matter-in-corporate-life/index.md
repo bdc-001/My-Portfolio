@@ -18,7 +18,7 @@ Let me be honest with you.
 
 On weekdays, I turn into a different person.
 
-I wake up and open Slack. I think about deadlines. I sit in meetings and say things like "let's take this offline." I care a lot about the work.
+I wake up and open Slack. I think about deadlines. I sit in meetings and say things like "let's take this offline," which is office language for "let's talk later." I care a lot about the work.
 
 I'm not complaining. I like my job. I'm proud of it.
 
@@ -26,11 +26,11 @@ But that person is not all of me. For a while, I forgot the rest.
 
 ## I gave my job everything
 
-When I joined Convin, I really wanted to prove myself. I started as an intern. Then I got a PPO. Then I became a product manager. Somewhere in my head, the kid from the hills still had to earn his seat.
+When I joined Convin, I really wanted to prove myself. I started as an intern. Then I got a PPO. Then I became a product manager. Somewhere in my head, the kid from the hills still felt he had to prove he deserved to be there.
 
 So I said yes to everything.
 
-Early mornings. Late nights. Weekends that were supposed to be "just one small doc."
+Early mornings, late nights, and weekends that were supposed to be "just one small doc."
 
 ![An office tower at night with rows of lit windows](./office-night.webp "Late nights at the office. For a while, this was my whole week. | Photo: Vladimir Kudinov · CC0")
 
@@ -40,9 +40,9 @@ And slowly, the other parts of my life went quiet.
 
 ## I didn't even notice
 
-Nothing big happened. There was no burnout moment.
+Nothing big happened. There was no dramatic burnout moment where I broke down.
 
-One Sunday I opened a drawer and found my sketchbook. The last page was months old. Half a face. I never finished it.
+One Sunday I opened a drawer and found my sketchbook. The last drawing was months old: half a face that I never finished.
 
 I just sat there and looked at it.
 
@@ -50,7 +50,7 @@ I hadn't stopped because I got bored of drawing. I stopped because I never made 
 
 That's how hobbies die once you start working. You don't decide to quit them. They just fade, and one day you notice they're gone.
 
-## The road doesn't care about your meetings
+## Riding: where work can't follow me
 
 The first thing I took back was riding.
 
@@ -60,15 +60,13 @@ Long rides have always cleared my head. I leave around 5 in the morning. The cit
 
 Here's the thing about a bike. You can't think about work while you're riding. Not really. You have to watch the road. Every turn. Every pothole. Every truck that doesn't stay in its lane.
 
-And still.
+And yet, somewhere around the second cup of chai, the problem I was stuck on all week just sorts itself out. Not because I worked on it. Because I finally stopped thinking about it.
 
-Somewhere around the second cup of chai, the problem I was stuck on all week just sorts itself out. Not because I worked on it. Because I finally stopped thinking about it.
+**Stepping away helps.** Sometimes you need actual kilometres between you and the problem.
 
-**A bit of distance helps.** Sometimes for real.
+I've sat at Nandi Hills and watched the sun come up over the clouds. Then I thought about an argument from Thursday about our roadmap, the plan for what we build next. From up there, it looked small. Because it was small.
 
-I've sat at Nandi Hills and watched the sun come up over the clouds. Then I thought about some roadmap argument from Thursday. From up there, it looked small. Because it was small.
-
-## A pencil taught me to look
+## Sketching taught me to notice
 
 Sketching taught me something I still use in product reviews. It taught me to actually look.
 
@@ -82,13 +80,13 @@ I didn't learn that in a course. I learned it in Darjeeling, drawing the same hi
 
 ## The poetry I don't show at work
 
-At work, my writing is clean. Clear points. Easy to measure.
+At work, my writing is clean, with clear points that are easy to measure.
 
 At night, sometimes, I write poetry. It's messy. It's honest. You can't put a number on it.
 
 For a long time I thought these were two different people. They're not. One helps me say what a feature should do. The other helps me say what I actually feel. And I'll be honest, the second one is harder.
 
-At work we have a word for almost everything. Speed. Churn. Alignment. We don't have a word for "I'm tired, and sleep is not fixing it."
+At work we have a word for almost everything. Speed. Churn, which means customers leaving. Alignment, which means everyone agreeing. We don't have a word for "I'm tired, and sleep is not fixing it."
 
 Poetry gave me words for that. Urdu shayari gave me the guts to say them.
 
@@ -116,7 +114,7 @@ Music is how I slow down. I sing. I also play the guitar. Not very well. Well en
 
 There's a simple kind of relief in playing the same four chords after a week where nothing worked. The song doesn't care that a release got delayed. It just wants you to keep time.
 
-That helps at work too. Knowing when to push. Knowing when to wait. And knowing that the quiet bits matter as much as the busy ones.
+That helps at work too. Music teaches you when to push, when to wait, and that the quiet parts matter as much as the busy ones.
 
 ## A page that is just mine
 
@@ -124,7 +122,7 @@ I also run an Instagram page, [@actually_arsalaan](https://www.instagram.com/act
 
 That's where the rides go. The sketches. The poetry. The thoughts I have late at night. Things that don't belong in a work update.
 
-Here's the funny part. At work, I live inside numbers. Followers, likes, reach. I understand these numbers pretty well.
+Here's the funny part. At work, I live inside numbers. Followers, likes and reach are numbers I understand pretty well.
 
 On that page, I made myself one promise. **I will not try to grow it.**
 
@@ -132,11 +130,17 @@ I post what I like, when I feel like posting. Some posts do well. Some don't. An
 
 When was the last time you did something with no target on it?
 
+## A scooter, a plate of mandi, and no plan
+
+Not every hobby has to be deep. Some weekends, mine is just food. I take the scooter out with no plan except finding good Mughlai or Arabic food somewhere across Bengaluru. Wrong turns included. It's the cheapest therapy this city offers, as long as you stay away from Silk Board.
+
+In September I also started going to the gym. I'm not good at it yet, and that's sort of the point. It's one more place in my week where I'm allowed to be a beginner, and nobody is asking me for a timeline.
+
 ## Why this actually helps at work
 
 I'm a product person, so let me say this plainly.
 
-**A hobby is a place where you're allowed to be bad.** At work, a mistake costs something. On a sketchbook page, a wrong line is just a wrong line. That freedom is where good ideas come back from.
+**A hobby is a place where you're allowed to be bad.** At work, a mistake costs something. On a sketchbook page, a wrong line is just a wrong line. When you're free to get things wrong, good ideas start coming back.
 
 **Rest and recovery are not the same thing.** Scrolling on the couch is rest. A long ride, a finished sketch, or a song you've been practising is recovery. One makes you numb. The other fills you back up.
 

@@ -1,6 +1,6 @@
 ---
 title: "The Work AI Won't Touch for Years"
-excerpt: "Some work stays human because the customer is paying for a person to be there, or to put their name on a consequence. The catch: the paperwork inside that work moves much sooner."
+excerpt: "Some work stays human because the customer is paying for a real person to be there, or to take responsibility. The catch: the paperwork inside that work will change much sooner."
 date: 2026-11-29
 series: end-of-ai
 part: 5
@@ -11,57 +11,63 @@ coverCredit: Frederick Noronha · CC BY-SA 4.0
 coverCreditUrl: https://commons.wikimedia.org/wiki/File:Electrician_at_work,_Goa,_India.jpg
 coverPosition: "center 32%"
 summary:
-  - Years, here, means the customer is buying a named person in a real place, or a signature that carries a consequence.
-  - Licensed sign-off, repair of a specific messy site, hands-on care, and high-trust in-person selling sit in this group.
-  - A standard video can teach the standard case. It cannot see the wire that was painted over.
-  - The invoice, the note, and the worksheet inside these jobs are not years away. They are the near term.
-  - Practise the judgment in the room, and hand the paperwork off cleanly so you are not the bottleneck on the draft.
+  - This work stays human because the customer wants a real person in a real place, or a signature someone is responsible for.
+  - Licensed sign-off, repair work at messy real sites, hands-on care, and selling that depends on trust are in this group.
+  - A YouTube video can teach the normal case. It can't see the wire someone painted over.
+  - But the invoices, notes and worksheets inside these jobs are not years away. They will change soon.
+  - Get better at your judgment on the job, and let AI help with the paperwork so it doesn't slow you down.
 ---
 
-An electrician in Goa is working on a switchboard someone else wired years ago. A video can teach him the standard layout. It cannot see the wire that was painted over, or hear which breaker the household actually uses.
+If you have ever waited for the electrician on a Sunday in an Indian apartment, you already know what this post is about.
 
-That is the kind of work that stays a person's for years, and the reason is not sentiment. It is physical and specific. The customer is paying for someone to be in that room, and to be responsible for what happens when the power comes back.
+He comes late. He opens a switchboard someone else wired years ago, squints, grumbles about the last guy, and fixes it in ten minutes. The man in the photo is doing exactly that in Goa. A video can teach him a normal switchboard layout. It can't see the wire that was painted over, or know which switch the family actually uses.
 
-Years is doing a lot of work in that sentence, so I want it pinned down. I mean the part of the job a buyer insists a named human perform, because the cost of a wrong move is a person, a place, or a signature with a legal consequence. I do not mean the email around that job. The email moves on a shorter clock, and I put it in [industries AI will change in the near term](/blog/industries-ai-will-change-next). The rooms where the first draft has already moved are in [industries AI has already changed](/blog/industries-ai-has-already-changed).
+That kind of work stays human for years. Not out of sentiment, but because it is physical and specific. The customer is paying for someone to be in that room, and to be responsible when the power comes back.
 
-## The name on the line
+Let me pin down "years". I mean the part of a job where the customer insists on a real, named person, because a wrong move could hurt someone, damage a place, or break the law. I don't mean the emails and paperwork around the job. Those change much sooner, as I wrote in [industries AI will change in the near term](/blog/industries-ai-will-change-next). Industries where AI already writes the first draft are in [industries AI has already changed](/blog/industries-ai-has-already-changed).
 
-An auditor who signs, a doctor who diagnoses, a lawyer who files, an engineer who stamps a drawing. A draft can sit underneath any of these. The name is the product. A client, a court, a patient, or a building inspector is buying a person who can be asked, later, why they allowed it.
+## When your signature is the product
 
-This is why "the model can write a plausible version" does not move the job into the near term. Plausible is the wrong bar. The bar is a person who will still be there when the plausible version is wrong. If your authority comes from a licence and a record, spend your effort on the judgment the licence stands for. Let a first draft save you the blank page, and read it as if you will be the one explaining it.
+An auditor who signs the accounts. A doctor who diagnoses. A lawyer who files a case. An engineer who stamps a building drawing. AI can draft for any of them, but the name is what people pay for. A client, a court, a patient or a building inspector wants someone they can ask later: "Why did you approve this?"
 
-## Repair in a place the model has not seen
+So "AI can write a version that looks right" doesn't change this job soon. Looking right isn't enough. What matters is a person who will still be there when it turns out wrong. If your authority comes from a licence and a track record, put your effort into the judgment that licence stands for. Let AI save you the blank page. Then read its draft as if you'll be the one explaining it.
 
-Electrical work, plumbing, a specific old machine, a car that has been repaired badly once already, a site that does not match the drawing. The standard case is increasingly well described on video. The case in front of you is a particular history.
+## Repair work in places AI has never seen
 
-The electrician in the photograph is not protected because the work is manual in the abstract. He is protected because the board is this board. A model can list the tests. He has to see the scorch mark, choose which wire is safe to move, and stand there while he tests it. Field technicians, mechanics, and fitters who work on the awkward third of their jobs are in the same group. The awkward third is the moat. The routine service visit is more exposed to a scripted assistant, and even then someone still turns the spanner.
+Electrical work, plumbing, an old machine, a car someone already repaired badly, a site that doesn't match its drawing. The normal case is well explained on YouTube now. The case in front of you has its own messy history.
 
-If this is your trade, the useful study is the weird job, documented in your own words after you finish it. What you expected. What the site actually was. What you did. That notebook is the asset a video library does not have.
+The electrician isn't safe because his work is "manual". He's safe because every switchboard is different. AI can list the tests. He has to spot the burn mark, decide which wire is safe to touch, and stand there while he tests it. Technicians, mechanics and fitters who handle the tricky third of their jobs are in the same group. That tricky third protects them. The routine service visit is more at risk from a step-by-step app, and even then someone still turns the spanner.
 
-## Care, when the care is the product
+If this is your trade, write down every strange job in your own words when you finish. What you expected. What the site was really like. What you did. That notebook is something no video library has.
 
-Nursing that is hands and attention. An early-years classroom. Sitting with someone old, ill, or frightened, where the visit is the service and not a step on the way to a document.
+## Care, when the caring is what people pay for
 
-A note-taker does not do this job. A family can tell the difference in a minute. The near-term change in a clinic or a school is the writing around the hour, and I separated that on purpose. The hour itself is what they pay for. If you are in this work, a tool that gives you the evening back is worth using on the paperwork. A tool that is offered as a substitute for the hour is a different product, and the people receiving the care will be the ones who notice first.
+Nursing that needs hands and attention. A nursery classroom. Sitting with someone old, sick or scared, where the visit is the service, not a step before some paperwork.
 
-## Selling that depends on being believed
+An AI note-taker can't do this. A family can tell the difference in a minute. What changes soon in a clinic or school is the writing around the visit, and I kept that separate on purpose. The time with the person is what they pay for. Use AI on the paperwork and get your evening back. A tool offered as a *replacement* for that time is a different thing, and the people being cared for will notice first.
 
-Some sales close because the sentence was clear. That kind of selling is already under pressure from a fluent email, and it belongs with the industries that have moved. Some sales close because the buyer has decided they trust this person, in the room, with a large or awkward decision. A house, a loan that matters, a contract the buyer does not fully understand, a long relationship.
+## Selling that depends on being trusted
 
-The second kind stays. Fluency is no longer scarce, so it stopped being the reason to take the meeting. Being the person who will answer the phone when it goes wrong is still scarce. If your quota depends on a paragraph, learn the tools this year. If your quota depends on a room, keep the room, and use the tools on the follow-up you currently write at midnight.
+Some sales close because the message was clear. AI writes smooth emails in seconds, so that kind of selling is already under pressure. Other sales close because the buyer trusts *you*, in person, with a big or confusing decision. A house, an important loan, a contract they don't fully understand, a long relationship.
 
-## The half of these jobs that will not wait
+That second kind stays. Writing well is no longer rare, so it's no longer a reason to meet you. Being the person who picks up the phone when things go wrong is still rare. If your sales target depends on good messages, learn the AI tools this year. If it depends on meeting people, keep doing that, and use AI for the follow-up emails you now write at midnight.
 
-Every job above has an office inside it. The electrician's invoice and estimate. The clinic's summary. The teacher's worksheet. The engineer's calculation note. The salesperson's recap. That half is document work. On the evidence we have, document work is where generative AI actually lands, and clerical tasks are the highest exposure in the ILO's map. I would not tell a tradesperson their trade is safe and then leave them spending half the week on a laptop as if that half were safe too.
+## The paperwork half won't wait
 
-Split the week. The hour in the place, with the person, is the part that stays for years. The document about that hour is the part to hand to a first pass now, and then check. If you protect both halves with the same story, the paperwork will eat the time you think you saved for the craft.
+Every job above has office work inside it. The electrician's invoice and estimate. The clinic's summary. The teacher's worksheet. The engineer's calculation notes. The salesperson's recap. That half is document work, and from the evidence we have, that's exactly where AI tools like ChatGPT land. The ILO (the International Labour Organization, a United Nations agency for work) found clerical tasks are the most exposed of all. I won't tell a tradesperson their trade is safe and let them think their laptop hours are safe too.
 
-What I would practise, if this is my work:
+So split your week. Time on site, with the person, stays human for years. The paperwork about that time is what you hand to AI for a first draft now, and then check. If you treat both halves as equally safe, the paperwork will eat the time you meant for your real craft.
 
-1. The judgment in the room. Say out loud, after a job, what you noticed that a checklist would have missed.
+## What you can do this week
 
-2. A clean handoff of the paperwork. A first draft from a tool, a fixed list of things you always re-read, a name on the version you send.
+If this is your kind of work, here's what I'd practise:
 
-3. One record of the strange jobs, kept where you can find it. That is the experience a new model does not arrive with.
+1. Your judgment on the job. After each job, say out loud what you noticed that a checklist would have missed.
 
-The fear that reaches this kind of work usually belongs to a different income and a different task. A day-wage job can still feel a thin week if the buyer automated their office. A salaried document job is already in the other essays. I laid that out in [what the end of AI looks like for every income group](/blog/what-ai-changes-for-each-income-group). For the person in the photograph, the board still has to be closed by someone who was there.
+2. A clean paperwork handoff. A first draft from an AI tool, a fixed list of things you always re-read, and your name only on the version you send.
+
+3. A record of strange jobs, kept where you can find it. That's experience no new AI model comes with.
+
+The fear that reaches this work usually belongs to other jobs. A daily-wage worker can still have a slow week if their customer used AI to cut office staff. Salaried document jobs are in the other posts. I explained all three paychecks in [what the end of AI looks like for every income group](/blog/what-ai-changes-for-each-income-group).
+
+As for the electrician in the photo, that switchboard still has to be closed by someone who was actually there.

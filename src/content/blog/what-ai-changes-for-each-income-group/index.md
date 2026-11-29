@@ -1,6 +1,6 @@
 ---
 title: "What the End of AI Looks Like for Every Income Group"
-excerpt: "The end of AI is not a robot taking every job. It is three different Mondays, depending on how your money arrives: for showing up, for documents, or for your signature."
+excerpt: "AI will not hit everyone the same way. What changes for you depends on how you get paid: for showing up, for making documents, or for signing off on decisions."
 date: 2026-11-29
 featured: true
 series: end-of-ai
@@ -12,105 +12,115 @@ coverCredit: Wilfredor · CC0
 coverCreditUrl: https://commons.wikimedia.org/wiki/File:Fishmonger_smiling,_Maracaibo_street_market,_Venezuela.jpg
 coverPosition: "center 28%"
 summary:
-  - The end of AI is not the day the tools stop. It is the end state, what an ordinary Monday looks like once they settle in.
-  - That end state depends on how your money arrives, not on which country you live in.
-  - Paid for showing up? You are least exposed on the charts, and still exposed through your buyer.
-  - Paid for documents? The first draft got cheap, and the entry rung got narrower.
-  - Paid for your signature? You get a longer reach, and a faster way to be confidently wrong.
+  - By "the end of AI" I don't mean AI going away. I mean what a normal working week looks like once AI tools are everywhere.
+  - What changes for you depends on how you get paid, not on which country you live in.
+  - If you are paid for showing up, AI won't do your work. But your customers may spend less.
+  - If you are paid for making documents, AI now writes the first draft. And there are fewer entry-level jobs.
+  - If you are paid for signing off, AI lets you do more. It also makes it easier to be wrong, fast.
 ---
 
-Every few weeks someone asks me a version of the same question. A cousin who runs a shop. A friend in his first analyst job. A founder across the table at dinner. *What happens to people like me when AI is done changing things?*
+I grew up in Darjeeling. I work in Bengaluru. In these two places, money comes in very differently.
 
-They are asking about the end of AI. Not the day the tools disappear. They won't. They mean the end state: what an ordinary Monday looks like once the tools have settled in.
+Darjeeling runs on tea gardens, shared jeeps and the tourist season. If the season is bad, the whole year is bad. Bengaluru runs on laptops, and on the salary SMS that arrives on the last working day of the month.
 
-I build AI products for contact centres in Bangalore, so I see one kind of desk very clearly. I can't see a national wage from that desk, and I won't pretend to. But I have found one split that answers the question better than any country chart. **How does your money arrive?**
+So when someone messages me, *"Arsalaan, you work in AI, what happens to people like us when it's done changing things?"*, I always ask back: people like who?
 
-- You are paid because you were *there* today.
-- You are paid for *documents*.
-- You are paid because you *sign*.
+That is the real question behind "the end of AI". AI is not going away. The question is what a normal working week looks like once AI tools are part of everyday work.
 
-The end of AI looks different for each of them. Here is what I would tell each one, and what I would actually do this quarter.
+I build AI products for contact centres, the big call centres where banks and companies answer customer calls. I see that work closely, but I can't see the whole country from there. Still, I have found one simple question that tells you more than any chart. **How does your money come in?**
 
-## First, ignore the country chart
+- You get paid because you *showed up* today.
+- You get paid for making *documents*.
+- You get paid because you *sign off* on decisions.
 
-In May 2025 the International Labour Organization published its update on generative AI and jobs. About one in four workers worldwide is in an occupation with some exposure. In high-income countries it is about 34 percent of employment. In low-income countries, about 11 percent. Clerical work is the most exposed of all.
+AI changes something different for each one. Here is what I would tell each person, and what I would do in the next three months.
 
-It is tempting to read that as "rich countries lose jobs, poor countries are safe." That is the wrong unit. Exposure means a large share of an occupation's *tasks* could be done by a model. And the chart compares countries, not people. A salaried analyst in Patna can be far more exposed than a shopkeeper in Zurich.
+## First, don't trust the country chart
+
+In March 2026, the International Labour Organization (ILO, a United Nations agency for work) published a study on AI tools like ChatGPT across 135 countries. In rich countries, about 30 to 32 percent of jobs are "exposed" to these tools. In poor countries, it is closer to 10 to 15 percent. Clerical work, like data entry and office admin, is the most exposed of all.
+
+"Exposed" does not mean the job will vanish. It means AI could do a big part of the tasks in that job.
+
+So don't read this as "rich countries will lose jobs, poor countries are safe". The chart compares countries, not people. A salaried analyst in Patna who works on Excel all day can be far more exposed than a shopkeeper in Zurich.
 
 "Exposure is a map of tasks. It only becomes a story about lost jobs when someone misreads it."
 
-So use the 34 and the 11 for what they are: a picture of how much of a country's work is document work. For your own week, use the three paychecks.
+The 30 and the 15 only tell you how much of a country's work is document work. For your own job, use the three paychecks.
 
-What has actually moved so far is narrower than the map. In US payroll data, it is early-career workers in the most exposed jobs, not the whole economy. I unpacked those numbers in [how much AI has actually changed jobs](/blog/how-much-has-ai-actually-changed-jobs).
+What has actually changed so far is much smaller. In US payroll data (company salary records), the drop is among young workers in the most exposed jobs, not the whole economy. I explained those numbers in [how much AI has actually changed jobs](/blog/how-much-has-ai-actually-changed-jobs).
 
-## If you're paid because you were there today
+## If you get paid for showing up
 
-A stall, a shift, a gig, a field, a delivery. The man in the cover photo sells fish at a street market. His income is the day in front of him, and no model can do that hour. This is why headlines make day-wage work sound safe.
+A shop, a shift, a delivery job, a farm, a gig. The man in the cover photo sells fish at a street market. He earns from the day in front of him, and no AI can stand at his stall. That is why headlines call daily-wage work safe.
 
-It isn't, quite. The change arrives from the other end of the sale.
+It is not fully safe. The change reaches you through the people who buy from you.
 
-If your buyer is a company that just made its back office cheaper, the order can shrink before your own job ever shows up on a chart. A garment line. A catering contract. A local supplier to a firm that cut its coordinators. The exposure is upstream. The fish seller doesn't feel a chatbot. He feels a thin market day.
+Say your biggest customer is a company that uses AI to run its office with fewer people. It starts cutting costs and orders less from you, long before your job shows up in any study. Think of a garment factory, a catering contract, or a supplier to an office that cut staff. The fish seller never talks to a chatbot. He just has a slow day at the market.
 
-**The end of AI, for this paycheck:** your work survives. Your customers' budgets are what change.
+**What changes for you:** your work stays. Your customers may have less to spend.
 
-What I would do in this seat, this quarter:
+What I would do in your place, in the next three months:
 
-1. Put one clear offer where a buyer can find it. A price, a photo, a short message. Let a model draft the message. You still have to be the one who shows up.
+1. Make it easy for buyers to find you. A clear price, a photo and a short message. Let AI help you write the message. You still have to be the one who shows up.
 
-2. Name your biggest buyer. If they live on document work, ask them what they have stopped ordering. That conversation is worth more than any new app.
+2. Know your biggest customer. If their business runs on office work, ask them what they have stopped buying. That one conversation is worth more than any new app.
 
-3. Keep one skill that has to happen in a place. Repair, care, a stall people already trust. It is the slow asset, and it lasts. I wrote about how long in [the work AI will not touch for years](/blog/work-ai-will-not-touch-for-years).
+3. Keep one skill that needs you to be physically there. Repair work, caring for people, a shop customers already trust. This kind of work lasts. I wrote about how long in [the work AI will not touch for years](/blog/work-ai-will-not-touch-for-years).
 
-## If you're paid for documents
+## If you get paid for making documents
 
-This is the salary the charts are actually about. Coordinating, entering, summarising, answering, drafting, scoring a call, cleaning a sheet. A lot of middle-income work is a clerical job with a nicer title.
+This is the group the charts are really about. Coordinating, data entry, summaries, customer emails, drafts, scoring calls, cleaning Excel sheets. A lot of middle-income jobs are clerical work with a fancy title.
 
-Here the change has a precise shape: **the first draft, and the first rung.**
+Here, AI changes two things: **the first draft, and the first job.**
 
-A model now produces the draft in the time it used to take to open the file. The hiring data shows where that bites. In the Stanford payroll study, workers aged 22 to 25 in the most AI-exposed occupations saw a relative employment decline of about 13 percent after generative AI spread. Experienced people in the same jobs did not. Nobody's salary was cut. Fewer young people were let in. Software and customer service were the early cases.
+AI now writes a first draft in the time it used to take to open the file. Stanford researchers who study US payroll data, in an update using data up to June 2026, found that workers aged 22 to 25 in the most AI-exposed jobs are now 19 percent behind people the same age in less exposed jobs. Experienced people in the same jobs are fine. Nobody's base pay was cut. Companies just hired fewer young people.
 
-So the middle-income risk is specific. The routine half of the week got cheap. The door into the job got narrower for people who have not built judgment yet. If you have been the one *checking* the draft, you are in a very different seat from someone whose whole job was *producing* it.
+India looks similar. IT and BPO companies hired about 4 lakh freshers in FY22, and an estimated 1.75 lakh in FY26. Part of that is the post-COVID hiring boom ending. But the jobs coming back now ask for AI and data skills, not the old entry-level coding and testing.
 
-**The end of AI, for this paycheck:** the draft is nearly free. The judgment is the job.
+So the risk is specific. The routine half of the week got cheap. The first job got harder to get if you can't yet tell good work from bad. If you are the person who *checks* the draft, you are much safer than someone whose whole job was *writing* it.
 
-What I would do in this seat:
+**What changes for you:** the draft is almost free. Your judgment is the real job.
 
-1. Split last week into hours that were a first draft and hours that were a decision. Be honest. A decision is something you would defend if it turned out wrong.
+What I would do in your place:
 
-2. Get fast at the draft with one tool you will still be using in three months. Get stricter at the decision. That second skill is the one a manager cannot buy by the token.
+1. Look at last week. Split your hours into "writing a first draft" and "making a decision". Be honest. A decision is something you would defend to your manager if it went wrong.
 
-3. If you are early and the draft is most of your job, build a small portfolio of checked work. A manager or a customer should be able to open it without you narrating it. The practice version is in [AI won't take your job](/blog/ai-will-not-take-your-job).
+2. Get fast at drafts with one AI tool you will still use in three months. Then get stricter about decisions. Your manager can get drafts from AI cheaply. Good judgment, they can't.
 
-I see the ordinary version of this on my own team. More of the making lands on fewer desks, and the work that stays human is deciding which version is right. That is one company. It is not a rate for India.
+3. If you are a fresher and drafts are most of your job, build a small folder of work you have checked and improved. A manager or client should understand it without you explaining it. I wrote how to practise this in [AI won't take your job](/blog/ai-will-not-take-your-job).
 
-## If you're paid because you sign
+I lived an early version of this. In my first month as a full-time PM, I didn't ship a single feature. I documented 52 internal Retool apps, one by one. AI can do that kind of work in an afternoon now. But it is how I learned where every number in our product came from, and why, a year later, I could be the one checking. If AI had done that month, I'm honestly not sure I would have learned to check. That is one person at one company, not a number for India. But it is exactly the kind of first job the data is worried about.
 
-A founder. A partner. Anyone whose name is on the decision, or on the customer. For you, AI is a longer reach. One person can now draft what a small team used to.
+## If you get paid for signing off
 
-The cost of a first version has collapsed. I have watched that happen on a real bill: we cut our LLM inference cost by about 65 percent by moving the work onto open models we run ourselves. The cost of a *wrong decision* did not fall with it.
+A founder, a business owner, a senior manager. Anyone whose name goes on the final decision. For you, AI is like extra hands. One person can now produce what a small team used to.
 
-This is the seat that can look most productive while its judgment quietly gets lazy. A fluent memo, a fluent forecast, a fluent customer email, all unchecked, is just a faster way to be confidently wrong. And if you employ the document jobs, your cost line moves before your revenue does. Your people can tell whether you have decided which half of their work still needs a human.
+First versions have become very cheap. I have seen it on a real bill. At my company, we cut our cost of running LLMs (the AI models behind tools like ChatGPT) by about 65 percent, by moving the work to open models we run ourselves. But the cost of a *wrong decision* did not go down at all.
 
-**The end of AI, for this paycheck:** more leverage, and nowhere to hide a bad call.
+That is your risk. You can look very productive while you slowly stop thinking carefully. A polished report or customer email that nobody checked is just a faster way to be confidently wrong. And if you employ people who do document work, your costs will change before your income does. Your team will notice whether you have decided which parts of their work still need a human.
 
-What I would do in this seat:
+**What changes for you:** you can do much more, and a bad decision is harder to hide.
 
-1. Read what you sign. The draft can be the model's. The signature is the product, and it stays yours.
+What I would do in your place:
 
-2. Write down, this quarter, which tasks you still want a person to own. Silence reads as a headcount plan, even when you have not made one.
+1. Read everything before you sign it. AI can write the draft. Your signature is what people trust, and it stays yours.
 
-3. Protect the entry rung. Stop hiring the people who learn by doing the draft, and in five years you will have nobody who can check it. The Stanford pattern is a warning about that rung, not permission to remove it.
+2. In the next three months, write down which tasks you still want a person to own. If you say nothing, your team will assume you plan to cut jobs, even if you don't.
 
-## So what does the end of AI look like?
+3. Keep hiring freshers. If you stop hiring the people who learn by writing drafts, in five years nobody will know how to check them. The Stanford data is a warning, not permission.
+
+## So what does the end of AI really look like?
 
 Not one ending. Three.
 
-For the person paid to be there, it is a quieter buyer. For the person paid for documents, it is a cheaper draft and a narrower door. For the person who signs, it is a longer reach and a sharper consequence.
+If you get paid for showing up, your customers may spend less. If you get paid for documents, the draft gets cheaper and the first job gets harder. If you sign off, you can do more, and your mistakes cost more.
 
-The thread running through all three is the one this whole series keeps returning to. **The tool takes the first version. People keep the decision.** Whichever paycheck is yours, the safest place to stand is wherever the decision gets made.
+One idea runs through this whole series. **AI writes the first version. People make the decision.** Whatever your paycheck, the safest place to be is close to where decisions get made.
 
-Go deeper, industry by industry: what AI has [already changed](/blog/industries-ai-has-already-changed), what it will change [in the near term](/blog/industries-ai-will-change-next), and the work it [won't touch for years](/blog/work-ai-will-not-touch-for-years). Still in school? Read [why AI made the school syllabus more relevant](/blog/why-ai-made-the-school-syllabus-more-relevant).
+The tea garden and the tech park will feel AI on very different Mondays. Neither can skip it. Forward this to the person in your family WhatsApp group who keeps asking. It's a better answer than the reel they watched.
+
+Want to go deeper, one industry at a time? Read what AI has [already changed](/blog/industries-ai-has-already-changed), what it will change [in the next few years](/blog/industries-ai-will-change-next), and the work it [won't touch for years](/blog/work-ai-will-not-touch-for-years). Still in school? Read [why AI made the school syllabus more relevant](/blog/why-ai-made-the-school-syllabus-more-relevant).
 
 ## Where these numbers come from
 
-The country shares and the clerical point are from the ILO's May 2025 update, [Generative AI and Jobs](https://www.ilo.org/publications/generative-ai-and-jobs-2025-update). The 13 percent figure is from Brynjolfsson, Chandar, and Chen, [Canaries in the Coal Mine?](https://siepr.stanford.edu/publications/working-paper/canaries-coal-mine-six-facts-about-recent-employment-effects-artificial), using US payroll data. The 65 percent is our own bill at Convin, which I wrote up in [when a local LLM is the wrong move](/blog/local-llm-or-the-api). It is not an industry average.
+The country numbers and the point about clerical work are from the ILO's March 2026 paper, [Disruption without dividend?](https://www.ilo.org/publications/disruption-without-dividend-how-digital-divide-and-task-differences-split). The 19 percent figure is from Brynjolfsson, Chandar and Chen's August 2026 update of [Canaries in the Coal Mine?](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/), using US payroll data up to June 2026. The Indian fresher numbers are from HAN Digital's IT-BPM Graduate Hiring Outlook 2027, [reported by the Economic Times](https://economictimes.indiatimes.com/jobs/fresher/ai-skills-redraw-entry-level-jobs-map-as-it-bpm-fresher-hiring-rebounds/articleshow/134934219.cms) in October 2026. The 65 percent is our own bill at Convin, which I wrote about in [when a local LLM is the wrong move](/blog/local-llm-or-the-api). It is not an industry average.

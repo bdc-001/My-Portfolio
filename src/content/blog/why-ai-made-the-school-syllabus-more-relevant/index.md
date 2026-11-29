@@ -1,6 +1,6 @@
 ---
 title: "Why AI Made the School Syllabus More Relevant"
-excerpt: "A model made the answer cheap. A syllabus is the list of things you can still be asked to do with the book closed. That practice just got harder to fake, and easier to skip."
+excerpt: "I cracked JEE from my bedroom with YouTube lectures at 1.5x speed. Today every student has an AI app that can finish their homework in seconds. Here's why that makes the syllabus more important, not less."
 date: 2026-11-29
 series: end-of-ai
 part: 6
@@ -11,67 +11,75 @@ coverCredit: Fortepan · public domain
 coverCreditUrl: https://commons.wikimedia.org/wiki/File:Education,_school,_classroom,_blackboard,_teacher_Fortepan_3612.jpg
 coverPosition: "center 45%"
 summary:
-  - A syllabus was never the answer key. It is a contract about what you can do without looking.
-  - Fluency is now cheap, so the closed-book skills are the ones a school can still examine.
-  - Use the model after you have tried, as a tutor that shows the missed step, not as the homework you submit.
-  - A timed paper with the laptop shut is the weekly habit that keeps the syllabus honest.
-  - The offices hiring juniors are already full of fluent drafts. They still need someone who can tell a wrong one.
+  - A syllabus is not about the answers. It is a list of things you should be able to do without looking anything up.
+  - AI now writes neat answers for free, so the skills you can show with the book closed are the ones that count.
+  - Try the problem first. Then use AI like a tutor to find the step you missed. Never submit what it writes.
+  - Once a week, sit a timed paper with the laptop shut.
+  - Offices already get plenty of neat AI drafts. They still need people who can spot a wrong one.
 ---
 
-Every student with a phone now carries a machine that can finish tonight's homework in four seconds. The obvious conclusion is that the syllabus is dead.
+In 2020, COVID took away one of my JEE attempts. I couldn't afford big coaching. So my coaching centre became a laptop in my bedroom and YouTube lectures at 1.5x speed. My relatives asked what every Indian relative asks: "YouTube? For JEE?"
 
-I think it is the other way round. A geometry lesson like the one in the photo, with its pointer, set square and a board full of proof, was never about the answer. It was about producing the next line with the book closed. A model can produce the next line now. That makes the hour with the book closed matter more, not less.
+It worked. But YouTube didn't give me the answers. After every lecture, I still had to close the tab and solve the next problem on paper, alone, with nobody to ask. That part is what actually taught me.
 
-I am not a teacher, and I am not going to invent a story about exam boards rewriting the curriculum. I studied for the entrance exam from a room in Darjeeling. YouTube explained what I could not get to in the hills. The syllabus told me what "done" meant. I wrote that stretch in [from Darjeeling to IIT Dhanbad](/blog/from-darjeeling-to-iit-dhanbad). Both things were the method. Only one of them got cheaper.
+Today any student with a phone has an AI app that can finish tonight's homework in four seconds. So a lot of people say the syllabus is dead. I think it's the opposite. Look at the geometry class in the photo. It was never about the final answer. It was about writing the next step yourself, with the book closed. AI can write that next step now, and that is exactly why the hour with the book closed matters more than before.
 
-## A syllabus is a closed-book contract
+Quick note: I'm not a teacher, and I won't pretend to know what the boards are planning. I wrote my full drop-year story in [from Darjeeling to IIT Dhanbad](/blog/from-darjeeling-to-iit-dhanbad). Back then, YouTube explained things no teacher near me could. The syllabus told me what "fully prepared" looked like. I needed both, but only one of them has become cheap.
 
-A syllabus is a list, in an order, of skills someone can ask you to perform when the model is not in the room. Read a page and say what it claims. Write under a clock. Derive a step you can defend. Run a lab where the result is allowed to be wrong. Speak an answer a person can interrupt.
+## What a syllabus really is
 
-The answer at the back was never the valuable object. The valuable object was the repetition that makes the answer yours. When a model will hand you a fluent paragraph for any question in the book, the list of things you can still be examined on becomes the scarce part. Schools already had the machinery for that. A timed paper. A viva. A practical. A teacher who knows whether the working is yours.
+Think of a syllabus as a list of things you should be able to do on your own, with no phone and no AI next to you. Read a page and say what it means. Write an answer before the time runs out. Work out a step and explain why it's right. Do a lab experiment, even if the result comes out wrong. Answer a question out loud while someone is allowed to stop you and ask "why?"
 
-That is the sense in which AI made the syllabus more relevant. The document did not become wiser. Cheating on it became frictionless, and the skills inside it became the ones an employer can no longer see in a take-home paragraph.
+The answers at the back of the book were never the valuable part. The valuable part was doing problems again and again until you could do them yourself. Now AI will give you a neat paragraph for any question in the book. So the things you can still be tested on without AI have become rare and valuable.
 
-## The skills that got more expensive
+Schools already have ways to test them. A timed exam. A viva. A practical. A teacher who can tell whether the working is really yours.
 
-Some school work was always about producing a document that looks finished. A neat essay, a neat diagram, a neat set of steps copied cleanly. That surface is what the model sells. The skills that sit under it got more expensive, because the surface no longer proves them.
+That's what I mean when I say AI made the syllabus more relevant. The syllabus didn't get smarter. Cheating on it just became very easy. And the skills inside it are now the ones an employer can't judge from a neat answer you wrote at home.
 
-1. Reading something and stating the claim in your own words, including the part you disagree with.
+## The skills that are worth more now
 
-2. Writing a page in a fixed time, from what you already know, then stopping.
+Some school work was always about making something look finished. A neat essay. A neat diagram. Steps copied cleanly into a notebook. That neat look is exactly what AI gives you for free, so it no longer proves you know anything. The real skills underneath it are now worth more.
 
-3. A derivation you can redo tomorrow morning without the chat open.
+1. Reading something and saying what it claims in your own words, including the part you disagree with.
 
-4. A practical result you measured, including the one that failed.
+2. Writing a page in a fixed time from what you already know, and then stopping.
 
-5. Explaining a step out loud to a person who is allowed to say they do not follow.
+3. Doing a derivation you can redo tomorrow morning without the chat open.
 
-None of these require a new subject called "AI." They require the old subjects done with the book closed often enough that the closed book is normal.
+4. A practical result you measured yourself, including the one that failed.
 
-## How to use the model without skipping the practice
+5. Explaining a step out loud to someone who is allowed to say "I didn't get it."
 
-I would tell a student in the year I was in to keep the tool, and to refuse it the first pass. The order is the whole method.
+None of this needs a new subject called "AI". It needs the old subjects, done with the book closed so often that it starts to feel normal.
+
+## How to use AI without skipping the practice
+
+If I could talk to the student I was in my drop year, I'd say: keep the AI app, just don't open it first. The order is everything.
 
 1. Read the page. Write five lines in your own words before you open anything.
 
-2. Do the exercise on paper. Wrong answers are part of the hour.
+2. Do the exercise on paper. Getting it wrong is part of the hour.
 
-3. Then ask the model to find the step you missed. Ask it to show that step, and to leave the final answer to you.
+3. Then ask the AI to find the step you missed. Ask it to show only that step, and leave the final answer to you.
 
-4. Close it. Redo one question from memory the next morning. If you cannot, the chat did the homework.
+4. Close it. Next morning, redo one question from memory. If you can't, the chat did your homework, not you.
 
-5. Once a week, sit a timed paper with the laptop shut. Mark it against the syllabus, not against how fluent it felt.
+5. Once a week, sit a timed paper with the laptop shut. Check it against the syllabus, not against how confident you felt.
 
-A model is a patient second teacher when you have already tried. It is a way of never learning the page when it is the first thing you open. YouTube worked for me because I still had to solve the next problem myself. A chat that submits the problem for you removes the only hard part.
+Used after you've tried, AI is like a patient second teacher who never gets tired of your doubts. Used first, it's a way to never learn the page at all. YouTube worked for me because I still had to solve the next problem myself. A chat that solves it for you removes the only hard part, and the hard part is where the learning happens.
 
-If a teacher wants one rule that survives a year of new apps, it is this: anything that counts toward the mark is done where the model cannot see the paper. Anything that is practice can use the model after an honest attempt. Students can tell when a rule is about learning. They can also tell when it is about catching them.
+For teachers, here's one rule that will still work next year, whatever new app comes out. Anything that counts for marks is done where AI can't see the paper. Anything that is practice can use AI, but only after an honest attempt. Students can tell when a rule is about helping them learn. They can also tell when it's only about catching them.
 
-## Why a hiring manager should care about this
+## Why this matters when you look for a job
 
-The first draft of junior work is already cheap. I see that on my own week, and the payroll evidence says the early-career rung in the most exposed jobs is where employment has actually moved. The detail is in [how much AI has actually changed jobs](/blog/how-much-has-ai-actually-changed-jobs).
+AI can already write a junior employee's first draft. I see it in my own work every week. And payroll data shows that in the jobs most exposed to AI, early-career jobs are where employment has actually changed. I've put the details in [how much AI has actually changed jobs](/blog/how-much-has-ai-actually-changed-jobs).
 
-A fluent draft no longer tells you whether the person understands it. The syllabus, sat honestly, was the long practice most people get of producing work they can defend without a tool. A candidate who can do that is the candidate the closed-book years were for. A candidate who can only prompt is holding a skill that got cheaper while they were learning it.
+So a neat draft no longer tells a manager whether you understand it. For most of us, school exams, sat honestly, were years of practice at making work we could defend without any help. That's exactly the person companies still need. Someone who can only type prompts has a skill that got cheaper while they were learning it.
 
-I wrote the work version of this, for someone already in a job, in [AI will not take your job](/blog/ai-will-not-take-your-job). The school version is older and stricter. Do the problem. Then ask for help. Then do it again with the help put away.
+I wrote the office version of this, for people already working, in [AI will not take your job](/blog/ai-will-not-take-your-job). The school version is simpler and stricter. Do the problem. Then ask for help. Then do it again with the help put away.
 
-The board on that classroom wall is a mess of lines. That mess is the point. A clean answer from a model is a different activity, and it does not replace the hour.
+## What you can do this week
+
+Pick one chapter you're studying right now. Solve five questions on paper before you open any app. Use AI only to check the step where you got stuck, and redo that question the next morning from memory.
+
+The blackboard in that photo is full of messy lines. That mess is the learning, and no neat AI answer can do it for you.

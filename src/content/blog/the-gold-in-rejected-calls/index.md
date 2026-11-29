@@ -1,6 +1,6 @@
 ---
 title: "The Gold in Rejected Calls: What 100 'Dead' Sales Conversations Taught Me"
-excerpt: "Everyone skips the 30-second rejected calls. I put on headphones and listened to 100 of them. They held the clearest signal in the funnel, and the AI was misreading it."
+excerpt: "Everyone skips the 30-second calls where the customer says no. I put on headphones and listened to 100 of them. They told us exactly who to stop chasing, and the AI was reading them wrong."
 date: 2025-12-22
 tags: [Product Strategy, AI/LLM, Sales, Lead Generation]
 cover: ./cover.webp
@@ -8,81 +8,89 @@ coverAlt: A pair of headphones resting on a laptop keyboard
 coverCredit: Álvaro Bernal · CC0
 coverCreditUrl: https://commons.wikimedia.org/wiki/File:Macro_headphones_laptop_(Unsplash).jpg
 summary:
-  - The 30-second "rejected" calls held the clearest signal, and AI was misreading them.
-  - Defining the Not Ideal Customer Profile (NICP) first cut false positives sharply.
-  - Push insights to reps the moment they matter instead of building dashboards nobody opens.
-  - People optimise for what you measure, so reward impact, not call volume.
+  - The short 30-second "no" calls told us the most, and the AI was reading them wrong.
+  - Writing down who we did NOT want first (the NICP) cut down fake "hot leads" a lot.
+  - Send insights to sales reps the moment they matter. Nobody opens dashboards.
+  - People chase whatever you measure, so reward real results, not the number of calls.
 ---
 
 "We are losing money on leads that should be converting."
 
-Exactly three months ago, I had met with the CX heads of a company that was quietly becoming the backbone of India's urban mobility. They managed thousands of electric cabs, partnering with the world's largest ride-hailing platforms to keep cities moving. Their goal was straightforward but difficult: they wanted to identify potential drivers who wanted to rent cars from them to drive for Uber.
+That's what I heard three months ago, sitting with the CX heads of a big mobility company. CX means customer experience, the team that talks to customers on the phone. A lead is simply a person who might become a customer.
+
+This company managed thousands of electric cabs. They partnered with the world's largest ride-hailing platforms to keep India's cities moving. Their goal sounded simple but wasn't: find drivers who wanted to rent a car from them and drive it for Uber.
 
 ![Auto-rickshaws, cars and scooters at a busy Bangalore junction](./city-traffic.webp "India's cities run on drivers, and on the calls that recruit them. | Photo: Eirik Refsdal · CC BY 2.0")
 
-They had the volume. They had the drivers. They had the calls. But they did not have the context. They were finding it very difficult to find good hot leads as AI failed miserably.
+They had plenty of calls and plenty of drivers. What they didn't have was understanding. They were struggling to spot good "hot" leads, meaning people ready to say yes, because their AI kept getting it badly wrong.
 
-As someone who grew up during the YouTube revolution, I have developed a specific set of habits. During my JEE preparation days, I would listen to lectures at 2x speed to find the specific explanations I needed. That habit stuck with me through college and into my career. When I started investigating these calls, I chose a sample of around **100 conversations** and put on my headphones.
+So I did something old-fashioned. During JEE prep, I used to watch lectures at 1.5x speed to find the exact explanation I needed. That habit stayed with me through college and into work. I picked around **100 conversations**, put on my headphones, and started listening.
 
-## The 30 Second Rule
+## Why nobody listens to 30-second calls
 
-Standard sales wisdom suggests that a 30-second call is a waste of time. Most CRM systems automatically tag these as "Cold Lead" or "Disconnected." Even the most advanced AI tools often skip these to save on token costs.
+Most sales teams believe a 30-second call is a waste of time. Their CRM, the software where they store every customer and call, usually tags these calls "Cold Lead" or "Disconnected." Even the most advanced AI tools often skip them to save money. AI is charged by the token, a small chunk of text, so a short call looks too small to bother with.
 
-But when I started using my high-speed listening habits to go through these rejected calls, I noticed a recurring mistake.
+But as I went through these rejected calls at high speed, I kept hearing the same mistake. Here's one:
 
 Customer: "No, I already have my own car. Please do not call again."
 Sales Rep: "Okay, thank you." (Call ends at 28 seconds)
 
-The system saw a rejection. These short calls were often skipped from analysis entirely, or because of the extremely short context, the LLM would hallucinate and identify them as "hot" leads just by catching keywords like "car" and "Uber." They were the complete opposite of what the company needed.
+Any person can hear that this is a clear no. The system got it wrong in two ways. Often, it skipped these short calls completely. Other times, the LLM (the AI model that reads the call, like the one behind ChatGPT) had so little to go on that it made things up. It caught words like "car" and "Uber" and marked the caller as a hot lead. That is the exact opposite of what the company needed.
 
 ![A taxi driver at the wheel of a yellow Ambassador cab](./taxi-driver.webp "Every short call is a driver telling you exactly who they are. | Photo: Vyacheslav Argenberg · CC BY 4.0")
 
-By analyzing these **30-second calls**, we realized that traditional analytics were failing to filter out the most obvious rejections. The company was systematically blinding itself to the quality of its leads by focusing on keywords rather than context.
+Once we studied these **30-second calls**, it was clear. The usual way of analysing calls couldn't even catch the most obvious "no." It was matching keywords instead of understanding what the person meant. So the company couldn't really tell its good leads from its bad ones.
 
-## The NICP Revelation
+## First, decide who you don't want
 
-Instead of hunting for the needle in the haystack, we started identifying the haystack itself. We shifted our focus to the **Not Ideal Customer Profile (NICP)**.
+Most teams work hard to find the few perfect customers. We did the opposite. We first listed the people who were clearly wrong for us.
 
-### The Manual Grind
+We called this the **Not Ideal Customer Profile (NICP)**. It's a simple description of who you should stop chasing. For example, a driver who already owns a car doesn't need to rent one.
 
-Automation is great, but it cannot replace the intuition gained from manual labor. I spent time personally listening to those 100 calls. I documented every phrase that led to a dead end.
+### Doing the boring work by hand
+
+Automation is great. But some things you only learn by doing the boring work yourself. I listened to those 100 calls personally. Every time a call hit a dead end, I wrote down the exact words the person used.
 
 ![A wall covered in yellow and orange sticky notes](./sticky-notes.webp "Defining what we didn't want, one dead-end phrase at a time. | Photo: Ragesoss · CC BY 3.0")
 
-By defining what we **did not want** first, our AI started performing significantly better.
+Once the AI knew what we did **not** want, it started doing much better:
 
-- **Significant drop in false positives**
-- **Sales team confidence in Lead Analysis improved drastically**
-- **Wasted time on non-viable leads was greatly reduced**
+- **Far fewer false positives.** A false positive is when the AI says "hot lead" but the person is not interested at all.
+- **The sales team trusted the AI's lead analysis a lot more.**
+- **Reps wasted much less time calling people who were never going to say yes.**
 
-The lesson was clear: teach your systems what to avoid before you teach them what to chase.
+The lesson was simple. First teach your system what to avoid. Then teach it what to chase.
 
-## Building the Delivery Engine
+## Send the insight to people, don't wait for them to look
 
-In my opinion, an insight is only as good as its delivery. I have often observed that companies build beautiful dashboards that nobody ends up using. I feel that instead of static dashboards, we should move toward a **Push-First Delivery Engine**.
+An insight is useless if it doesn't reach the right person at the right time. I've seen many companies build beautiful dashboards that nobody opens. So instead of a dashboard that people have to go and check, I prefer a system that sends the insight to them. I call it a **Push-First Delivery Engine**.
 
-1. **Immediate Pings**: If a hot lead is detected, the rep should get an automated alert within minutes.
+1. **Instant alerts**: When the system spots a hot lead, the sales rep gets an automatic message within minutes. Think of a Swiggy "order on the way" ping, but for a customer who is ready to talk.
 
-2. **Weekly Summaries**: A simplified report highlighting the most important patterns of the week.
+2. **Weekly summaries**: One simple report with the most important patterns of the week.
 
-3. **Manual Spot-Checks**: Regularly sharing "missed opportunities" helps bridge the gap between AI and human judgment.
+3. **Manual spot-checks**: Regularly share the "missed opportunities," the calls the AI got wrong. This keeps a human eye on what the AI decides.
 
-I believe this approach is what truly builds trust. When a sales team sees that the system is catching nuances they might have missed, they stop seeing it as a monitoring tool and start seeing it as a catalyst for their own success.
+This is what builds trust. When reps see the system catching small things they missed, they stop seeing it as a tool that watches over them. They start seeing it as something that helps them win.
 
-## Fixing the Incentive Gap
+## Reward the right work
 
-The final piece of the puzzle, and perhaps the most important one that companies ignore, is **Agent Incentives**.
+The last piece is the one most companies ignore, and maybe the most important: **agent incentives**, which simply means how sales reps are rewarded.
 
-Since my college days, I have believed that people will always optimize for what you measure. If sales reps are measured primarily on call volume, it creates a culture of activity over outcomes. This led to reps rushing through high-value conversations just to hit their daily volume quota.
+Since college, I've believed that people will always chase whatever you measure. If reps are judged mainly on how many calls they make, they focus on looking busy, not on getting results. That's what happened here. Reps rushed through valuable conversations just to hit their daily call target.
 
-I strongly feel that until incentives reflect the **difficulty and impact** of the work, teams will continue to optimize for mediocrity.
+It's like marking a student on how many pages they wrote in the exam, not on how many answers were right. Until rewards match how hard and how useful the work is, teams will keep doing just enough to get by.
 
-## The View from the Finish Line
+## What I took away
 
-The real gold is not in finding more people to talk to. It is in truly understanding the ones you have already spoken to.
+You don't need more people to call. You need to properly understand the people you've already called.
 
-Whether it is identifying car renters in Mumbai or selling enterprise software in Silicon Valley, the principles remain the same. Listen to the short calls, define your NICP, deliver insights proactively, and align your incentives with impact.
+I keep thinking about who was on the other end of those calls. They weren't "leads." They were people trying to start earning, who picked up a call from a stranger and gave an honest answer in thirty seconds. The least we can do is listen to that answer properly.
 
-The mountain of data is not the obstacle. It is the mine. You just have to know where to dig.
+Whether you're finding car renters in Mumbai or selling enterprise software in Silicon Valley, the same four things work. Listen to the short calls. Write down your NICP. Send insights to people instead of waiting for them to look. And reward impact, not call volume.
 
-If you want the method on its own, with the three labels and a rule sheet a CX lead can edit, it is in [your AI call center is skipping the 30-second calls](/blog/ai-call-center-skipping-30-second-calls).
+If you want to try this, start small this week. Pull 20 of your shortest "rejected" calls and listen to them yourself.
+
+The shortest calls are often the most honest ones.
+
+If you want the method on its own, with the three labels and a rule sheet a CX lead can edit, read [your AI call center is skipping the 30-second calls](/blog/ai-call-center-skipping-30-second-calls).

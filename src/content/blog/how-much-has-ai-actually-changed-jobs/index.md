@@ -1,6 +1,6 @@
 ---
 title: "How Much Has AI Actually Changed Jobs?"
-excerpt: "About one in four workers sits in an exposed occupation. That is a map of tasks, not a count of jobs lost. Early-career hiring in the most exposed jobs is where employment has actually moved."
+excerpt: "Indian IT fresher hiring fell from about 4 lakh to 1.75 lakh in four years. Young workers in AI-exposed jobs are 19% behind their peers. Here's what the 2026 numbers really say, and what the WhatsApp forward gets wrong."
 date: 2026-11-29
 series: end-of-ai
 part: 2
@@ -11,67 +11,90 @@ coverCredit: Jadon Barnes · CC0
 coverCreditUrl: https://commons.wikimedia.org/wiki/File:Lone_office_worker_(Unsplash).jpg
 coverPosition: "center"
 summary:
-  - About one in four workers worldwide is in an occupation with some generative-AI exposure. About 3.3 percent are in the highest group.
-  - Exposure counts tasks a model can do. It does not count people already out of work.
-  - In US payroll data, workers aged 22 to 25 in the most exposed occupations had about a 13 percent relative employment decline. Older workers in those jobs did not.
-  - Across the whole economy, the employment effect still looks small. Expectation is running ahead of the payroll.
-  - Split your own week into first-draft hours and decision hours before you borrow anyone's percentage.
+  - In 2026, the ILO says about 30 to 32 percent of jobs in rich countries are "exposed" to AI. In poor countries, it is 10 to 15 percent.
+  - '"Exposed" means AI could do many of the tasks in a job. It does not mean people have lost that job.'
+  - In US salary data up to June 2026, workers aged 22 to 25 in the most exposed jobs are 19 percent behind people the same age in other jobs. Older workers are fine.
+  - In India, IT and BPO companies hired about 4 lakh freshers in FY22 and an estimated 1.75 lakh in FY26. Not all of that is because of AI, and the kind of jobs on offer is changing fast.
+  - Across the whole economy, there is still no sign of mass job loss. The pain is in getting the first job.
+  - Before you believe anyone's percentage, look at your own week. How much of it was first drafts, and how much was decisions?
 ---
 
-You have seen the forward. *A quarter of all jobs are exposed to AI.* *Entry-level work is disappearing.* It lands in the family group with a single worried emoji, and suddenly everyone's nephew should reconsider engineering.
+You have seen the forward. *A quarter of all jobs are exposed to AI.* *Entry-level work is disappearing.* It lands in the family WhatsApp group with one worried emoji, and suddenly every chacha is asking whether the nephew should still do engineering.
 
-Most of those numbers are real. Almost none of them say what the forward says.
+Most of those numbers are real. But almost none of them mean what the forward says they mean.
 
-Look at the photo above: one person at a laptop, a room of empty chairs. I am not going to tell you those chairs are empty because of AI. I am going to show you how to read the numbers people quote when they claim a room like this. I build AI products for contact centres, and I read the papers behind the headlines, because the headline borrows a percentage and drops the sentence that says what it counts. Here is the honest size of the change, as of the studies published through 2025, and a way to check your own week that doesn't need a chart.
+Look at the photo above: one person at a laptop, and a room of empty chairs. I won't tell you those chairs are empty because of AI. I'll show you how to read the numbers people quote when they say so. I build AI products for contact centres, and I read the research behind the headlines. Headlines pick up a percentage and drop the line that says what it counts. So here is the honest size of the change, as of November 2026, and a simple way to check your own job.
 
-## Four questions before you believe a percentage
+This one is personal too. I'm 25, about a year and a half into my first full-time job. These studies worry most about young people in the most exposed jobs. That is my group. So I read them the way you would read your own medical report: slowly, and twice.
 
-1. Does it count exposure, meaning tasks a model can do, or employment, meaning people on a payroll?
+## Ask four questions before you believe a percentage
 
-2. Is it the whole economy, or one age band inside the most exposed jobs?
+1. Is it counting *exposure* (tasks AI could do) or *employment* (people who actually have jobs)?
 
-3. Is it a relative change against a trend, or a count of people who were fired?
+2. Is it about the whole economy, or only one age group in the most exposed jobs?
 
-4. Is it a survey of what people expect? Expectation is a real fact about fear. It is a different fact from a job.
+3. Is it a change compared to what was expected, or a count of people who were fired?
 
-If the article does not answer those, the number is not ready to use.
+4. Is it a survey of what people *expect*? That tells you people are scared, which is real. But fear is not the same as a lost job.
 
-## What the exposure map actually says
+If the article doesn't answer these, the number is not ready to use.
 
-The ILO's May 2025 update, [Generative AI and Jobs](https://www.ilo.org/publications/generative-ai-and-jobs-2025-update), puts about one in four workers worldwide in an occupation with some generative-AI exposure. About 3.3 percent of global employment sits in the highest exposure group. In high-income countries, roughly 34 percent of employment is in an exposed occupation. In low-income countries, about 11 percent. Clerical work remains the most exposed. In high-income countries, 9.6 percent of women's employment sits in the highest group, against 3.5 percent of men's. In 2023 those figures were 7.8 percent and 2.9 percent. The gap they are measuring got wider, and it runs through clerical jobs, which employ more women.
+## What the "exposure" studies really say
 
-Hold the next sentence still. The ILO's own reading is that most of these jobs will be transformed, because a person is still required for part of the task. One in four is the share of workers whose occupation overlaps the tool. Anyone who turns that into "AI destroyed a quarter of jobs" is changing the unit.
+In March 2026, the ILO (the International Labour Organization, a United Nations agency for work) published [Disruption without dividend?](https://www.ilo.org/publications/disruption-without-dividend-how-digital-divide-and-task-differences-split). It covers 135 countries. In rich countries, around 30 to 32 percent of jobs are exposed to generative AI, the kind of AI that writes text, like ChatGPT. In poor countries, it is closer to 10 to 15 percent. The gap comes mostly from clerical jobs and some professional jobs, where AI can do the task, not just help with it.
 
-I split what that means for a day-wage job, a salaried one, and a job that signs the decision in [what the end of AI looks like for every income group](/blog/what-ai-changes-for-each-income-group).
+Two findings in that paper matter more for India than the headline. First, in poorer countries, the jobs most at risk are often the *better* ones: formal office jobs and entry-level clerical and admin work, done more often by women and young people. For many Indian families, a job like that has been the first step into the middle class. The ILO calls this risk a "white-collar bypass". Second, the same job title usually has fewer analytical tasks in developing countries, so the usual exposure numbers probably *overstate* the impact here.
 
-## Where employment has actually moved
+Now the most important point. In April 2026, the ILO put out a [separate short report](https://www.ilo.org/publications/workers%E2%80%99-exposure-ai-what-indicators-tell-us-%E2%80%93-and-what-they-don%E2%80%99t) to say it clearly. Exposure shows what AI *could* do to a task. It does not show whether any company will actually replace anyone. If someone turns "30 percent exposed" into "AI destroyed 30 percent of jobs", they are mixing up tasks and people.
 
-The study that finds a real employment change is narrower than the map. Brynjolfsson, Chandar, and Chen, in [Canaries in the Coal Mine?](https://siepr.stanford.edu/publications/working-paper/canaries-coal-mine-six-facts-about-recent-employment-effects-artificial), used US payroll data. Early-career workers, ages 22 to 25, in the most AI-exposed occupations, had about a 13 percent relative decline in employment after generative AI spread, once firm-level shocks are accounted for. More experienced workers in those same occupations were stable or growing. The adjustment showed up in employment, not in pay. The declines concentrated where the tool automates the task, rather than where it helps the person do the task. Software development and customer service were the early cases.
+I explain what this means for a daily-wage job, a salaried job, and a job where you sign off on decisions in [what the end of AI looks like for every income group](/blog/what-ai-changes-for-each-income-group).
 
-Read "13 percent" with the box it came in. It is a relative decline for one age band, in the most exposed occupations, in one country's payroll. It is not a 13 percent fall in jobs, and it is not a pay cut for the people who kept the seat.
+## Where jobs have actually changed
 
-A co-author of that paper, Bharat Chandar, [wrote in October 2025](https://digitaleconomy.stanford.edu/news/ai-and-labor-markets-what-we-know-and-dont-know/) that the effect on employment across the whole economy still looks small. Household surveys in the US show at most small changes in hiring overall. His updated view was that AI may have contributed to the entry-level slowdown, and that this is different from a claim about the entire labour market. Danish data through 2024, from Humlum and Vestergaard, also finds small overall effects. Two countries. Same shape. A visible change at the exposed entry rung. A small change if you average everyone.
+The study that finds a real change in jobs is much narrower. Brynjolfsson, Chandar and Chen at Stanford look at US payroll data (company salary records) from ADP, a payroll company that covers millions of workers. Their [August 2026 update of Canaries in the Coal Mine?](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) uses data up to June 2026.
 
-## What people expect is louder than the payroll
+The main finding: there is still no sign of job loss across the whole economy. But workers aged 22 to 25 in the most AI-exposed jobs are now 19 percent behind where they would be if they had kept pace with people the same age in less exposed jobs. Experienced workers in the same jobs show no gap. And the gap has grown steadily since the researchers first noticed it a year earlier.
 
-The Stanford AI Index 2025 reports the fear directly. About 60 percent of people globally expect AI to change how they do their job within five years. About 36 percent expect it to replace their job. Those are expectations. They are worth knowing, because a person who expects to be replaced will make different choices this year. They are not a measurement of seats.
+*How* it happens matters more than the number. Mostly, companies are *hiring fewer young people*, not firing people. Nobody's base pay was cut. And the drop is biggest where AI does the task instead of the person. Where AI only helps the person, jobs are flat or growing.
 
-I wrote the practice side of this, from inside one AI company, in [AI will not take your job](/blog/ai-will-not-take-your-job). Some work around me did change hands. I now build the clickable screens for my own features. Our LLM inference bill fell about 65 percent when we moved the work onto models we run ourselves. Those are two facts about one firm. They do not generalise to a city.
+The Stanford AI Index 2026 shows the same thing from another side. In the US, employment of software developers aged 22 to 25 fell nearly 20 percent from 2024, while the number of older developers kept growing. In July 2026, an ILO report on Southeast Asia found jobs in highly exposed roles still growing there, but with "emerging signs of weaker outcomes for young workers in selected entry-level jobs". Different continents, same pattern. The first job is clearly harder to get. Averaged across everyone, the change looks small.
 
-## A way to look at your own week
+## What India's numbers say
 
-Ignore the headline for an hour and mark the week you just had.
+This is the part your family WhatsApp group is actually worried about.
 
-1. List the hours that were a first draft. A summary, a reply, a sheet, a first version of a slide, a first score on a call, a first pass of code.
+India's IT-BPM sector (IT services companies plus BPOs) hired about 4 lakh freshers in FY22. By FY26, that fell to an estimated 1.75 lakh, according to HAN Digital's IT-BPM Graduate Hiring Outlook 2027, [reported by the Economic Times](https://economictimes.indiatimes.com/jobs/fresher/ai-skills-redraw-entry-level-jobs-map-as-it-bpm-fresher-hiring-rebounds/articleshow/134934219.cms) in October 2026.
 
-2. List the hours that were a decision. Something you would put your name on if it were wrong. A number you checked. A customer you refused. A line you deleted.
+Be careful with that number. FY22 was a crazy post-COVID hiring rush, so a big part of the fall is that rush ending, not AI. The same report expects hiring to recover to as many as 2.1 lakh in FY27. But the jobs coming back are different: AI and machine learning, data engineering, cybersecurity. The share of plain BPO jobs keeps shrinking.
 
-3. If the draft hours are most of the job, and you are early in it, you are in the group the Stanford paper is describing. The useful move is to get fast at the draft and unmistakable at the check. A pile of raw drafts is the part that got cheap.
+Nasscom's president Rajesh Nambiar was more honest than most. In November 2026, speaking to Nikkei Asia about basic coding and testing being automated, he said: "From a fresher's point of view, it is a concern, (and) I will not sugarcoat it any differently."
 
-4. If the decision hours are most of the job, the tool is a faster junior. Your risk is signing a fluent mistake. Read the thing with your name on it.
+I graduated in May 2025, right in the middle of that drop. I had a PPO (a pre-placement offer from my internship company), so I escaped the worst of it. If you are in final year right now, the message is not "there are no jobs". The message is that companies are asking for different skills than your syllabus taught you.
 
-5. If your income depends on a buyer whose job is mostly drafts, watch their orders. Your occupation can be absent from the chart while your week still thins out.
+## People's fear is louder than the data
 
-Then place the industry. Some rooms have already made this trade. Some will make it in the next couple of years. Some work stays a person's because the customer is paying for the person. That split is [already](/blog/industries-ai-has-already-changed), [near](/blog/industries-ai-will-change-next), and [still years off](/blog/work-ai-will-not-touch-for-years).
+The [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report/public-opinion) also measures how people feel. Around the world, 59 percent of people feel hopeful about AI's benefits, up from 52 percent. But 52 percent also feel nervous. On average, only 40 percent expect AI to make their own job better. In the US, 64 percent expect AI to mean fewer jobs over the next 20 years.
 
-The honest size of the change, today, fits in three lines. A quarter of workers are in occupations the tool can touch. A few percent are in the occupations it can touch most. The employment move that shows up in payroll is concentrated in young workers doing the most exposed jobs, and it has not shown up as a collapse of work in general. Plan for the rung you are actually on.
+These are expectations. They matter, because if you expect to be replaced, you will make different choices this year. But they are not a count of real jobs.
+
+I wrote about what this looks like inside one AI company in [AI will not take your job](/blog/ai-will-not-take-your-job). Some work around me did change hands. I now build the clickable screens for my own features. Our bill for running LLMs (the AI models behind tools like ChatGPT) fell about 65 percent when we moved the work to models we run ourselves. Those are two facts about one company, not a whole city.
+
+## Check your own week
+
+Forget the headlines for an hour. Take the week you just had and mark it up.
+
+1. List the hours that went into first drafts. A summary, an email reply, an Excel sheet, the first version of a slide, a first score on a call, a first try at code.
+
+2. List the hours that went into decisions. Things you would put your name on even if they turned out wrong. A number you checked. A customer request you said no to. A line you deleted.
+
+3. If most of your hours are drafts and you are new, you are the group the Stanford study describes. Get fast at drafts, and become known for checking work properly. A pile of unchecked drafts is exactly what got cheap.
+
+4. If most of your hours are decisions, think of AI as a very fast junior. Your risk is signing off on a confident-sounding mistake. Read everything with your name on it.
+
+5. If your income depends on a customer whose job is mostly drafts, watch their orders. Your job may not appear in any study, and your week can still get thinner.
+
+Then look at your industry. Some have already changed. Some will change in the next couple of years. And some work stays human because the customer is paying for the human. I wrote about each: [already changed](/blog/industries-ai-has-already-changed), [changing next](/blog/industries-ai-will-change-next), and [still years away](/blog/work-ai-will-not-touch-for-years).
+
+Here is the honest size of the change at the end of 2026, in three lines. About a third of jobs in rich countries, and fewer in countries like ours, are jobs AI can touch. The real drop in hiring is among young people trying to get their first job in the most exposed roles. It has not become a collapse of jobs in general.
+
+So don't plan for the scary forward. Plan for the job you are actually in.

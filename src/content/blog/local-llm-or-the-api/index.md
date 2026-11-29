@@ -1,6 +1,6 @@
 ---
 title: "We Cut LLM Infrastructure Cost by 65%. Here Is When a Local LLM Is the Wrong Move."
-excerpt: "A local LLM cut our infrastructure cost by 65%. It is still the wrong move when the machines sit idle, the eval fails, or nobody can run them. Four checks before you leave the API."
+excerpt: "Running our own AI models cut our infrastructure cost by 65%. It is still the wrong move if the machines sit idle, the model fails your tests, or nobody can look after it. Four simple checks before you stop paying for an API."
 date: 2026-11-28
 tags: [AI/LLM, Cost Optimization, Product Strategy]
 cover: ./cover.webp
@@ -8,84 +8,92 @@ coverAlt: Rows of server racks in a CERN data hall, with cables visible under th
 coverCredit: Hugovanmeijeren · CC BY-SA 3.0
 coverCreditUrl: https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg
 summary:
-  - The 65% cut was LLM infrastructure cost, on our own GPUs, for one product. It is not a promise that a local LLM is cheaper for you.
-  - Ask four things first: does it pass the eval, is the machine busy, who runs it, and is price even the reason.
-  - A work week is about a quarter of the hours in a week. Live calls that only happen in that quarter leave the GPU idle the rest of the time.
-  - Work that can wait, like scoring yesterday's recordings, can fill the night. A caller on the line cannot.
-  - If the checks fail, stay on the API and switch models with an eval, not with a server rack.
+  - The 65% cut was in LLM infrastructure cost, on our own GPUs, for one product. It does not mean running your own model will be cheaper for you.
+  - Ask four things first. Does it pass your tests? Will the machine stay busy? Who looks after it? Is price really the reason?
+  - A work week is only about a quarter of all the hours in a week. If your calls only happen then, the GPU sits idle the rest of the time.
+  - Work that can wait, like scoring yesterday's recordings, can run at night. A customer waiting on a live call cannot.
+  - If the checks fail, stay on the API and move to a cheaper model there, after testing it properly.
 ---
 
-Someone will send you a screenshot this month of a GPU price next to an API price and ask why you are still paying per token.
+Sometime this month, someone will send you a screenshot. On one side, the price of renting a GPU. On the other, what you pay an AI company per token. And the question: "Why are we still paying per token?"
 
-I have been the person who said yes to leaving the API. At Convin we fine-tuned open models and served them on our own H200s. LLM infrastructure cost came down 65%. That number is real, and it is narrow. It is infrastructure cost for the models, on that product, at that volume. It is not a law of local LLMs.
+Quick terms. A GPU is the powerful chip that runs AI models. A token is a small piece of text, roughly a word. AI companies charge per token through their API, the way your software talks to their model. A "local LLM" means running a model on machines you control instead.
 
-The bill got smaller because the move passed a test. This is the test. If you fail it, a local LLM is the more expensive choice, and the API is the grown-up answer.
+I have been the person who said yes to leaving the API. At Convin, we fine-tuned open models and ran them on our own H200s. Open models are ones anyone can download and run. Fine-tuning means training one a bit more on your own data so it gets better at your job. The H200 is a powerful data-centre GPU made by Nvidia.
 
-The other half of the work, how to know a cheaper model has not broken the product, is in [how to switch to a cheaper LLM without breaking your product](/blog/cheaper-llm-without-breaking-product). Read that before you migrate anything. Read this before you decide the cheaper thing should be a machine in your own rack.
+Our LLM infrastructure cost came down 65%. That number is real, but narrow. It is the cost of running the models, for that product, at that volume. It is not a rule that local LLMs are always cheaper.
+
+I'll be honest about the other side. When you signed off on leaving the API, every slow response at 9 p.m. feels like your fault. Because it is. A saving looks great in a review meeting. It feels very different when a customer is waiting.
+
+Our bill went down because the move passed a set of checks. Fail them, and your own model is the more expensive choice.
+
+The other half of the work, making sure a cheaper model hasn't broken your product, is in [how to switch to a cheaper LLM without breaking your product](/blog/cheaper-llm-without-breaking-product). Read that before you switch anything. Read this before you decide the cheaper option should be a machine you own.
 
 ![Labeled power cables in a server rack, with status lights behind them](./cables.webp "Every cable has a number and an owner. A local model needs the same thing, or the rack is just a bill. | Photo: Victor Grigas (WMF) · CC BY-SA 3.0")
 
-## The question to ask before you price a GPU
+## The question to ask before you look at GPU prices
 
-Do not start with the hourly rate. Start with the hour the machine is doing nothing.
+Don't start with the hourly price. Start with the hours the GPU will do nothing.
 
-You pay for a GPU by the hour whether a call is in progress or not. An API charges you for the work. Those are different shapes of bill, and the hourly rate hides the shape.
+You pay for a GPU every hour, busy or not. An API only charges you for actual work. The hourly price hides that difference.
 
-A week has 168 hours. A working week, five days of eight hours, is 40 of them. Forty divided by 168 is about a quarter. If your calls only arrive while the office is open, and you cannot move them, the machine is idle about three hours out of every four you are paying for. The pretty hourly rate just got four times worse, and you have not bought a spare machine yet.
+Do the maths. A week has 168 hours. A work week, five days of eight hours, is 40 of them. Forty out of 168 is about a quarter. If your calls only come during office hours, and you can't move them, the machine sits idle about three of every four hours you pay for. The cheap hourly price just got four times worse, and you haven't bought a backup machine yet.
 
-That arithmetic is not a benchmark from a cloud vendor. It is a calendar. Use your own hours. A follow-the-sun support desk is a different fraction. A shop that is busy on payday weekend and quiet on Tuesday is a different fraction again. Write the fraction down before anyone opens a pricing page.
+That isn't a benchmark. It's a calendar, so use your own hours. A support team working round the clock gets a different fraction. A shop busy on payday weekend gets another. Write yours down before anyone opens a pricing page.
 
-## Why a call center breaks the local-LLM pitch
+## Why call centres look perfect for a local LLM, but often aren't
 
-Contact centers feel like the perfect local LLM story. The calls never stop, the transcripts are sensitive, and the API invoice is the line everyone can see.
+Call centres seem ideal. The calls never stop, the recordings are sensitive, and everyone sees the API bill.
 
-Calls do stop. They clump. Monday morning is not 3 a.m. If you size the machines for Monday morning, you pay Monday-morning prices on Wednesday night. A second machine for failover doubles the quiet hours too.
+But calls do stop. They come in bunches, and Monday morning is nothing like 3 a.m. Buy enough machines for Monday morning, and you pay Monday-morning prices on Wednesday night too. A second machine as backup doubles the idle hours.
 
-Split the work into two kinds.
+So split the work into two kinds.
 
-- **Someone is waiting.** A caller is on the line. A rep is staring at a suggestion. This cannot sit in a queue until the GPU is free. You size for the peak, and you eat the trough.
-- **The work can wait.** Scoring yesterday's recordings. Tagging the short calls. Drafting the notes for a review on Thursday. This can run when the machines would otherwise be idle, and it is the work that makes a local model honest.
+- **Someone is waiting.** A caller is on the line, or an agent is staring at a suggestion. This can't sit in a queue until the GPU is free. You buy for the busiest hour and accept the quiet ones.
+- **The work can wait.** Scoring yesterday's recordings. Tagging short calls. Drafting notes for Thursday's review. This can run when the machines would be idle, and it is what makes owning a model worth it.
 
-If most of your token spend is the first kind, and the first kind is lumpy, do the eval against a cheaper API before you do it against a server. Owning the peak is a much bigger purchase than owning the average.
+If most of your spend is the first kind, and it comes in bunches, test a cheaper API model before you test your own server. Paying for your busiest hour costs far more than paying for your average hour.
 
-There is a second reason call centers jump at a local LLM, and it is a good one. Some recordings are not allowed to leave. A customer contract, a regulator, a promise you already made in the sales deck. If that constraint is real, price stops being the decider. You host because you have to, and you still run the other checks so the thing you host is the thing you can operate. "We might need residency someday" is not that constraint. Get it in writing before you treat it as one.
+There is one more reason call centres want their own model, and it's a good one. Some recordings are not allowed to leave your systems, because of a customer contract, a regulator, or a promise in the sales deck. If that rule is real, price stops being the main question. You host because you must, and you still run the other checks so you can actually look after it. "We might need this someday" doesn't count. Get it in writing first.
 
 ## The four checks I run
 
-I run these in order. The first failure is a stop. I do not average them into a maybe.
+I run these in order. If one fails, I stop. I don't average them into a "maybe".
 
-1. **The eval passes on the promises you sell.** Take the three lines from the sales deck and turn them into cases. If the deck says the product handles the caller's language, the local model has to do that on real calls, not on a demo prompt. The way we build that set, and the way we shadow the new model before a customer sees it, is the [eval playbook](/blog/cheaper-llm-without-breaking-product). A model that is cheap and wrong is not a saving. We learned that when a cheaper model said yes to requests the careful model refused.
+1. **The model passes tests based on what you sell.** Turn three promises from your sales deck into test cases. If the deck says the product understands the caller's language, your model must do that on real calls, not a demo. How we build that test set, and test a new model quietly before customers see it, is in the [eval playbook](/blog/cheaper-llm-without-breaking-product). (An eval is a structured test of how well a model does the job.) A model that is cheap but wrong saves nothing. We learned that when a cheaper model said yes to requests the careful model refused.
 
-2. **The machine will be busy.** Write the busy fraction from your own week. If live traffic cannot fill it, name the waiting work that will. If you cannot name that work, you are renting silence.
+2. **The machine will stay busy.** Write down how much of your week it will actually work. If live calls can't fill it, name the waiting work that will. If you can't, you are paying to rent silence.
 
-3. **A person owns the machine.** An API has a status page and a vendor who gets paged. A local model has whoever you assign. Ask who patches it, who notices it is slow, and who is allowed to roll back at 9 p.m. If the answer is "we will figure it out after the migration," you are not ready. The 65% cut did not run itself.
+3. **A person owns the machine.** An API has a status page and a company whose engineers get woken up when it breaks. Your own model has only whoever you assign. Ask who updates it, who notices when it's slow, and who can switch back at 9 p.m. If the answer is "we'll figure it out after the move," you're not ready. Our 65% cut did not run itself.
 
-4. **Price is the actual reason.** Sometimes it is not. A fine-tune no API will host, or a recording that cannot leave, can justify a machine that loses on price. Say which one it is, in a sentence, in the doc. If the sentence is only "GPUs are cheaper now," go back to check two.
+4. **Price is really the reason.** Sometimes it isn't. A fine-tuned model no API company will host, or recordings that can't leave, can justify a machine that costs more. Write the real reason in one sentence. If it's only "GPUs are cheaper now," go back to check two.
 
-## What the 65% cut was, and what it was not
+## What the 65% cut was, and what it wasn't
 
-It was the infrastructure cost of the LLMs, down 65%, after open models were fine-tuned and served on our own H200s. The work around it is on the [Convin](/work/convin) page.
+It was the infrastructure cost of our LLMs, down 65%, after we fine-tuned open models and ran them on our own H200s. More on that work is on the [Convin](/work/convin) page.
 
-It was not a cut to every vendor invoice in the company. It was not proof that the next team to buy a GPU will see the same number. Volume, the shape of the day, and whether the eval passed were all doing work in that result. Copy the checks. Do not copy the percentage into your forecast.
+It was not a cut to every bill in the company, or proof the next team to buy a GPU will see the same number. Our volume, the shape of our day, and passing the tests all played a part. Copy the checks. Don't copy the percentage into your budget.
 
 ## A one-page test you can fill in this week
 
-Paste this into a doc. If a line is blank, that line is the decision.
+Paste this into a doc. If you can't fill a line, that empty line is your answer.
 
-1. **One successful task on the API, in money.** Not a token. A finished job: a call scored, a summary a rep can use, a refusal that should have been a refusal. What did the last hundred of those cost?
+1. **The cost of one finished task on the API.** Not per token. Per finished job: a call scored, a summary an agent can use, a correct refusal. What did your last hundred cost?
 
-2. **A busy day and a quiet day.** How many of those tasks run on each? What hours do they actually happen?
+2. **A busy day and a quiet day.** How many tasks run on each, and at what hours?
 
-3. **The work that is allowed to wait.** Name it. If the only work is a live caller, write "none."
+3. **The work that can wait.** Name it. If the only work is a live caller, write "none."
 
-4. **The three sales promises, and whether this model passed them.** Link the test set. A shrug is a fail.
+4. **Your three sales promises, and whether this model passed them.** Link the test set. A shrug counts as a fail.
 
-5. **The person who gets paged.** A name, not a team.
+5. **The person who gets woken up when it breaks.** A name, not a team.
 
-6. **The non-price reason, if there is one.** One sentence, or "price only."
+6. **The reason other than price, if any.** One sentence, or "price only."
 
-If line 4 fails, stop and fix the eval. The playbook is the next page, not a purchase order.
+If line 4 fails, fix your tests first. The next step is the playbook, not a purchase order.
 
-If line 3 says "none" and line 2 says the work sits in a third of the week, stay on the API. Switch to a cheaper model there if you want, with the same eval. You will spend less than you would on an idle rack, and you will still have a vendor awake at 9 p.m.
+If line 3 says "none" and line 2 shows the work sits in a third of the week, stay on the API. Move to a cheaper model there if you like, with the same tests. You'll spend less than on an idle machine, and a company will still be awake at 9 p.m. when it breaks.
 
-If the lines are filled and they point at your own machines, then the local LLM is a decision, not a trend. That is the only version of this move I trust. It is the version that cut our infrastructure cost by 65%, and it is the version I would refuse on a product whose calls only show up between lunch and six.
+If every line is filled and they point to your own machines, then a local LLM is a real decision, not a trend. That's the only version of this move I trust. It's the version that cut our infrastructure cost by 65%, and the version I would refuse for a product whose calls only come between lunch and six.
+
+Do the calendar maths before the price maths. An idle GPU is the most expensive machine you will ever own.

@@ -1,6 +1,6 @@
 ---
 title: "5 Industries AI Has Already Changed, and What's Left for Humans"
-excerpt: "In five industries the first draft has already moved to a model: contact centres, translation, marketing, software and clerical work. Here is what changed in each, and the part that is still a person's job."
+excerpt: "In five industries, AI already writes the first draft: contact centres, translation, marketing, software and clerical work. Here is what changed in each, and the part that is still a human's job."
 date: 2026-11-29
 series: end-of-ai
 part: 3
@@ -11,55 +11,63 @@ coverCredit: VeronicaTherese · CC BY-SA 3.0
 coverCreditUrl: https://commons.wikimedia.org/wiki/File:OpenPlanRedBalloon1.jpg
 coverPosition: "center 42%"
 summary:
-  - Already means a first draft that used to take a morning now takes a minute, and someone still owns the result.
-  - Contact centres, translation, marketing copy, software, and clerical entry are the rooms where that has happened.
-  - The employment pressure that shows up in data is at the early-career rung of the most exposed jobs, not across every desk.
-  - If a new hire's first month used to be "produce the draft," the industry has already changed.
-  - The human remainder is the exception, the name, and the line you would defend.
+  - '"Already changed" means a first draft that took a whole morning now takes a minute. A person is still responsible for the result.'
+  - This has happened in contact centres, translation, marketing, software and clerical work.
+  - The job data shows pressure on young people trying to get their first job in the most exposed roles, not on everyone.
+  - If a new joiner's first month used to be "make the draft", that industry has already changed.
+  - What's left for humans is the odd cases, the name on the work, and decisions you can stand behind.
 ---
 
-Ask whether AI has "arrived" in an industry and you'll get a shrug. Ask a sharper question and you get a clear answer: *has the first draft moved?*
+Ask someone if AI has "arrived" in their industry, and they will shrug. Ask a simpler question and you get a clear answer: *does AI now write the first draft?*
 
-In some rooms it already has. Look at the open office in the photo. Phones, paper trays, monitors, someone on a call. This is the kind of room where AI has already changed the work, in one specific way. The first draft got cheap. In some teams, the seats whose whole job was that draft got harder to justify.
+In some industries, it already does. Look at the office in the photo. Phones, paper trays, monitors, someone on a call. In offices like this, the first draft got cheap. In some teams, it got harder to justify a job that was only making that draft.
 
-Already does not mean the industry closed. It means a competent first version of the routine task is now a prompt, and the person who remains is paid to notice when that version is wrong. I work in one of these rooms. The list below is the one I would give a friend who wants to know whether their industry is already in it, or still on the way. The measured size of the employment change sits in [how much AI has actually changed jobs](/blog/how-much-has-ai-actually-changed-jobs). This post is the map of rooms.
+"Already changed" doesn't mean the industry shut down. It means a decent first version of a routine task is now one instruction to an AI tool. The person who stays is paid to catch it when that version is wrong. I work in one of these industries. This is the list I'd give a friend who asks whether their industry has changed yet. For the job numbers, read [how much AI has actually changed jobs](/blog/how-much-has-ai-actually-changed-jobs).
 
-## Contact centres, transcription, and call quality
+## Contact centres and call quality
 
-A recording can be transcribed, summarised, and given a first score without a person listening to all of it. That is ordinary now in the companies that buy the kind of product I work on. The person still decides what the call meant.
+This is my industry. I've been in it for over two years, first as a remote intern while still at IIT Dhanbad, now full time in Bengaluru.
 
-The failure I keep coming back to is the short call. Thirty seconds is long enough for a customer to say no. It is long enough for a model to invent a yes if the rule is sloppy. I wrote the listening method for that in [your AI call center is skipping the 30-second calls](/blog/ai-call-center-skipping-30-second-calls). The industry has changed. The change is a first pass on every call, and a human who still owns the calls that do not fit the pass.
+You know the line when you call a bank or a loan company: "this call may be recorded for quality purposes". Someone, or something, is scoring that call. Today, AI can turn the recording into text, summarise it and give it a first score, without a person hearing the whole thing. In companies that buy products like mine, this is normal now. A person still decides what the call actually meant.
 
-Customer service is also one of the two early cases in the Stanford payroll study, alongside software. The hiring pressure they found was among workers aged 22 to 25 in the most exposed occupations. A person who has spent years hearing the exception is in a different position from a person hired to read the script.
+The problem I keep coming back to is the short call. Thirty seconds is enough for a customer to say "no". It's also enough for AI to wrongly hear a "yes" if the rules are careless. I wrote how to check these in [your AI call center is skipping the 30-second calls](/blog/ai-call-center-skipping-30-second-calls). So AI now does a first check on every call, and a human still handles the calls that don't fit.
 
-## Translation, subtitles, and the first version of a text
+Customer service is one of the two examples in the Stanford study of US payroll data (company salary records). The other is software. In the August 2026 update, using data up to June 2026, workers aged 22 to 25 in the most exposed jobs are 19 percent behind people the same age in less exposed jobs, mostly because fewer are being hired. Someone with years of handling unusual calls is much safer than someone hired to read a script.
 
-A first draft of a translation, a subtitle file, or a product description now appears in the time it used to take to open the document. I am not going to invent a share of the industry. I am going to name the remainder, because that is the job.
+## Translation, subtitles and first drafts of text
 
-Names, numbers, and the sentence that would cause a problem still need a person who knows the language as a place, not as a word list. A subtitle that is fluent and wrong about a name is worse than a slow one. The teams that kept a reviewer and dropped the blank-page hours have already made the trade. The teams that publish the draft untouched are the ones who will meet the customer.
+A first draft of a translation, a subtitle file or a product description now appears in the time it took to open the document. I won't make up a percentage for the industry. I'll tell you what's left for people, because that is the job now.
 
-## Marketing copy and the first screen
+Names, numbers, and the one sentence that could cause trouble still need a person who knows the language from living it, not from a dictionary. A smooth subtitle with the wrong name is worse than a slow, correct one. Teams that kept a human checker and dropped the blank-page hours have already switched. Teams that publish the AI draft unchecked will hear from angry customers.
 
-A post, a banner, a product email, a first layout of a page. The blank page is no longer the slow part. Taste, and the sentence the company is allowed to say, are the slow part.
+## Marketing copy and first designs
 
-I live in the design version of this. I build the clickable screens for my features myself, in Lovable, and the work that remains is deciding which screen is real. I wrote the practice in [how to prototype with AI and ship a production-ready design](/blog/ai-prototype-production-ready-design). A handsome first draft that engineering cannot build is the new failure mode. The industry changed when the draft stopped being evidence of a decision.
+A social media post, a banner, a product email, the first layout of a web page. The blank page is no longer the slow part. Taste is, and knowing what the company is allowed to say.
+
+I see the design version every week. I build the clickable screens for my features myself, in an AI tool called Lovable. My real work is deciding which screen is right. I wrote how in [how to prototype with AI and ship a production-ready design](/blog/ai-prototype-production-ready-design). The new mistake is a beautiful draft the engineers can't build. A nice-looking draft no longer proves anyone made a decision.
 
 ## Software
 
-A first version of a function, a test, a ticket, or a migration note is cheap. Reviewing it is the job, and the review takes the judgment the draft was supposed to teach juniors.
+A first version of a function, a test, a ticket or a migration note is cheap now. Checking it is the job. And checking needs the judgment that writing drafts used to teach juniors.
 
-This is the other early case in the Stanford work. Where the tool replaces the task, early-career employment in the most exposed occupations declined relative to trend. Where the tool helps a person who already knows the system, the paper did not find that decline. A senior who can tell a plausible bug from a real one got a faster junior. A junior whose only task was the first draft is the seat under pressure.
+This is the other Stanford example. Where AI does the task instead of the person, fewer young people are being hired into the most exposed jobs than expected. Where AI helps someone who already knows the system, the study found no such drop. A senior who can tell a real bug from a fake-looking one got a very fast junior. A junior whose only work was first drafts is under pressure.
 
-If you write software, the habit that matches the change is short. Ask for the draft. Read the diff. Run it. Put your name on the version you would ship. A pile of generated code you have not run is the part of the job that got cheaper while you were looking at the headline.
+If you write code, the habit is simple. Ask AI for the draft. Read every change. Run it. Only put your name on code you would ship. AI-written code you never ran is exactly the part that got cheap.
 
-## Clerical entry
+## Clerical and entry-level office work
 
-Data entry, a standard email, meeting notes, a first pass at a spreadsheet, a calendar chased by hand. The ILO's finding is that clerical occupations remain the highest exposure. This is the open office in the photograph, more than it is a lab or a shop floor.
+Data entry, standard emails, meeting notes, a first pass at an Excel sheet, chasing calendars by hand. The ILO (the International Labour Organization, a United Nations agency for work) found clerical jobs are still the most exposed to AI. That's the office in the photo, more than a lab or a factory.
 
-The remainder is the exception. The row that does not match. The customer who is angry about something the template does not contain. The number someone has to stand behind. If your title is coordinator, executive assistant, analyst-in-training, or first-line support, assume the first pass has moved and make the exception the thing you are known for.
+What's left for people is the odd case. The row that doesn't match. The angry customer whose problem isn't in the template. The number someone has to stand behind. If you are a coordinator, executive assistant, analyst-in-training or first-line support, assume AI does the first pass now. Make the odd cases your speciality.
 
-## How to tell you are in this list
+## How to tell if your industry is on this list
 
-Look at what a new hire's first month used to be. If it was "produce the draft," and the draft now appears before they have learned the subject, the industry has already changed. The question left is whether anyone is still teaching them the check.
+Think about a new joiner's first month. If it was "make the draft", and AI now makes it before they've learned the subject, the industry has changed. The real question is whether anyone still teaches them how to check.
 
-The rooms that have not made this trade yet are mostly the ones where a first pass would be useful and a signature would be dangerous. That is the near term, and I separated it on purpose in [industries AI will change next](/blog/industries-ai-will-change-next).
+## What you can do this week
+
+Write down three tasks a fresher in your team did in their first month. Next to each, write whether AI can now draft it. For every "yes", ask: who teaches the fresher to check it? If nobody does, start doing it yourself.
+
+The industries that haven't changed yet are mostly ones where an AI draft would help, but a wrong signature would be dangerous. They're next, in [industries AI will change next](/blog/industries-ai-will-change-next).
+
+AI took the first draft. Make sure someone still learns how to check it.

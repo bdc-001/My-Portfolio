@@ -31,7 +31,7 @@ const Hero = () => {
   return (
     <section ref={ref} className="relative isolate min-h-[100svh] overflow-hidden" aria-label="Introduction">
       <motion.div
-        className="pointer-events-none absolute bottom-0 right-[-18%] z-[1] aspect-[3/4] h-[70%] origin-bottom sm:right-[-3%] sm:h-[90%]"
+        className="pointer-events-none absolute bottom-0 right-[-18%] z-[1] aspect-[3/4] h-[70%] origin-bottom sm:right-[2%] sm:h-[88%] lg:right-[7%] xl:right-[9%]"
         style={quiet ? undefined : { y: portraitY, scale: portraitScale }}
       >
         <motion.div className="absolute inset-0" style={quiet ? undefined : { y: arcY }} aria-hidden>

@@ -14,9 +14,9 @@ coverPosition: "center 28%"
 summary:
   - By "the end of AI" I don't mean AI going away. I mean what a normal working week looks like once AI tools are everywhere.
   - What changes for you depends on how you get paid, not on which country you live in.
-  - If you are paid for showing up, AI won't do your work. But your customers may spend less.
-  - If you are paid for making documents, AI now writes the first draft. And there are fewer entry-level jobs.
-  - If you are paid for signing off, AI lets you do more. It also makes it easier to be wrong, fast.
+  - Frontline workers (paid for showing up): AI won't do your work. But your customers may spend less.
+  - Office workers (paid for making documents): AI now writes the first draft. And there are fewer entry-level jobs.
+  - Leadership (paid for signing off): AI lets you do more. It also makes it easier to be wrong, fast.
 ---
 
 I grew up in Darjeeling. I work in Bengaluru. In these two places, money comes in very differently.
@@ -29,9 +29,9 @@ That is the real question behind "the end of AI". AI is not going away. The ques
 
 I build AI products for contact centres, the big call centres where banks and companies answer customer calls. I see that work closely, but I can't see the whole country from there. Still, I have found one simple question that tells you more than any chart. **How does your money come in?**
 
-- You get paid because you *showed up* today.
-- You get paid for making *documents*.
-- You get paid because you *sign off* on decisions.
+- **Frontline workers:** you get paid because you *showed up* today.
+- **Office workers:** you get paid for making *documents*.
+- **Leadership:** you get paid because you *sign off* on decisions.
 
 AI changes something different for each one. Here is what I would tell each person, and what I would do in the next three months.
 
@@ -49,7 +49,7 @@ The 30 and the 15 only tell you how much of a country's work is document work. F
 
 What has actually changed so far is much smaller. In US payroll data (company salary records), the drop is among young workers in the most exposed jobs, not the whole economy. I explained those numbers in [how much AI has actually changed jobs](/blog/how-much-has-ai-actually-changed-jobs).
 
-## If you get paid for showing up
+## Frontline workers: if you get paid for showing up
 
 A shop, a shift, a delivery job, a farm, a gig. The man in the cover photo sells fish at a street market. He earns from the day in front of him, and no AI can stand at his stall. That is why headlines call daily-wage work safe.
 
@@ -67,7 +67,7 @@ What I would do in your place, in the next three months:
 
 3. Keep one skill that needs you to be physically there. Repair work, caring for people, a shop customers already trust. This kind of work lasts. I wrote about how long in [the work AI will not touch for years](/blog/work-ai-will-not-touch-for-years).
 
-## If you get paid for making documents
+## Office workers: if you get paid for making documents
 
 This is the group the charts are really about. Coordinating, data entry, summaries, customer emails, drafts, scoring calls, cleaning Excel sheets. A lot of middle-income jobs are clerical work with a fancy title.
 
@@ -91,7 +91,7 @@ What I would do in your place:
 
 I lived an early version of this. In my first month as a full-time PM, I didn't ship a single feature. I documented 52 internal Retool apps, one by one. AI can do that kind of work in an afternoon now. But it is how I learned where every number in our product came from, and why, a year later, I could be the one checking. If AI had done that month, I'm honestly not sure I would have learned to check. That is one person at one company, not a number for India. But it is exactly the kind of first job the data is worried about.
 
-## If you get paid for signing off
+## Leadership: if you get paid for signing off
 
 A founder, a business owner, a senior manager. Anyone whose name goes on the final decision. For you, AI is like extra hands. One person can now produce what a small team used to.
 
@@ -113,7 +113,7 @@ What I would do in your place:
 
 Not one ending. Three.
 
-If you get paid for showing up, your customers may spend less. If you get paid for documents, the draft gets cheaper and the first job gets harder. If you sign off, you can do more, and your mistakes cost more.
+For frontline workers, customers may spend less. For office workers, the draft gets cheaper and the first job gets harder. For leadership, you can do more, and your mistakes cost more.
 
 One idea runs through this whole series. **AI writes the first version. People make the decision.** Whatever your paycheck, the safest place to be is close to where decisions get made.
 

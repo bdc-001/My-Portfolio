@@ -49,7 +49,7 @@ The 30 and the 15 only tell you how much of a country's work is document work. F
 
 What has actually changed so far is much smaller. In US payroll data (company salary records), the drop is among young workers in the most exposed jobs, not the whole economy. I explained those numbers in [how much AI has actually changed jobs](/blog/how-much-has-ai-actually-changed-jobs).
 
-## Frontline workers: if you get paid for showing up
+## Frontline workers: paid to show up
 
 A shop, a shift, a delivery job, a farm, a gig. The man in the cover photo sells fish at a street market. He earns from the day in front of him, and no AI can stand at his stall. That is why headlines call daily-wage work safe.
 
@@ -67,7 +67,7 @@ What I would do in your place, in the next three months:
 
 3. Keep one skill that needs you to be physically there. Repair work, caring for people, a shop customers already trust. This kind of work lasts. I wrote about how long in [the work AI will not touch for years](/blog/work-ai-will-not-touch-for-years).
 
-## Office workers: if you get paid for making documents
+## Office workers: paid for documents
 
 This is the group the charts are really about. Coordinating, data entry, summaries, customer emails, drafts, scoring calls, cleaning Excel sheets. A lot of middle-income jobs are clerical work with a fancy title.
 
@@ -91,7 +91,7 @@ What I would do in your place:
 
 I lived an early version of this. In my first month as a full-time PM, I didn't ship a single feature. I documented 52 internal Retool apps, one by one. AI can do that kind of work in an afternoon now. But it is how I learned where every number in our product came from, and why, a year later, I could be the one checking. If AI had done that month, I'm honestly not sure I would have learned to check. That is one person at one company, not a number for India. But it is exactly the kind of first job the data is worried about.
 
-## Leadership: if you get paid for signing off
+## Leadership: paid to sign off
 
 A founder, a business owner, a senior manager. Anyone whose name goes on the final decision. For you, AI is like extra hands. One person can now produce what a small team used to.
 

@@ -425,7 +425,7 @@ const SeriesBanner = ({ series, slug }) => {
       </p>
       {index > 0 && (
         <Link to={`/blog/${hub.slug}`} className="group inline-flex items-center gap-2 text-bone">
-          New here? Start with the central essay
+          New here? Start with the first essay
           <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}

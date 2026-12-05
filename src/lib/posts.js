@@ -37,7 +37,7 @@ export const FEATURED_POST = POSTS.find((post) => post.featured) ?? POSTS[0];
 export const SERIES = {
   "end-of-ai": {
     title: "The end of AI",
-    blurb: "What the end of AI actually looks like, for your paycheck, your industry and your classroom. Start with the central essay, then go deeper.",
+    blurb: "What the end of AI actually looks like, for your paycheck, your industry and your classroom. The first essay is the income groups. The rest go deeper.",
   },
 };
 

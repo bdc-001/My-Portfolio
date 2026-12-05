@@ -18,7 +18,7 @@ const FeaturedWriting = () => (
           Stories &amp; <span className="text-neutral-500">shared lessons.</span>
         </>
       }
-      description="Honest notes on AI, product and careers. Start with the one everyone asks me about: what the end of AI looks like for your paycheck."
+      description="Honest notes on AI, product and careers. The lead story is who reaches Mars first. The paycheck series sits under it."
       action={
         <Link to="/blog" className="btn-ghost group">
           All posts

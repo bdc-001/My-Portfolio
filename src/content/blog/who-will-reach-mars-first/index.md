@@ -2,6 +2,7 @@
 title: "Who Will Reach Mars First? The Race Moved Past the LLM"
 excerpt: "This week's noise is Jensen Huang's affair with Alice Huang. The fear under it is that America loses the chip race, and with it any chance of staying on Mars. The LLM contest already has more than one winner. Elon Musk started years ago, with a rocket that comes home."
 date: 2026-12-05
+featured: true
 tags: [AI, Work]
 cover: ./cover.webp
 coverAlt: A close orbital view of Mars from NASA's Viking orbiters, rust-red canyons and cratered ground

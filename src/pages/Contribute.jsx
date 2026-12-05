@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiCheck, FiCopy, FiMail, FiX } from "react-icons/fi";
 import { CONTACT } from "../constants";
-import { FEATURED_POST } from "../lib/posts";
+import { getPost } from "../lib/posts";
 import { pitchBody, pitchMailto } from "../lib/contribute";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
@@ -208,11 +208,14 @@ const Contribute = () => (
               </li>
             ))}
           </ol>
-          {FEATURED_POST && (
+          {getPost("what-ai-changes-for-each-income-group") && (
             <p className="mt-10 text-pretty text-sm leading-relaxed text-neutral-500">
               Want a feel for the house style? Read{" "}
-              <Link to={`/blog/${FEATURED_POST.slug}`} className="text-bone underline decoration-accent/60 underline-offset-4 hover:decoration-accent">
-                {FEATURED_POST.title}
+              <Link
+                to="/blog/what-ai-changes-for-each-income-group"
+                className="text-bone underline decoration-accent/60 underline-offset-4 hover:decoration-accent"
+              >
+                {getPost("what-ai-changes-for-each-income-group").title}
               </Link>
               .
             </p>

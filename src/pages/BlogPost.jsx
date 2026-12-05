@@ -247,11 +247,32 @@ const useActiveHeading = (ids) => {
   return active;
 };
 
+/** Blocks inlined by the build for this URL, so the first paint does not wait on a second fetch. */
+const readPrerender = (slug) => {
+  const node = document.getElementById("kh-post");
+  if (!node) return null;
+  try {
+    const data = JSON.parse(node.textContent);
+    return data.slug === slug && Array.isArray(data.blocks) ? data.blocks : null;
+  } catch {
+    return null;
+  }
+};
+
+const dropReadable = () => document.getElementById("readable")?.remove();
+
 const usePostBody = (post) => {
-  const [blocks, setBlocks] = useState(null);
+  const [blocks, setBlocks] = useState(() => readPrerender(post.slug));
 
   useEffect(() => {
+    const ready = readPrerender(post.slug);
+    if (ready) {
+      setBlocks(ready);
+      dropReadable();
+      return undefined;
+    }
     let alive = true;
+    setBlocks(null);
     post.loadBody().then((result) => {
       if (alive) setBlocks(result);
     });
@@ -259,6 +280,10 @@ const usePostBody = (post) => {
       alive = false;
     };
   }, [post]);
+
+  useEffect(() => {
+    if (blocks) dropReadable();
+  }, [blocks]);
 
   useEffect(() => {
     if (!blocks) return undefined;

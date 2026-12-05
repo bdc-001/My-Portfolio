@@ -4,7 +4,7 @@ import path from "node:path";
 const WORDS_PER_MINUTE = 230;
 const SITE = "https://keephustling.in";
 
-const unquote = (value) => value.replace(/^(["'])(.*)\1$/, "$2");
+const unquote = (value) => value.replace(/^(["'])(.*)\1$/, "$2").replace(/\\(["'\\])/g, "$1");
 
 const parseValue = (raw) => {
   const value = raw.trim();
@@ -105,7 +105,14 @@ export default function blogContent({ contentDir = "src/content/blog" } = {}) {
             `\n  <url><loc>${SITE}/blog/${post.slug}</loc><lastmod>${post.date}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`
         )
         .join("");
-      const next = withoutPosts.replace(/(<url><loc>[^<]+\/blog<\/loc>.*?<\/url>)/, `$1${entries}`);
+      const newest = posts[0]?.date;
+      const withHubDate = newest
+        ? withoutPosts.replace(
+            /(<url><loc>https:\/\/keephustling\.in\/blog<\/loc>)<lastmod>[^<]*<\/lastmod>/,
+            `$1<lastmod>${newest}</lastmod>`
+          )
+        : withoutPosts;
+      const next = withHubDate.replace(/(<url><loc>[^<]+\/blog<\/loc>.*?<\/url>)/, `$1${entries}`);
       writeIfChanged(sitemapPath, next);
     }
   };

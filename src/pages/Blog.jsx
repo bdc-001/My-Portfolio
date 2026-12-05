@@ -101,6 +101,10 @@ const Blog = () => {
   useEffect(() => setLimit(PAGE_SIZE), [tag, query, sort]);
 
   useEffect(() => {
+    document.getElementById("readable")?.remove();
+  }, []);
+
+  useEffect(() => {
     const id = setTimeout(() => ScrollTrigger.refresh(), 600);
     return () => clearTimeout(id);
   }, [results.length, limit]);

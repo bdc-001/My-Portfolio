@@ -80,7 +80,7 @@ const Figure = ({ block }) => {
   const quiet = prefersReducedMotion();
   return (
     <motion.figure
-      className="my-12 sm:-mx-4 md:my-14 lg:-mx-10 xl:mx-0"
+      className="my-12 w-full md:my-14"
       initial={quiet ? false : rise.initial}
       whileInView={rise.whileInView}
       viewport={rise.viewport}

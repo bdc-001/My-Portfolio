@@ -29,7 +29,7 @@ Arsalaan works on AI products for enterprise contact centres: LLM inference cost
 
 ### Lead story
 
-- [The AI Race Isn't About LLMs Anymore. It's About Mars.](https://keephustling.in/blog/who-will-reach-mars-first): Picture a robot on Mars in 2040, with nobody driving it from Earth. I think the country that owns that robot will not be the one that won the LLM race. America still has the rocket. China is building the chip and buying the machines.
+- [The AI Race Isn't About LLMs Anymore. It's About Mars.](https://keephustling.in/blog/who-will-reach-mars-first): Picture a robot on Mars in 2040, with nobody driving it from Earth. The country that owns that robot will not be the one that won the LLM race. America has the rocket. China's robots are for factories, which is practice with hands, not a colony.
 
 ### Series: The end of AI
 

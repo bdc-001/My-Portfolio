@@ -9,82 +9,80 @@ coverCredit: NASA / JPL
 coverCreditUrl: https://photojournal.jpl.nasa.gov/catalog/PIA00407
 coverPosition: "center"
 summary:
-  - This week the chaos is Jensen Huang's affair with Alice Huang, a chip buyer US officials suspect of spying for China. He says he does not believe that, and that it was not love.
-  - The bigger picture is the race. America might lose the chips that train robots. A Mars colony needs those robots. A chatbot does not build one.
-  - Elon Musk may have seen the order of work years ago. In December 2015 a Falcon 9 landed and stood up. Reusable rockets came before the chatbot boom, and before any colony.
-  - The old race was America against the Soviet Union, for the Moon. This one is America against China, for Mars. The rocket still matters. The chip inside the robot matters just as much.
-  - Nobody has a funded crew and a landing date. A flag is a rocket. Staying is hands that do not need air.
+  - This week the chaos is Jensen Huang's affair with Alice Huang, a chip buyer some US officials suspect of spying for China. He says he does not believe that, and that it was not love.
+  - The bigger picture is the race. America might lose the chips that train the robots a Mars colony would need, and a chatbot does not build one.
+  - Elon Musk may have seen the order of the work years ago. A Falcon 9 landed standing up in December 2015, before the chatbot boom and before any colony.
+  - The old race was America against the Soviet Union for the Moon. This one is America against China for Mars, and the chip inside the robot matters as much as the rocket.
+  - Nobody has a funded crew and a landing date. Planting a flag is a rocket problem, and staying there needs hands that do not need air.
 ---
 
-This week the internet is stuck on one man and one woman.
+This week the internet is stuck on Jensen Huang and Alice Huang: an affair, a Senate hearing, and a chief executive who quit and then came back. It looks like a love scandal. When he sat in front of the senators, he said it was not love.
 
-Jensen Huang. Alice Huang. An affair. A Senate hearing. A CEO who quit and came back. It looks like a love scandal. He told the senators it was not love.
+If you look past the gossip, the fear underneath is easier to name. America might lose, not a contest about who writes the better chatbot, but the race to put a working machine on Mars and then to stay there.
 
-Look past the gossip. The fear under it is simple. America might lose. Not a chatbot contest. The race to put a working machine on Mars, and then to stay there.
-
-![Buzz Aldrin's bootprint in the grey dust of the Moon](./boot.webp "One boot. That was the finish line in 1969. The rocket got him there. | Photo: NASA")
+![Buzz Aldrin's bootprint in the grey dust of the Moon](./boot.webp "The finish line in 1969 was one bootprint, and a rocket is what put it there. | Photo: NASA")
 
 ## Last time, the rocket won
 
-In 1961 a man left Earth and came back. He was Russian. In 1969 a man stood on the Moon. He was American.
+In 1961 a Russian left Earth and came back alive. Eight years later, an American stood on the Moon.
 
-Russia won the start. First satellite, 1957. First person in orbit, 1961. America won the finish people had agreed to watch. On 20 July 1969, a boot pressed into dust that had never held a foot.
+Russia won the opening years. It launched the first satellite in 1957, and it put the first person in orbit in 1961. America won the finish the world had actually agreed to watch, and on 20 July 1969 a boot pressed into dust that had never held a foot.
 
-It looked like science. It was also industry. The rocket that lifted a person and the missile that could lift a bomb were cousins. The country with the better engine won.
+People remember that race as science. It was also industry, because the rocket that lifted a person and the missile that could lift a bomb came out of the same kind of factory, and the country with the better engine won.
 
-Ask who reaches Mars first now, America or China, and most people start talking about chatbots. Wrong scoreboard.
+Ask who reaches Mars first now, America or China, and most people start talking about chatbots. That is the wrong scoreboard.
 
 ## Musk started with the rocket that comes home
 
 Here is the part I think Elon Musk understood early, before any of this week's noise.
 
-You cannot build on Mars if every rocket is thrown in the sea. The first milestone was not a clever chatbot. It was a rocket you can fly again.
+You cannot build on Mars if every rocket is thrown away in the sea, so the first milestone was not a clever chatbot but a rocket you can fly again.
 
-![A Falcon 9 booster landing in fire at Cape Canaveral, ocean behind it](./rocket.webp "The booster comes back down and stands up. Fly, land, fly again. That had to work first. | Photo: SpaceX · CC0")
+![A Falcon 9 booster landing in fire at Cape Canaveral, ocean behind it](./rocket.webp "The booster comes back down and stands up, because the plan only works if you can fly it again. | Photo: SpaceX · CC0")
 
-In December 2015 a Falcon 9 fell out of the sky and landed standing up. ChatGPT did not exist. The humanoid boom had not started. The man who wanted a city on Mars spent the years before the AI craze on one boring, violent problem: bring the rocket home in one piece.
+In December 2015 a Falcon 9 fell out of the sky and landed standing up. ChatGPT did not exist yet, and the rush to build humanoid robots had not started. The man who wanted a city on Mars spent the years before the AI craze on one hard problem, which was bringing the rocket home in one piece.
 
-He may not have known the names in this week's scandal. He did know the order. Reusable rockets first. Then you can send cargo, again and again, every time the planets line up. Only then do chips and robots matter, because only then is there a place to send them.
+He may not have known the names in this week's scandal, but he did know the order of the work. Reusable rockets had to come first, so cargo could go up again and again, every time the planets line up. Chips and robots only matter after that, because only then is there a place to send them.
 
-On 8 February 2026 he wrote that SpaceX had shifted to a city on the Moon, which he thought could happen in less than ten years. Mars, he said, would take 20-plus years. He still wants to start a Mars city in about five to seven years. SpaceX's own site says cargo flights to Mars start no earlier than 2028.
+On 8 February 2026 he wrote that SpaceX had shifted to a city on the Moon, which he thought could happen in less than ten years, while a city on Mars would take more than twenty. He still wants to start that Mars city in about five to seven years, and SpaceX's own site says cargo flights there begin no earlier than 2028.
 
-Read that as a builder talking, not a prophet. The Moon is closer. You can launch every ten days. Mars only opens every 26 months. He did not wait for a language model to tell him that. He built the truck first.
+Read that as a builder talking, not as a prophet. The Moon is closer, you can launch there every ten days, and Mars only lines up every 26 months. He did not wait for a language model to tell him any of that. He built the truck first.
 
 ## The scandal is loud. The race is the point.
 
-On 3 December 2026 Jensen Huang sat in front of US senators and said it in plain words. He had a sexual relationship with Alice Huang. They met in 2023. It began in the second half of 2024. He said they were not in love. He said he was unfaithful to his wife, and that he has told her everything.
+On 3 December 2026 Jensen Huang sat in front of US senators and said it in plain words. He had a sexual relationship with Alice Huang. They had met in 2023, the affair began in the second half of 2024, and he said they were not in love. He also said he had been unfaithful to his wife, and that he has told her everything.
 
-Alice Huang worked at Megaspeed, a company that bought Nvidia's chips. Some US officials suspect she was spying for China. Beijing denies that. Huang says he does not believe she was a spy, and that he never gave her secret Nvidia information. He also told the senators about a second affair, with a senior Nvidia executive. That one is a company mess. Alice Huang is the race, because her firm was buying the chips. In November the reports pushed him out of the CEO job. He was back in less than two weeks.
+Alice Huang worked at Megaspeed, a company that bought Nvidia's chips. Some US officials suspect she was spying for China, which Beijing denies. Huang says he does not believe she was a spy, and that he never gave her secret Nvidia information. He also told the senators about a second affair, this one with a senior Nvidia executive, which is a mess inside the company rather than a matter of the race. Alice Huang is the one tied to the race, because her firm was buying the chips. The reports pushed him out of the chief executive job in November, and he was back in less than two weeks.
 
 "China is going to win the AI race."
 
-He said that in November 2025, to the Financial Times, about the chips, not about the affair. The same night he walked it back. China is "nanoseconds behind," he said. America wins by staying ahead.
+He said that to the Financial Times in November 2025, and he was talking about the chips, not about the affair. The same night he walked it back, saying China is "nanoseconds behind" and that America wins by staying ahead.
 
-Hold both lines up to this week. The affair is the chaos. The chips are the reason the chaos matters.
+If you hold both lines up against this week, the affair is the chaos, and the chips are the reason the chaos matters.
 
-She was close to the man who sells the best AI chips on Earth, while her company was buying those chips, and while Washington was trying to keep the best ones out of China. In May 2025 he called those export bans "a failure." Nvidia's share of China's AI chip market had already fallen from about 95 percent to 50 percent. By May 2026 he said it was basically zero. Chinese firms moved to Huawei. Beijing told companies to fill data centres with Chinese chips.
+She was close to the man who sells the best AI chips on Earth, while her company was buying those chips and Washington was trying to keep the best ones out of China. In May 2025 he called those export bans "a failure." Nvidia's share of China's AI chip market had already fallen from about 95 percent to 50 percent, and by May 2026 he said it was basically zero, because Chinese firms had moved to Huawei and Beijing had told companies to fill their data centres with Chinese chips.
 
 ![A round silicon wafer, cut into a grid of tiny chips](./chip.webp "This is the new rocket engine. Governments are paying to build it, and to stop the other side getting it. | Photo: Inductiveload · public domain")
 
-If China gets the best chips, or learns to build chips that are good enough, America can lose the lead at the top. The New York Times put Huawei's chips this way in May 2025: they cannot do everything Nvidia's can, and they can already run AI services. That is how you lose a race without losing a press conference. Not in one demo. In a factory.
+If China gets the best chips, or learns to build chips that are good enough, America can lose the lead at the top. In May 2025 the New York Times described Huawei's chips as unable to do everything Nvidia's can, while already good enough to run AI services. That is how a country loses a race without losing a press conference: not in one demo, but across factories.
 
-Huang is not a neutral witness. Nvidia makes more money if Washington lets it sell. "China will win" is a warning, and it is also a sales line. He can be right and interested at the same time. The scandal does not prove America has lost. It shows the person holding the chips got careless while two governments were fighting over them.
+Huang is not a neutral witness, because Nvidia makes more money if Washington lets it sell. When he says China will win, that is a warning and a sales line at the same time, so he can be right and still have an interest in the answer. The scandal does not prove that America has lost. It shows that the person holding the chips got careless while two governments were fighting over them.
 
 ## The chip is for a body, not a chat window
 
-A chatbot writes an email. A colony needs someone to unload a box, turn a bolt, and fix a leak. On Mars that someone may not be a person. The air is too thin. The cold kills. The radio delay is many minutes. You do not staff that job the way you staff a site in Pune.
+A chatbot can write an email. A colony needs someone to unload a box, turn a bolt, and fix a leak, and on Mars that someone may not be a person. The air is too thin, the cold can kill, and a radio message takes many minutes, so you cannot staff that job the way you would staff a site in Pune.
 
-![Two NASA Robonaut humanoids holding tools against a dark blue background](./robot.webp "NASA and General Motors built these hands in 2009. The body was the easy drawing. The brain still needed the chips. | Photo: NASA / Robert Markowitz")
+![Two NASA Robonaut humanoids holding tools against a dark blue background](./robot.webp "NASA and General Motors built these hands in 2009, when the body was the easy part and the brain still needed the chips. | Photo: NASA / Robert Markowitz")
 
 That is why governments are spending like it is 1962 again.
 
-America passed the CHIPS Act in 2022 and put up $52.7 billion to build advanced chip factories at home. China's state chip fund, the Big Fund, has raised about $94 billion since 2014. A US government report in November 2025 said China's wider state spending on chips had already passed $150 billion. Do not line those numbers up and shout a winner. China's clock started earlier. The point is both capitals now treat a chip factory like a launch pad.
+America passed the CHIPS Act in 2022 and put up $52.7 billion to build advanced chip factories at home. China's state chip fund, the Big Fund, has raised about $94 billion since 2014, and a US government report in November 2025 said China's wider state spending on chips had already passed $150 billion. I would not line those numbers up and declare a winner, because China's spending started years earlier. What matters is that both capitals now treat a chip factory the way they once treated a launch pad.
 
-China is also buying the bodies. Reuters reported in May 2025 that Chinese authorities had put more than $20 billion toward humanoid robots in a year, and that the state itself had started purchasing them. Purchases jumped from 4.7 million yuan in 2023 to 214 million yuan in 2024. Still small next to a chip fund. The direction is the tell. A government that buys the robots is not running a school science fair.
+China is also buying the machines themselves. Reuters reported in May 2025 that Chinese authorities had put more than $20 billion toward humanoid robots in a year, and that the state had started purchasing them. Those purchases jumped from 4.7 million yuan in 2023 to 214 million yuan in 2024. That is still small beside a chip fund, but it shows where the money is starting to go. A government that buys the robots is not running a school science fair.
 
 Beijing has also set up a 100-billion-yuan fund for AI and robotics. The city's plan talks about robot brains, the chips under them, and getting the machines into car plants and shops.
 
-America's bet looks different. More money for the fabs. The robots are mostly private: Tesla, Figure, and Nvidia's own tools for teaching a body in simulation, because the real world does not give you a million hours of practice. Huang said at his March 2026 conference that he could not think of a robot company that was not already working with Nvidia. A chatbot learned from the internet. There is no internet of a robot slipping in Martian dust. You have to manufacture that practice with compute. Compute is chips. Chips are the thing this week's scandal is tangled up in.
+America's bet looks different. More of the public money goes to the factories, and the robots are mostly left to private companies such as Tesla, Figure, and Nvidia, whose tools teach a body inside a simulation because the real world will not give you a million hours of practice. At his conference in March 2026, Huang said he could not think of a robot company that was not already working with Nvidia. A chatbot could learn from text that was already on the internet. There is no pile of video showing a robot slipping in Martian dust, so that practice has to be manufactured with compute, and compute means chips. Those are the same chips this week's scandal is tangled up in.
 
 ## Do not get ahead of the machines
 
@@ -92,19 +90,19 @@ Three brakes, so this does not turn into a film trailer.
 
 1. **Nobody has a ticket to Mars.** No agency and no company has a funded crew, an approved ship, and a date. China's 2033 Mars talk was a rocket designer's outline in 2021, not a paid mission. NASA's dated human plan is still the Moon, with a landing aimed at 2028. China's stated crewed goal is also the Moon, before 2030.
 
-2. **A rover is not a builder.** Both countries have already driven robots on Mars. India put a craft in Mars orbit in 2014, first try. None of that is a robot that can bolt a house together and fix it when the seal fails. Humanoids still struggle on flat floors on Earth, with the lights on and a person nearby.
+2. **A rover is not a builder.** America and China have both driven robots on Mars, and India put a spacecraft into Mars orbit in 2014, on the first attempt. None of that is a robot that can bolt a habitat together and repair it when a seal fails. Humanoid robots still struggle on flat floors here on Earth, with the lights on and a person standing nearby.
 
-3. **The first flag and the first city are different finishes.** If someone plants a flag in the next twenty years, the heavy lift is further along at SpaceX than in a slide deck. I would not bet on the decade. Musk's Mars year has moved before, and in February he moved it again. Staying is the harder finish. Staying needs hands.
+3. **A flag and a city are different finishes.** If someone plants a flag in the next twenty years, the heavy rocket is further along at SpaceX than in any slide deck, though I would not bet on which decade. Musk's date for Mars has moved before, and he moved it again in February. Staying is harder than landing, and staying needs hands.
 
 ## What to watch when the scandal moves on
 
-The affair will cool. The chips will not.
+The affair will fade, and the argument over the chips will not.
 
-When the next chatbot video lands, enjoy it, then ask four dull questions. Who is allowed to buy the chip that trained it? Can that same company put a smaller chip in a machine with hands? Which government is paying for the factory? Which government is the customer for the robot?
+When the next chatbot video arrives, watch it, and then ask four plainer questions. Who is allowed to buy the chip that trained it? Can that company put a smaller version of the chip inside a machine with hands? Which government is paying for the factory? Which government is showing up as the customer for the robot?
 
-Those four questions are the Mars race. In the 1960s the country with the better rocket left the bootprint. This time the country that can fly the rocket again, and put a working chip inside a body that does not breathe, is the one that can stay.
+Those questions are the Mars race. In the 1960s, the country with the better rocket was the one that left a bootprint. This time, the country that can fly the rocket more than once, and put a working chip inside a body that does not need air, is the one that could stay.
 
-Musk spent a decade on the first half of that sentence, while most of us were still grading essays by software. The chaos around Jensen is the second half, arriving as a gossip story. The gossip is not the race. Losing the chips would be.
+Musk spent about a decade on the rocket half of that job, while most of us were still marking essays written by software. The noise around Jensen is the chip half of the same job, dressed up as gossip, and the gossip is not the race. Losing the chips would be.
 
 If you want the version that lands on a paycheck, not a planet, read [what the end of AI looks like for every income group](/blog/what-ai-changes-for-each-income-group) and [which industries AI is coming for next](/blog/industries-ai-will-change-next).
 

@@ -2,6 +2,7 @@
 title: "What the End of AI Looks Like for Every Income Group"
 excerpt: "AI will not hit everyone the same way. What changes for you depends on how you get paid: for showing up, for making documents, or for signing off on decisions."
 date: 2026-11-29
+listLast: true
 series: end-of-ai
 part: 1
 tags: [AI, Career, Work]

@@ -64,8 +64,6 @@ const TopicButton = ({ selected, onClick, children }) => (
   </button>
 );
 
-const paycheckSeries = getSeries("end-of-ai");
-
 const Blog = () => {
   const { posts: stats, status } = useAllPostStats();
   const [sort, setSort] = useState("latest");
@@ -117,7 +115,7 @@ const Blog = () => {
     <>
       <SEO
         title="Blog by Arsalaan Mohammed: AI, Product and Careers"
-        description="Honest essays on AI, product and careers by Arsalaan Mohammed. The lead story is who reaches Mars first. Under it, the series on what the end of AI looks like for every income group."
+        description="Honest essays on AI, product and careers by Arsalaan Mohammed. The lead story is who reaches Mars first."
       />
 
       <section className="relative isolate overflow-hidden">
@@ -135,7 +133,7 @@ const Blog = () => {
               </SplitReveal>
               <Reveal as="p" delay={0.3} className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-neutral-400">
                 Honest notes on AI, product and careers, from inside an AI company. The lead story is who reaches Mars
-                first. The series on what the end of AI looks like for a paycheck sits under it.
+                first.
               </Reveal>
             </div>
             <Reveal delay={0.4} className="flex gap-10 lg:col-span-4 lg:justify-end">
@@ -151,9 +149,6 @@ const Blog = () => {
         {feature && (
           <Reveal className="mb-14 md:mb-20">
             <BlogCard post={feature} variant="feature" eyebrow={feature.featured ? "Start here" : "Latest story"} />
-            {paycheckSeries && feature.slug !== paycheckSeries.posts[0]?.slug && (
-              <SeriesGuide series={paycheckSeries} className="mt-5" />
-            )}
             {getSeries(feature.series) && <SeriesGuide series={getSeries(feature.series)} className="mt-5" />}
           </Reveal>
         )}

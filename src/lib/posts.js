@@ -29,7 +29,7 @@ export const POSTS = Object.entries(metas)
       loadBody: () => bodies[file]().then((body) => parseContent(body, folder)),
     };
   })
-  .sort((a, b) => b.date.localeCompare(a.date));
+  .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || Number(Boolean(a.listLast)) - Number(Boolean(b.listLast)) || b.date.localeCompare(a.date));
 
 export const LATEST_SLUG = POSTS[0]?.slug;
 
